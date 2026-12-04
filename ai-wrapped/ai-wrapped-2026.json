@@ -2,70 +2,98 @@
   "version": 2,
   "year": 2026,
   "name": "Liam",
-  "generatedAt": "2026-12-04T19:35:02.536Z",
+  "generatedAt": "2026-12-04T19:52:33.842Z",
   "ai": "Claude",
   "sources": [
+    {
+      "key": "claude-app",
+      "label": "Claude app",
+      "family": "claude",
+      "prompts": 877,
+      "share": 0.9865016872890888
+    },
     {
       "key": "claude-code",
       "label": "Claude Code",
       "family": "claude",
-      "prompts": 6,
-      "share": 1
+      "prompts": 12,
+      "share": 0.013498312710911136
     }
   ],
   "claudeShare": 1,
   "coverage": {
-    "firstDay": "2026-12-04",
+    "firstDay": "2026-06-30",
     "lastDay": "2026-12-04",
     "codeFirstDay": "2026-12-04",
     "partial": true,
     "fromHistoryDays": 0,
     "files": 1,
-    "chat": false
+    "chat": true
   },
   "totals": {
-    "sessions": 1,
-    "prompts": 6,
-    "replies": 12,
-    "activeHours": 0,
-    "minutes": 12,
-    "claudeHours": 0,
-    "activeDays": 1,
-    "longestStreak": 1,
-    "streakEnd": "2026-12-04",
-    "tokens": 1308623,
-    "input": 31,
-    "output": 3407,
-    "cacheRead": 1243734,
-    "cacheWrite": 61451,
-    "claudeWords": 726,
-    "promptWords": 50,
+    "sessions": 64,
+    "prompts": 889,
+    "replies": 1213,
+    "activeHours": 57,
+    "minutes": 3426,
+    "claudeHours": 45,
+    "activeDays": 84,
+    "longestStreak": 13,
+    "streakEnd": "2026-08-14",
+    "tokens": 3602295,
+    "input": 79,
+    "output": 7842,
+    "cacheRead": 3512491,
+    "cacheWrite": 81883,
+    "claudeWords": 244563,
+    "promptWords": 17148,
     "linesWritten": 0,
     "filesTouched": 0,
     "subagents": 0,
-    "commits": 0,
-    "pushes": 0,
-    "webSearches": 1,
+    "commits": 1,
+    "pushes": 1,
+    "webSearches": 53,
     "webFetches": 0,
-    "toolCalls": 9,
+    "toolCalls": 18,
     "projects": 1,
-    "versions": 1,
-    "medianSessionMin": 10,
-    "chats": 0,
+    "versions": 2,
+    "medianSessionMin": 23,
+    "chats": 63,
     "codeSessions": 1
   },
-  "chat": null,
+  "chat": {
+    "provider": "claude",
+    "label": "Claude",
+    "conversations": 63,
+    "messages": 1930,
+    "prompts": 877,
+    "artifacts": 79,
+    "attachments": 470,
+    "webSearches": 52,
+    "images": 0,
+    "voiceChats": 0,
+    "codeRuns": 0,
+    "customChats": 0,
+    "projects": 0,
+    "longest": {
+      "name": "AI forex trading bot",
+      "messages": 418,
+      "date": "2026-07-10"
+    },
+    "firstDay": "2026-06-30",
+    "lastDay": "2026-12-03"
+  },
   "chatgpt": null,
   "codex": null,
   "rank": {
-    "topPct": 75,
-    "perWeek": 6,
-    "weeks": 1,
+    "topPct": 20,
+    "perWeek": 39,
+    "weeks": 23,
     "benchmark": "About 25 prompts per user per week, from published ChatGPT totals. The spread between light and heavy users is assumed."
   },
   "value": {
-    "usd": 0,
-    "perActiveDay": 0.31,
+    "usd": 1,
+    "perActiveDay": 0.63,
     "topPct": null,
     "benchmark": "Anthropic: about $13 per developer per active day, under $30 for 90% of users"
   },
@@ -73,19 +101,19 @@
     {
       "name": "Sonnet 5.5",
       "family": "sonnet",
-      "msgs": 12,
-      "tokens": 1308623,
-      "output": 3407,
-      "usd": 0,
+      "msgs": 30,
+      "tokens": 3602295,
+      "output": 7842,
+      "usd": 1,
       "share": 1
     }
   ],
   "projects": [
     {
       "name": "lduhigg",
-      "hours": 0.2,
+      "hours": 0.5,
       "sessions": 1,
-      "prompts": 6
+      "prompts": 12
     }
   ],
   "skills": [],
@@ -98,7 +126,7 @@
   "tools": [
     {
       "name": "Bash",
-      "count": 5
+      "count": 13
     },
     {
       "name": "ToolSearch",
@@ -114,6 +142,10 @@
     },
     {
       "name": "Read",
+      "count": 1
+    },
+    {
+      "name": "SendUserFile",
       "count": 1
     }
   ],
@@ -133,88 +165,214 @@
   ],
   "useCases": [
     {
+      "name": "Data & analysis",
+      "sessions": 3,
+      "prompts": 190,
+      "share": 0.21372328458942633
+    },
+    {
+      "name": "Everything else",
+      "sessions": 20,
+      "prompts": 171,
+      "share": 0.1923509561304837
+    },
+    {
       "name": "Research & learning",
+      "sessions": 12,
+      "prompts": 133,
+      "share": 0.14960629921259844
+    },
+    {
+      "name": "Building apps & sites",
+      "sessions": 9,
+      "prompts": 98,
+      "share": 0.11023622047244094
+    },
+    {
+      "name": "Automation & agents",
       "sessions": 1,
-      "prompts": 6,
-      "share": 1
+      "prompts": 95,
+      "share": 0.10686164229471316
+    },
+    {
+      "name": "Writing & content",
+      "sessions": 6,
+      "prompts": 45,
+      "share": 0.05061867266591676
+    },
+    {
+      "name": "Design & media",
+      "sessions": 5,
+      "prompts": 44,
+      "share": 0.049493813273340834
+    },
+    {
+      "name": "Refactoring & cleanup",
+      "sessions": 2,
+      "prompts": 34,
+      "share": 0.03824521934758155
     }
   ],
   "clock": {
     "hours": [
+      27,
+      90,
+      47,
+      48,
+      47,
+      91,
+      74,
+      34,
+      43,
+      54,
+      89,
+      63,
+      27,
       0,
       0,
       0,
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      6,
-      0,
-      0,
-      0,
-      0
+      13,
+      10,
+      15,
+      36,
+      81
     ],
-    "peakHour": 19,
-    "peakLabel": "7 PM",
-    "label": "Evening Shipper"
+    "peakHour": 5,
+    "peakLabel": "5 AM",
+    "label": "Early Bird"
   },
   "weekdays": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    6,
-    0
+    110,
+    157,
+    186,
+    123,
+    133,
+    76,
+    104
   ],
   "heat": {
-    "2026-12-04": 6
+    "2026-06-30": 2,
+    "2026-07-01": 5,
+    "2026-07-03": 3,
+    "2026-07-08": 1,
+    "2026-07-09": 14,
+    "2026-07-10": 27,
+    "2026-07-13": 4,
+    "2026-07-21": 1,
+    "2026-07-23": 1,
+    "2026-07-24": 1,
+    "2026-07-25": 4,
+    "2026-07-26": 1,
+    "2026-07-27": 1,
+    "2026-07-28": 1,
+    "2026-08-02": 1,
+    "2026-08-03": 2,
+    "2026-08-04": 1,
+    "2026-08-05": 10,
+    "2026-08-06": 12,
+    "2026-08-07": 11,
+    "2026-08-08": 7,
+    "2026-08-09": 6,
+    "2026-08-10": 9,
+    "2026-08-11": 54,
+    "2026-08-12": 9,
+    "2026-08-13": 21,
+    "2026-08-14": 1,
+    "2026-08-19": 1,
+    "2026-08-22": 12,
+    "2026-08-23": 1,
+    "2026-08-24": 2,
+    "2026-08-25": 20,
+    "2026-08-26": 19,
+    "2026-08-27": 2,
+    "2026-09-03": 25,
+    "2026-09-04": 2,
+    "2026-09-05": 11,
+    "2026-09-07": 4,
+    "2026-09-08": 16,
+    "2026-09-09": 24,
+    "2026-09-10": 2,
+    "2026-09-11": 6,
+    "2026-09-14": 3,
+    "2026-09-16": 5,
+    "2026-09-22": 9,
+    "2026-09-23": 12,
+    "2026-09-24": 5,
+    "2026-09-26": 6,
+    "2026-10-06": 2,
+    "2026-10-10": 3,
+    "2026-10-11": 6,
+    "2026-10-13": 7,
+    "2026-10-15": 22,
+    "2026-10-16": 4,
+    "2026-10-17": 38,
+    "2026-10-18": 67,
+    "2026-10-19": 86,
+    "2026-10-20": 62,
+    "2026-10-21": 4,
+    "2026-10-22": 10,
+    "2026-10-24": 27,
+    "2026-10-25": 5,
+    "2026-10-26": 18,
+    "2026-10-27": 4,
+    "2026-10-28": 20,
+    "2026-10-29": 16,
+    "2026-11-01": 9,
+    "2026-11-02": 16,
+    "2026-11-03": 1,
+    "2026-11-04": 16,
+    "2026-11-05": 1,
+    "2026-11-06": 14,
+    "2026-11-08": 9,
+    "2026-11-09": 13,
+    "2026-11-10": 6,
+    "2026-11-15": 9,
+    "2026-11-17": 1,
+    "2026-11-26": 8,
+    "2026-11-27": 1,
+    "2026-11-29": 5,
+    "2026-12-01": 4,
+    "2026-12-02": 4,
+    "2026-12-03": 9,
+    "2026-12-04": 12
   },
   "biggestDay": {
-    "date": "2026-12-04",
-    "prompts": 6,
-    "hours": 0.2,
-    "claudeHours": 0.2,
-    "sessions": 1
+    "date": "2026-10-19",
+    "prompts": 86,
+    "hours": 5.4,
+    "claudeHours": 5.2,
+    "sessions": 5
   },
   "longestSession": {
-    "project": "lduhigg",
-    "minutes": 10,
-    "date": "2026-12-04",
-    "prompts": 6
+    "project": "Claude app chats",
+    "minutes": 550,
+    "date": "2026-07-10",
+    "prompts": 185
   },
   "receipts": {
     "absolutelyRight": 0,
     "greatQuestion": 0,
-    "please": 0,
-    "thanks": 0,
-    "sorry": 0,
-    "swears": 0,
-    "pushback": 0,
+    "please": 20,
+    "thanks": 2,
+    "sorry": 2,
+    "swears": 4,
+    "pushback": 2,
     "interrupts": 0,
-    "allCaps": 0,
-    "questions": 0,
-    "wow": 0
+    "allCaps": 6,
+    "questions": 60,
+    "wow": 6
   },
   "firstPrompt": {
-    "date": "2026-12-04",
-    "text": "how do i do my claude wrapped",
-    "project": "lduhigg"
+    "date": "2026-07-10",
+    "text": "can you code an ai to trade the forex markets for you",
+    "project": "the Claude app"
   },
   "entrypoints": {
-    "remote_desktop": 6
+    "remote_desktop": 12,
+    "claude.ai": 877
   },
   "personality": {
     "key": "toolsmith",
@@ -225,8 +383,8 @@
       "#7B2FF7",
       "#F72585"
     ],
-    "runnerUp": "The Speedrunner",
-    "code": "RSOQ",
+    "runnerUp": "The Night Owl",
+    "code": "RSOM",
     "legend": [
       {
         "letter": "R",
@@ -244,9 +402,9 @@
         "line": "You peak late."
       },
       {
-        "letter": "Q",
-        "word": "Quick",
-        "line": "Short, sharp sessions."
+        "letter": "M",
+        "word": "Marathon",
+        "line": "Long, deep sessions."
       }
     ],
     "traits": [
@@ -256,7 +414,7 @@
       },
       {
         "label": "Night owl",
-        "value": 0
+        "value": 0.38695163104611924
       },
       {
         "label": "Delegator",
@@ -264,7 +422,7 @@
       },
       {
         "label": "Marathoner",
-        "value": 0.1111111111111111
+        "value": 0.25555555555555554
       }
     ]
   }
