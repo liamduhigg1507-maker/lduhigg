@@ -1,0 +1,271 @@
+{
+  "version": 2,
+  "year": 2026,
+  "name": "Liam",
+  "generatedAt": "2026-12-04T19:35:02.536Z",
+  "ai": "Claude",
+  "sources": [
+    {
+      "key": "claude-code",
+      "label": "Claude Code",
+      "family": "claude",
+      "prompts": 6,
+      "share": 1
+    }
+  ],
+  "claudeShare": 1,
+  "coverage": {
+    "firstDay": "2026-12-04",
+    "lastDay": "2026-12-04",
+    "codeFirstDay": "2026-12-04",
+    "partial": true,
+    "fromHistoryDays": 0,
+    "files": 1,
+    "chat": false
+  },
+  "totals": {
+    "sessions": 1,
+    "prompts": 6,
+    "replies": 12,
+    "activeHours": 0,
+    "minutes": 12,
+    "claudeHours": 0,
+    "activeDays": 1,
+    "longestStreak": 1,
+    "streakEnd": "2026-12-04",
+    "tokens": 1308623,
+    "input": 31,
+    "output": 3407,
+    "cacheRead": 1243734,
+    "cacheWrite": 61451,
+    "claudeWords": 726,
+    "promptWords": 50,
+    "linesWritten": 0,
+    "filesTouched": 0,
+    "subagents": 0,
+    "commits": 0,
+    "pushes": 0,
+    "webSearches": 1,
+    "webFetches": 0,
+    "toolCalls": 9,
+    "projects": 1,
+    "versions": 1,
+    "medianSessionMin": 10,
+    "chats": 0,
+    "codeSessions": 1
+  },
+  "chat": null,
+  "chatgpt": null,
+  "codex": null,
+  "rank": {
+    "topPct": 75,
+    "perWeek": 6,
+    "weeks": 1,
+    "benchmark": "About 25 prompts per user per week, from published ChatGPT totals. The spread between light and heavy users is assumed."
+  },
+  "value": {
+    "usd": 0,
+    "perActiveDay": 0.31,
+    "topPct": null,
+    "benchmark": "Anthropic: about $13 per developer per active day, under $30 for 90% of users"
+  },
+  "models": [
+    {
+      "name": "Sonnet 5.5",
+      "family": "sonnet",
+      "msgs": 12,
+      "tokens": 1308623,
+      "output": 3407,
+      "usd": 0,
+      "share": 1
+    }
+  ],
+  "projects": [
+    {
+      "name": "lduhigg",
+      "hours": 0.2,
+      "sessions": 1,
+      "prompts": 6
+    }
+  ],
+  "skills": [],
+  "slash": [
+    {
+      "name": "autocompact",
+      "count": 1
+    }
+  ],
+  "tools": [
+    {
+      "name": "Bash",
+      "count": 5
+    },
+    {
+      "name": "ToolSearch",
+      "count": 1
+    },
+    {
+      "name": "WebSearch",
+      "count": 1
+    },
+    {
+      "name": "MCP",
+      "count": 1
+    },
+    {
+      "name": "Read",
+      "count": 1
+    }
+  ],
+  "mcp": [
+    {
+      "name": "claude-code-remote",
+      "count": 1
+    }
+  ],
+  "agentTypes": [],
+  "langs": [
+    {
+      "name": "Markdown",
+      "count": 1,
+      "share": 1
+    }
+  ],
+  "useCases": [
+    {
+      "name": "Research & learning",
+      "sessions": 1,
+      "prompts": 6,
+      "share": 1
+    }
+  ],
+  "clock": {
+    "hours": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    "peakHour": 19,
+    "peakLabel": "7 PM",
+    "label": "Evening Shipper"
+  },
+  "weekdays": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0
+  ],
+  "heat": {
+    "2026-12-04": 6
+  },
+  "biggestDay": {
+    "date": "2026-12-04",
+    "prompts": 6,
+    "hours": 0.2,
+    "claudeHours": 0.2,
+    "sessions": 1
+  },
+  "longestSession": {
+    "project": "lduhigg",
+    "minutes": 10,
+    "date": "2026-12-04",
+    "prompts": 6
+  },
+  "receipts": {
+    "absolutelyRight": 0,
+    "greatQuestion": 0,
+    "please": 0,
+    "thanks": 0,
+    "sorry": 0,
+    "swears": 0,
+    "pushback": 0,
+    "interrupts": 0,
+    "allCaps": 0,
+    "questions": 0,
+    "wow": 0
+  },
+  "firstPrompt": {
+    "date": "2026-12-04",
+    "text": "how do i do my claude wrapped",
+    "project": "lduhigg"
+  },
+  "entrypoints": {
+    "remote_desktop": 6
+  },
+  "personality": {
+    "key": "toolsmith",
+    "name": "The Toolsmith",
+    "tagline": "You built the tools that build the things.",
+    "desc": "Skills, slash commands, and connectors run your workflow. You have turned Claude into your own custom machine.",
+    "colors": [
+      "#7B2FF7",
+      "#F72585"
+    ],
+    "runnerUp": "The Speedrunner",
+    "code": "RSOQ",
+    "legend": [
+      {
+        "letter": "R",
+        "word": "Reader",
+        "line": "You explore before you touch anything."
+      },
+      {
+        "letter": "S",
+        "word": "Solo",
+        "line": "You and Claude, one on one."
+      },
+      {
+        "letter": "O",
+        "word": "Owl",
+        "line": "You peak late."
+      },
+      {
+        "letter": "Q",
+        "word": "Quick",
+        "line": "Short, sharp sessions."
+      }
+    ],
+    "traits": [
+      {
+        "label": "Builder",
+        "value": 0
+      },
+      {
+        "label": "Night owl",
+        "value": 0
+      },
+      {
+        "label": "Delegator",
+        "value": 0
+      },
+      {
+        "label": "Marathoner",
+        "value": 0.1111111111111111
+      }
+    ]
+  }
+}
