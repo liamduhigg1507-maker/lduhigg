@@ -50,8 +50,13 @@ sections whenever something changes.
   CLICK IT" with big tap buttons, plus boxes for his goal / way now / story / how
   often / cost. The original also had a Call Dave button for an ElevenLabs bot
   and auto-fill from transcripts. Our version has the look, the buttons, the
-  boxes (typed by hand) and a Call Dave link (opens the ElevenLabs talk-to page
-  in a new tab, same agent as the Cold Call Dojo), but no auto-fill.
+  boxes, a Call Dave link (opens the ElevenLabs talk-to page in a new tab, same
+  agent as the Cold Call Dojo) and auto-fill (added 2026-12-07): after tapping Call
+  Dave it polls ElevenLabs every 20s, and when the call finishes it reads Dave's
+  lines from the transcript (agents_get_conversation) and Claude fills the five
+  boxes. Also a manual "Fill the boxes from my last call" button. Needs the page
+  opened in Claude with the ElevenLabs connector; capabilities mcp + sample are
+  declared on the artifact (declare_capabilities, after publishing).
 
 ## How Liam works
 
