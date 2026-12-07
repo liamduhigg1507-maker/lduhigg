@@ -35,6 +35,11 @@ sections whenever something changes.
   (Kirrawee, ~13 reviews, hiring an admin, uses ServiceM8) and Endeavour Air
   Conditioning (Mortdale, est. 1988, hiring a coordinator at $80–85k; bigger, so a
   weaker fit). No pest/locksmith/roofing/garage-door hiring signals found.
+- Sales practice app: **Call Cover Dojo** artifact
+  (https://claude.ai/artifact/FTckUkkWCSE8jcSDzeJ8Hw), brand "Call Cover", HOOK
+  call framework. Cue card -> say the line -> reveal. Lesson 10 "Researched
+  calls" added 2026-12-07 for leads found hiring an admin/receptionist.
+  (Older "Cold Call Dojo" artifact also exists.)
 
 ## How Liam works
 
