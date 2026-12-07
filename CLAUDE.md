@@ -21,12 +21,16 @@ sections whenever something changes.
   tradie's calendar. Plumbers first, then other tradies.
 - **Price:** $290 every 4 weeks + $100 setup. Sutherland Shire. Sells by cold
   call. No past clients yet.
-- **"client-hunter" skill:** Liam asked for it in 4+ chats on 2026-12-07. It is
-  NOT on the account: not in ListSkills, SearchSkills, the plugin catalog, the
-  repo or ~/.claude. A fresh chat didn't fix it. Don't tell him to start a new
-  chat again. Ask him to paste the skill's own text (the SKILL.md) or check
-  claude.ai Settings → Capabilities/Skills that it's uploaded and switched on.
-  Call openers + objection handling were already given by hand.
+- **client-hunter skill:** from Max Johnson's free PDF guide (Liam uploaded it
+  2026-12-07). Saved at `.claude/skills/client-hunter/SKILL.md`, so sessions on
+  this repo load it. To use it in the Claude app too, zip that folder and upload
+  it under Customize → Skills. "Lite mode" = play each role in one pass, no subagents.
+- First hunt (2026-12-07, lite): top 3 = Jeremy Macpherson Plumbing (Caringbah),
+  MPJ Plumbing Group (Sans Souci/Taren Point), Forrester & Johnson "FJ"
+  (Taren Point). All three were advertising office/scheduler/receptionist roles
+  on SEEK. SEEK blocks fetches (403), so the ad dates weren't verified.
+  Killed: Xflow, Chrome Plumbing, Nisbet (couldn't verify), Priority Plus
+  (already has a staffed office).
 
 ## How Liam works
 
