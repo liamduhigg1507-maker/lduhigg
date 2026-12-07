@@ -1141,6 +1141,15 @@
 			"toSide": "bottom",
 			"color": "4",
 			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac99",
+			"fromNode": "obsE",
+			"toNode": "44b1aca29b392082",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 If there's pain, count it"
 		}
 	]
 }
