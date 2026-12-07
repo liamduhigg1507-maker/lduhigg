@@ -44,10 +44,13 @@ sections whenever something changes.
   2026-12-07 added a "Live coach" box (type what the prospect said, get the next
   line) and a "Researched calls: they're hiring" script section.
   **Call Flow Chart** artifact (https://claude.ai/artifact/9xon5FhR9eCADKwniybo4d),
-  source `call-flow.html` in the repo: tappable 5-step chart (Open, Goal, Ouch,
-  Often, Gap, Book), cold vs "they're hiring" toggle, first-answer branches,
-  interruption replies. Built 2026-12-07 after Liam asked for a "call flow chart";
-  the original he remembered was never found.
+  source `call-flow.html` in the repo. Liam's real original lives on his laptop at
+  ~/Desktop/Trading/callcover-sales/call-flow.html (not in this repo, never
+  read). Look he wants: one big step card (blue border), then "WHAT DID DAVE SAY?
+  CLICK IT" with big tap buttons, plus boxes for his goal / way now / story / how
+  often / cost. The original also had a Call Dave button for an ElevenLabs bot
+  and auto-fill from transcripts. Our version has the look, the buttons and the
+  boxes (typed by hand), but no call button or auto-fill.
 
 ## How Liam works
 
