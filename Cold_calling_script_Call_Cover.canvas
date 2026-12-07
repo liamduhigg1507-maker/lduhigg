@@ -679,8 +679,8 @@
 			"toNode": "0000000000000012",
 			"fromSide": "bottom",
 			"toSide": "top",
-			"color": "3",
-			"label": "Firm no"
+			"color": "4",
+			"label": "\u21a9 Firm no"
 		},
 		{
 			"id": "link004",
@@ -688,8 +688,8 @@
 			"toNode": "0000000000000006",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Open to talk"
+			"color": "4",
+			"label": "\u21a9 Open to talk"
 		},
 		{
 			"id": "link005",
@@ -697,8 +697,8 @@
 			"toNode": "0000000000000012",
 			"fromSide": "bottom",
 			"toSide": "top",
-			"color": "3",
-			"label": "Runs smoothly"
+			"color": "4",
+			"label": "\u21a9 Runs smoothly"
 		},
 		{
 			"id": "link006",
@@ -706,8 +706,8 @@
 			"toNode": "0000000000000008",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Friction"
+			"color": "4",
+			"label": "\u21a9 Friction"
 		},
 		{
 			"id": "link007",
@@ -715,8 +715,8 @@
 			"toNode": "0000000000000012",
 			"fromSide": "bottom",
 			"toSide": "top",
-			"color": "3",
-			"label": "Declines callback"
+			"color": "4",
+			"label": "\u21a9 Declines callback"
 		},
 		{
 			"id": "link008",
@@ -724,8 +724,8 @@
 			"toNode": "0000000000000002",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Transferred: start again"
+			"color": "4",
+			"label": "\u21a9 Transferred: start again"
 		},
 		{
 			"id": "link009",
@@ -733,8 +733,8 @@
 			"toNode": "0000000000000003",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "That's me"
+			"color": "4",
+			"label": "\u21a9 That's me"
 		},
 		{
 			"id": "link010",
@@ -742,8 +742,8 @@
 			"toNode": "0000000000000004",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Admin friction"
+			"color": "4",
+			"label": "\u21a9 Admin friction"
 		},
 		{
 			"id": "link011",
@@ -751,8 +751,8 @@
 			"toNode": "0000000000000012",
 			"fromSide": "bottom",
 			"toSide": "top",
-			"color": "3",
-			"label": "All streamlined"
+			"color": "4",
+			"label": "\u21a9 All streamlined"
 		},
 		{
 			"id": "link012",
@@ -760,8 +760,8 @@
 			"toNode": "0000000000000006",
 			"fromSide": "left",
 			"toSide": "right",
-			"color": "5",
-			"label": "Back to discovery"
+			"color": "4",
+			"label": "\u21a9 Back to discovery"
 		},
 		{
 			"id": "link013",
@@ -769,8 +769,8 @@
 			"toNode": "0000000000000009",
 			"fromSide": "bottom",
 			"toSide": "top",
-			"color": "5",
-			"label": "Back to the walkthrough"
+			"color": "4",
+			"label": "\u21a9 Back to the walkthrough"
 		},
 		{
 			"id": "link014",
@@ -778,8 +778,8 @@
 			"toNode": "0000000000000008",
 			"fromSide": "left",
 			"toSide": "right",
-			"color": "5",
-			"label": "Back to the call"
+			"color": "4",
+			"label": "\u21a9 Back to the call"
 		},
 		{
 			"id": "link015",
@@ -787,8 +787,8 @@
 			"toNode": "0000000000000009",
 			"fromSide": "left",
 			"toSide": "right",
-			"color": "5",
-			"label": "Happy: back to the walkthrough"
+			"color": "4",
+			"label": "\u21a9 Happy: back to the walkthrough"
 		},
 		{
 			"id": "link016",
@@ -796,8 +796,8 @@
 			"toNode": "0000000000000009",
 			"fromSide": "left",
 			"toSide": "right",
-			"color": "5",
-			"label": "Comfortable"
+			"color": "4",
+			"label": "\u21a9 Comfortable"
 		},
 		{
 			"id": "link017",
@@ -805,8 +805,8 @@
 			"toNode": "0000000000000009",
 			"fromSide": "top",
 			"toSide": "bottom",
-			"color": "5",
-			"label": "Wants to see the return"
+			"color": "4",
+			"label": "\u21a9 Wants to see the return"
 		},
 		{
 			"id": "link018",
@@ -814,8 +814,8 @@
 			"toNode": "0000000000000012",
 			"fromSide": "top",
 			"toSide": "bottom",
-			"color": "3",
-			"label": "No budget"
+			"color": "4",
+			"label": "\u21a9 No budget"
 		},
 		{
 			"id": "link019",
@@ -823,8 +823,8 @@
 			"toNode": "000000000000000a",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Picks a slot"
+			"color": "4",
+			"label": "\u21a9 Picks a slot"
 		},
 		{
 			"id": "link020",
@@ -832,8 +832,8 @@
 			"toNode": "000000000000000b",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Gets the email"
+			"color": "4",
+			"label": "\u21a9 Gets the email"
 		},
 		{
 			"id": "link021",
@@ -841,8 +841,8 @@
 			"toNode": "000000000000000a",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Both of you: pick a slot"
+			"color": "4",
+			"label": "\u21a9 Both of you: pick a slot"
 		},
 		{
 			"id": "link022",
@@ -850,8 +850,8 @@
 			"toNode": "000000000000000a",
 			"fromSide": "left",
 			"toSide": "right",
-			"color": "5",
-			"label": "Back to booking"
+			"color": "4",
+			"label": "\u21a9 Back to booking"
 		},
 		{
 			"id": "link023",
@@ -859,8 +859,8 @@
 			"toNode": "0000000000000009",
 			"fromSide": "right",
 			"toSide": "left",
-			"color": "5",
-			"label": "Then offer the walkthrough"
+			"color": "4",
+			"label": "\u21a9 Then offer the walkthrough"
 		},
 		{
 			"id": "link024",
@@ -879,6 +879,15 @@
 			"toSide": "bottom",
 			"color": "1",
 			"label": "Next call"
+		},
+		{
+			"id": "link900",
+			"fromNode": "000000000000000f",
+			"toNode": "0000000000000002",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Call again at the agreed time"
 		}
 	]
 }
