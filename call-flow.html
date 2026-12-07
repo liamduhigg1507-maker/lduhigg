@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Flow Chart</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#0f1b2d;--soft:#566174;--line:#d8dde6;--navy:#0f1b2d;--amber:#ffc233;--onamber:#0f1b2d;--good:#17703f;--bad:#b3362c;--tint:#fff7e0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1320;--card:#14213a;--ink:#eef1f6;--soft:#a7b2c6;--line:#2a3955;--navy:#060c17;--good:#6fd79c;--bad:#ff9186;--tint:#2a2616}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 0 14px;position:sticky;top:0;z-index:5}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1{margin:0;font-size:22px;letter-spacing:.01em}h1 span{color:var(--amber)}
+header p{margin:2px 0 10px;font-size:13px;opacity:.8}
+.mode{display:flex;gap:6px}
+.mode button{flex:1;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:8px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--amber);color:var(--onamber);border-color:var(--amber);font-weight:700}
+main{padding:14px 0 60px}
+.flow{list-style:none;margin:0;padding:0}
+.step{position:relative;padding-left:44px;padding-bottom:14px}
+.step::before{content:"";position:absolute;left:15px;top:32px;bottom:-2px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.num{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
+.head b{font-size:17px}.head small{display:block;color:var(--soft);font-size:13px}
+.head .chev{transition:transform .15s;flex:none}.head[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.body{padding:0 14px 14px;display:none}.head[aria-expanded="true"]+.body{display:block}
+.say{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--amber);background:var(--tint);border-radius:0 8px 8px 0;font-size:17px}
+.say::before{content:"SAY  ";font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--soft)}
+.note{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.note b{color:var(--ink)}
+.fork{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.fork button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.fork button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.reply{margin-top:8px}
+.exit{margin:6px 0 14px 44px;padding:10px 12px;border:1px dashed var(--bad);border-radius:10px;font-size:14px}
+.exit b{color:var(--bad)}
+h2{font-size:18px;margin:22px 0 8px}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--soft);margin-right:4px}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rules span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--bad);color:var(--bad)}
+footer{font-size:12px;color:var(--soft);margin-top:24px}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Call <span>Flow</span></h1>
+<p>Tap a step to see what to say. Tap a reply to see your answer.</p>
+<div class="mode" role="group" aria-label="Type of call">
+<button type="button" id="mCold" aria-pressed="true">Cold call</button>
+<button type="button" id="mRes" aria-pressed="false">They're hiring</button>
+</div>
+</div></header>
+<main class="wrap">
+<div class="rules" aria-label="Rules">
+<span>Admit it's a cold call</span><span>Ask before you pitch</span><span>Their numbers, not yours</span><span>Price, then quiet</span><span>Two no's = exit</span><span>Say it's an AI if asked</span>
+</div>
+<ol class="flow" id="flow"></ol>
+
+<h2>If they interrupt</h2>
+<div class="card"><div class="body" style="display:block;padding-top:12px" id="inter"></div></div>
+
+<footer>Price: $290 every 4 weeks plus $100 setup. No past clients yet, so never invent customers or stats. Check the Do Not Call Register before dialling.</footer>
+</main>
+<script>
+(function(){
+var res=false;
+var S=[
+{t:"Open",s:"10 seconds",say:function(){return res?
+"Hey [Name], it's Liam, I'm local in the Shire. I saw you're advertising for a [role], so I'll be quick. This is a cold call. Who's covering the phones while you look?":
+"Hey, is this [Name]? It's Liam, I'm local in the Shire. I'll be straight with you, this is a cold call. Got 20 seconds so I can tell you why I rang, and then you can tell me to get lost?"},
+note:function(){return res?"Check the ad is still live first. Never pitch it as replacing the person they're hiring.":"Then ask: \"What happens when someone rings you after hours or on a weekend?\""},
+fork:[
+["Voicemail","Yeah, right.","Then go to the goal question."],
+["Answers everything","So you're always on. What's that like on a weekend?","Skip the catalyst, go to the goal."],
+["Partner or service","How's that been going for you?","Problem: go on. Happy: \"Anything you wish they did differently?\""],
+["Never a problem","Is that the same on your busiest weekends?","Problem: go on. Fine: thank them and leave."],
+["Lost a job","Oh, that's no good. What happened there?","Skip to how often."]]},
+{t:"Goal",s:"what they want",say:function(){return res?"And once they start, what happens to calls after hours and on weekends? What would you ideally want to happen with those?":"Fair enough. What would you ideally want to happen with those calls?"},
+note:function(){return "Write their words down. You say them back at step 5. If it's flat (\"just answer them\"), ask: \"How do you mean?\""}},
+{t:"Ouch",s:"the last time it went wrong",say:function(){return "When's the last time an after-hours call went somewhere else, or you had to take one at a really bad time?"},
+note:function(){return "Then ask: \"What do you mean by that?\" Let them tell the story. Don't fill the gap."}},
+{t:"Often",s:"how big is it",say:function(){return "How often does that happen? ... How does that go for you? ... Roughly how many calls a week do you reckon slip through? ... What's a typical job worth, ballpark?"},
+note:function(){return "<b>They</b> say every number, you never do. Say it back once: \"So two a week at $800, about six grand a month, sound right?\" Then ask: \"Have you tried anything before, like an answering service, an app, or diverting to a mate?\""}},
+{t:"Gap",s:"say it back",say:function(){return "You said you'd want [their goal], and at the moment it's [their way] and some calls get missed. Can I make a suggestion? ... If something picked up after hours, took the details and put the urgent ones straight through to your mobile so you decide, is that something you'd be open to hearing about?"},
+note:function(){return "If they ask the price: \"$290 every four weeks plus $100 setup.\" Then stop talking."}},
+{t:"Book it",s:"keen? time? number?",say:function(){return "I reckon I could help. Keen to have a quick 10-minute chat so you can hear how it works? ... What's easier, tomorrow arvo or Thursday morning? ... Best number or email? ... So that's Thursday morning, on that number."},
+note:function(){return "A real booking is a yes, a time, and a number or email. Repeat it back."}}
+];
+var EX={after:2,text:"<b>Leave politely when:</b> no pain at all, happy already, or a second clear no. \"No worries, thanks for your time. If missed calls start bugging you, I'm around.\" Never pitch again after the second no."};
+var I=[
+["I'm on a job.","No worries. When's a better time for a quick buzz?"],
+["What are you selling?","It's an AI receptionist. It answers the calls you can't get to, takes the details and books jobs in. How do you handle after-hours calls now?"],
+["Is it a robot?","It's an AI, yeah, and it tells callers that if they ask."],
+["Can it just do after hours?","It only picks up calls that would otherwise ring out, so you keep answering during the day."],
+["How much?","$290 every four weeks plus $100 setup. If it catches one job you'd have missed, it's paid for itself."],
+["Just email me.","Sure. What should it answer, so I don't send you junk? ... And 10 minutes Thursday to go through it?"],
+["We tried it before.","That's rough. What happened?"],
+["Not interested.","No worries, thanks for your time."]];
+var flow=document.getElementById("flow");
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function draw(){
+ var open={};[].forEach.call(flow.querySelectorAll(".head"),function(h,i){open[i]=h.getAttribute("aria-expanded")==="true"});
+ flow.innerHTML="";
+ S.forEach(function(s,i){
+  var li=el("li","step");li.appendChild(el("span","num",i+1));
+  var c=el("div","card"),h=el("button","head");h.type="button";
+  h.setAttribute("aria-expanded",open[i]?"true":"false");
+  h.innerHTML="<span><b>"+s.t+"</b><small>"+s.s+"</small></span><span class='chev'>&#9656;</span>";
+  h.onclick=function(){h.setAttribute("aria-expanded",h.getAttribute("aria-expanded")==="true"?"false":"true")};
+  var b=el("div","body");
+  b.appendChild(el("p","say",esc(s.say())));
+  b.appendChild(el("p","note",s.note()));
+  if(s.fork){
+   b.appendChild(el("p","note","<b>Their first answer:</b>"));
+   var f=el("div","fork"),r=el("div","reply");
+   s.fork.forEach(function(x){var q=el("button",null,x[0]);q.type="button";q.setAttribute("aria-pressed","false");
+    q.onclick=function(){[].forEach.call(f.children,function(k){k.setAttribute("aria-pressed","false")});q.setAttribute("aria-pressed","true");
+     r.innerHTML="";r.appendChild(el("p","say",esc(x[1])));r.appendChild(el("p","note",esc(x[2])))};f.appendChild(q)});
+   b.appendChild(f);b.appendChild(r);
+  }
+  c.appendChild(h);c.appendChild(b);li.appendChild(c);flow.appendChild(li);
+  if(i===EX.after){var x=el("li","exit",EX.text);flow.appendChild(x)}
+ });
+}
+var inter=document.getElementById("inter");
+var ib=el("div","fork"),ir=el("div","reply");
+I.forEach(function(x){var q=el("button",null,x[0]);q.type="button";q.setAttribute("aria-pressed","false");
+ q.onclick=function(){[].forEach.call(ib.children,function(k){k.setAttribute("aria-pressed","false")});q.setAttribute("aria-pressed","true");
+  ir.innerHTML="";ir.appendChild(el("p","say",esc(x[1])));ir.appendChild(el("p","note","Then go back to where you were."))};ib.appendChild(q)});
+inter.appendChild(el("p","note","They say..."));inter.appendChild(ib);inter.appendChild(ir);
+function setMode(r){res=r;document.getElementById("mCold").setAttribute("aria-pressed",!r);document.getElementById("mRes").setAttribute("aria-pressed",r);draw()}
+document.getElementById("mCold").onclick=function(){setMode(false)};
+document.getElementById("mRes").onclick=function(){setMode(true)};
+draw();
+})();
+</script>
+</body>
+</html>

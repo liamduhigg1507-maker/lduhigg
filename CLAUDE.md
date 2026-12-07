@@ -43,6 +43,11 @@ sections whenever something changes.
   ElevenLabs voice prospects + scorecards + call sheet. Liam's main practice app.
   2026-12-07 added a "Live coach" box (type what the prospect said, get the next
   line) and a "Researched calls: they're hiring" script section.
+  **Call Flow Chart** artifact (https://claude.ai/artifact/9xon5FhR9eCADKwniybo4d),
+  source `call-flow.html` in the repo: tappable 5-step chart (Open, Goal, Ouch,
+  Often, Gap, Book), cold vs "they're hiring" toggle, first-answer branches,
+  interruption replies. Built 2026-12-07 after Liam asked for a "call flow chart";
+  the original he remembered was never found.
 
 ## How Liam works
 
