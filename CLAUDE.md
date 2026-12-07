@@ -63,7 +63,13 @@ sections whenever something changes.
   hide numbers behind click-to-reveal; Liam gets them from the Google Maps listing.
   Plan: calls Tue-Thu 6:45-7:30am and 3:30-5pm, confirm booked meetings by text
   within 5 minutes, calendar event with his boxes pasted in, reminder the day before.
-  Gap: no demo receptionist line built yet for "hear it take a call".
+  Demo receptionist (found 2026-12-07, already built, not new): ElevenLabs agent
+  **"Call Cover Demo (CCnew voice)"**, agent_6101m8rg4gqwe0ctqd70k0jb8n4q, persona Dan
+  (Aussie, Example Plumbing, save_job tool that texts the plumber and pencils the
+  calendar, says it's an AI if asked). Try it: https://elevenlabs.io/app/talk-to?agent_id=agent_6101m8rg4gqwe0ctqd70k0jb8n4q
+  Other demos in the workspace: Davo (Jack voice), Cronulla Surf x2, Coastline Plumbing.
+  Remaining gap: no real phone number yet (workspace has 0 numbers). Needs a Twilio
+  AU number imported into ElevenLabs, or share the talk-to link.
 - **Mock call lessons (2026-12-07, 63 min with Devin from sales college, via Fathom
   transcript Liam pasted):** Call 1 was salesy ("Hi I'm Liam from Call Cover...")
   and he got lost in the app. Call 3 was a big improvement. Fixes to apply:
