@@ -83,6 +83,11 @@ sections whenever something changes.
   Caution: "law of averages" (next call is due to book) is not true, every call is
   independent. Keep the "free" framing honest: the call is free, not the service.
   Slip to fix: "60 grand a month" should be "a year".
+  Call Flow Chart rebuilt 2026-12-07 on Devin's Obsidian canvas (Cold_calling_script_2.canvas,
+  Worcester/UK version): main path owner -> capacity -> permission -> why -> busy -> who -> count
+  -> job value -> lost jobs -> say back -> worth a look -> exact time -> email, plus 12 objection
+  cards in a "they said something else" bar (busy, not interested, got someone, price, budget,
+  bad experience 3 steps, AI, too busy, email, experience, partner).
 
 ## How Liam works
 

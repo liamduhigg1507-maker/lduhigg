@@ -31,6 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-app
 .opts button{width:100%;text-align:left;padding:16px 18px;font:inherit;font-size:18px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .opts button:active{background:var(--line)}
 .opts button.exit{border-color:var(--bad);color:var(--bad)}
+.opts.objs{grid-template-columns:1fr 1fr}
+.opts.objs button{font-size:15px;padding:12px 12px}
 .nav{display:flex;gap:8px;margin-top:14px}
 .nav button{padding:10px 16px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;font:inherit;font-size:15px;cursor:pointer}
 .boxes{display:grid;gap:8px}
@@ -68,7 +70,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 </div>
 
 <div class="rules" aria-label="Rules">
-<span>Admit it's a cold call</span><span>Ask before you pitch</span><span>Their numbers, not yours</span><span>Price, then quiet</span><span>Two no's = exit</span><span>Say it's an AI if asked</span>
+<span>Admit it's a cold call</span><span>Ask before you pitch</span><span>Their numbers, not yours</span><span>Price: the call is free, then quiet</span><span>Exact day, time, email</span><span>Two no's = exit</span><span>Say it's an AI if asked</span>
 </div>
 </div>
 <script>
@@ -79,60 +81,117 @@ function nm(){return $("name").value.trim()||"Dave"}
 function tr(){return $("trade").value.trim()||"plumbers"}
 function v(id,f){return $(id).value.trim()||f}
 var N={
-open:{n:1,t:"Opener",say:function(){return res?
- ["Hi, is this "+nm()+"?","Hey "+nm()+", I'm Liam from Call Cover. I saw you're advertising for a [role], so I'll be quick. This is a cold call. Who's covering the phones while you look?"]:
- ["Hi, is this "+nm()+"?","Hey "+nm()+", I'm Liam from Call Cover. I found you on Google while I was looking up "+tr()+" around here. This is a cold call, and you're probably on a job, so I'll be quick.","What happens when someone rings you after hours or on a weekend?"]},
- tip:function(){return res?"Check the ad is still live. Never pitch it as replacing the person they're hiring.":""},
+open:{n:1,t:"Check who answered",say:function(){return ["Hi, is that "+nm()+"?","Brilliant. Am I speaking with the owner, by any chance?"]},
+ tip:function(){return "Short and normal. Don't say your name or pitch yet. The first 10 seconds decide it."},
  q:"What did he say?",
- o:[["\"Voicemail, I ring back.\"","goal","Yeah, right."],
-    ["\"I answer everything.\"","goal","So you're always on. What's that like on a weekend?",1],
-    ["\"My wife / partner / a service picks up.\"","goal","How's that been going for you?",1],
-    ["\"Never been a problem.\"","goal","Is that the same on your busiest weekends?",1],
-    ["\"I lost a job / it's a pain.\" (only the headline)","often","Oh, that's no good. What happened there?",1],
-    ["\"Not interested.\"","exit"]]},
-goal:{n:2,t:"His goal",say:function(){return ["Fair enough. What would you ideally want to happen with those calls?"]},
- tip:function(){return "Put his exact words in the goal box. You say them back at step 7."},
+ o:[["\"Yeah, I'm the owner.\"","cap"],["\"No, it's someone else.\"","other"],["Wrong business","exit"]]},
+other:{n:"1b",t:"Someone else answered",say:function(){return ["Okay, who normally looks after customer enquiries and bookings? Is there a good time to catch them?"]},
+ tip:function(){return "Landline usually means staff. Get a name and a day and time to ring back, then log it."},
+ q:"What did they say?",
+ o:[["\"That'd be me.\"","cap"],["Gives a name and a callback time","restart"],["Offers to transfer you","open"],["\"Not interested.\"","exit"]]},
+cap:{n:2,t:"Ask about capacity",say:function(){return ["Quick question for you. Are you guys currently looking to take on more customers, or are you pretty much at capacity?"]},
+ tip:function(){return "Sounds like a normal call, not a pitch. Let them answer."},
  q:"What did he say?",
- o:[["He gives a clear goal","ouch"],["Flat: \"just answer them, I guess\" / \"dunno\"","ouch","How do you mean?",1],["\"Never an issue, we're fine.\"","exit"]]},
-ouch:{n:3,t:"Ouch",say:function(){return ["How long have you been doing it that way? And what got you started doing it that way?","When's the last time an after-hours call went somewhere else, or you had to take one at a really bad time?"]},
- tip:function(){return "Let him tell the story. Don't fill the gap. Put it in the story box."},
+ o:[["\"Yeah, happy to take more.\" / \"Pretty busy, but could fit a few.\"","ask"],["\"Fully booked, at capacity.\"","capfull"],["\"What's this about?\"","ask","I'll tell you in a sec. Quick question first, are you taking on more work at the moment?",1],["\"I'm busy right now.\"","ask","No problem at all. When's better, later this arvo or tomorrow?",1]]},
+capfull:{n:"2b",t:"At capacity",say:function(){return ["That's fair enough. Is there anything on the admin side that's taking up more of your time than you'd like, or have you got that pretty streamlined too?"]},
+ tip:function(){return "Shift from winning customers to saving time."},
  q:"What did he say?",
- o:[["He tells a story","often"],["\"Yeah, it's happened.\" (no story)","often","What do you mean by that?",1],["\"Never happens.\"","often","Is that the same on your busiest weekends?",1]]},
-often:{n:4,t:"How often",say:function(){return ["How often does that happen?"]},
- tip:function(){return ""},
+ o:[["Admin is eating his time","ask"],["\"All streamlined.\"","exit"]]},
+ask:{n:3,t:"Ask permission",say:function(){return res?
+ ["The reason I ask is I saw you're advertising for a [role]. I'll be upfront, this is a cold call. Could I quickly explain why I've rung, and you tell me if it's relevant?"]:
+ ["Brilliant. The reason I ask is I'm starting an AI receptionist business here in the Shire. I'll be upfront, it's a cold call, but could I quickly explain why I've rung, and you tell me if it's relevant?"]},
+ tip:function(){return "Say your name AFTER they say go ahead. Check the ad is still live if it's a researched call."},
  q:"What did he say?",
- o:[["He gives a number","impact"],["Vague: \"now and then\"","impact","Roughly how many a week do you reckon?",1]]},
-impact:{n:5,t:"Impact",say:function(){return ["Yeah, fair. How does that go for you?"]},
- tip:function(){return ""},
+ o:[["\"Go ahead, quickly.\"","why"],["\"I'm busy now.\"","obBusyNow"],["\"Not interested.\"","obNo"]]},
+why:{n:4,t:"Why you called",say:function(){return ["So, my name's Liam, and I'm looking at how local "+tr()+" are handling missed calls, following up with customers and managing bookings."]},
+ tip:function(){return "One sentence. Then straight into the question."},
  q:"What did he say?",
- o:[["He says what it costs him","numbers"],["\"It's a pain.\"","numbers","How do you mean?",1]]},
-numbers:{n:6,t:"The numbers",say:function(){return ["Roughly how many after-hours or weekend calls a week do you reckon you miss, or have to chase?","What's a typical job worth to you, ballpark?","What's that over a month, if even a couple were real jobs?"]},
- tip:function(){return "He says every number. You never do. Put it in the cost box."},
+ o:[["Carry on / says nothing","busy"],["\"What exactly do you do?\"","obWhat"]]},
+busy:{n:5,t:"When you're busy",say:function(){return ["I'm curious. When a new customer rings while you're on a job, how do you normally handle that?"]},
+ tip:function(){return "Let him talk. Put his goal and his way in the boxes."},
  q:"What did he say?",
- o:[["He gives numbers","tried"],["\"Money's nothing to me.\"","exit"]]},
-tried:{n:7,t:"Tried before",say:function(){return ["Have you tried anything for this before, like an answering service, an app, or diverting to a mate?"]},
- tip:function(){return ""},
+ o:[["\"Voicemail, I ring back.\"","who"],["\"A few slip through.\"","who"],["\"We answer everything.\"","who","So you're always on. What's that like on a weekend?",1],["\"Never an issue.\"","who","Is that the same on your busiest weekends?",1]]},
+who:{n:6,t:"Who handles it",say:function(){return ["And is that something you're personally managing, or have you got someone doing that for you?"]},
+ tip:function(){return "Listen for missed enquiries, slow follow-up, time spent on bookings. If he's got staff or an apprentice on it, say \"how's that going?\""},
  q:"What did he say?",
- o:[["\"Never tried anything.\"","gap","What's stopped you from sorting it so far?",1],["\"Yeah, I tried something.\"","gap","What sort of result did you get? Is there anything you wish it did differently?",1]]},
-gap:{n:8,t:"Say it back",say:function(){return ["You said you'd want "+v("bGoal","[his goal]")+", and at the moment it's "+v("bWay","[his way]")+" and some calls get missed. Can I make a suggestion?","If something picked up after hours, took the details and put the urgent ones straight through to your mobile so you decide whether to take it, is that something you'd be open to hearing about?"]},
- tip:function(){return v("bCost","")?"His numbers: "+v("bCost",""):""},
+ o:[["Mostly me","count"],["Someone else (wife, apprentice, service)","count","How's that going for you?",1],["\"It's all fine.\"","exit"]]},
+count:{n:7,t:"How many calls",say:function(){return ["How many calls would you say you miss in a day, or in a week?"]},
+ tip:function(){return "Now he's aware of the problem. \"A few\" isn't a problem to him yet. Get a number."},
  q:"What did he say?",
- o:[["\"Yeah, I'd be open to hearing it.\"","book"],["\"What does it cost?\"","book","It's $290 every four weeks plus $100 setup. If it catches one job you'd have missed, it's paid for itself.",1],["\"Is it a robot?\"","book","It's an AI, yeah, and it tells callers that if they ask.",1],["\"Not interested.\"","exit"]]},
-book:{n:9,t:"Book it",say:function(){return ["I reckon I could help you out there. Keen to have a quick 10-minute chat so you can hear how it works?"]},
- tip:function(){return ""},
+ o:[["He gives a number","job"],["Vague: \"not many\"","job","Roughly? One a day, one a week?",1]]},
+job:{n:8,t:"What's a job worth",say:function(){return ["And when you miss those, do you find the customer's already gone elsewhere?","Out of curiosity, what's an average job worth to you?"]},
+ tip:function(){return "He says every number. You never do. Dollars, not pounds. Put it in the cost box."},
  q:"What did he say?",
- o:[["\"Yeah, alright.\"","time"],["\"Just email me something.\"","time","Sure. What should it answer, so I don't send you junk? ... And 10 minutes Thursday to go through it?",1],["\"No, not keen.\"","exit"]]},
-time:{n:10,t:"Lock the time",say:function(){return ["Sweet. What's easier for you, tomorrow arvo or Thursday morning?"]},
- tip:function(){return ""},
+ o:[["He gives a job value","lose"],["\"Why are you asking?\"","lose","Just so I can see if it's even worth the call. Ballpark?",1]]},
+lose:{n:9,t:"Lost jobs",say:function(){return ["And how often do you reckon you actually lose a job because of that?"]},
+ tip:function(){return "Get a number. This is the pain. Then the next step says it back as a fact."},
  q:"What did he say?",
- o:[["He picks a time","num"]]},
-num:{n:11,t:"Number, then repeat",say:function(){return ["What's the best number or email?","So that's [day and time], on that number. Cheers, "+nm()+"."]},
- tip:function(){return "A real booking is a yes, a time and a number. Repeat it back."},
+ o:[["He gives a number","fact"],["\"Hard to say.\"","fact","Roughly, once a month? Once a week?",1]]},
+fact:{n:10,t:"Say it back, then stop",say:function(){return ["So if you're missing "+v("bOften","[X]")+" and a job's worth "+v("bCost","[$ per job]")+", that's roughly [$ a month] going to someone else.","(Then say nothing. Let it sink in.)"]},
+ tip:function(){return "State it as a fact. Do NOT ask \"is that something you want to fix?\". Silence. He should say it, not you. His goal: "+v("bGoal","...")},
+ q:"What did he say?",
+ o:[["\"Yeah, that's a lot.\" / \"Fair point.\"","solution"],["\"That's just how it is.\"","solution","Most do. That's why I'm ringing. Is it fine, or would you rather not lose them?",1],["\"Not a problem for me.\"","exit"]]},
+solution:{n:11,t:"Worth a look",say:function(){return ["From what you've just told me, I think there's something really worth looking at. There are ways of answering those calls, taking the details and booking the job in your calendar without you doing it by hand.","What I'd be happy to do is show you how it'd work for your business. The call's free, no obligation. Would you be open to 15 minutes?"]},
+ tip:function(){return "Short. End on the question. The call is free; the service isn't, so don't call it free."},
+ q:"What did he say?",
+ o:[["\"Yeah, alright.\"","time"],["\"How much is it?\"","obPrice"],["\"I'm too busy for a meeting.\"","obBusyMeet"],["\"We tried something and it was bad.\"","obBad"],["\"I don't trust AI.\"","obAI"],["\"No budget.\"","obBudget"],["\"Just email me.\"","obEmail"],["\"Not interested.\"","exit"]]},
+time:{n:12,t:"Exact day and time",say:function(){return ["Great. Would Tuesday morning or Thursday afternoon suit better?","(Then pin an exact time, like Thursday 4pm.)"]},
+ tip:function(){return "Offer two real slots. \"Later this week\" is not a booking."},
+ q:"What did he say?",
+ o:[["He picks a day and time","num"],["\"I'll let you know.\"","num","Easier if I lock something in now, you can move it. Thursday 4pm?",1]]},
+num:{n:13,t:"Email, then repeat it back",say:function(){return ["What's the best email to send the invite to?","So that's [day, time], and I'll send the invite to [email]. Cheers, "+nm()+"."]},
+ tip:function(){return "A real booking is a day, a time and an email, said back. Put his boxes in the calendar invite."},
  q:"",o:[["Call done. Start the next one","restart"]]},
+obBusyNow:{ob:1,n:"",t:"\"I'm busy right now\"",say:function(){return ["No problem at all. When's a better time for a quick ring, later this arvo or tomorrow morning?"]},
+ tip:function(){return "Agree a specific time and log it."},q:"What did he say?",
+ o:[["He gives a time","restart"],["Declines a callback","exit"],["Back to where I was","back"]]},
+obNo:{ob:1,n:"",t:"\"Not interested\"",say:function(){return ["No worries. Just out of curiosity, is that because you've already got something handling the calls, or it's just not a priority at the moment?"]},
+ tip:function(){return "Only if he sounds open. A firm no gets a polite exit. Two no's = leave."},q:"What did he say?",
+ o:[["Opens up / mentions a gap","busy"],["Firm no","exit"],["Back to where I was","back"]]},
+obHave:{ob:1,n:"",t:"\"We've already got someone\"",say:function(){return ["Fair enough. Is most of that handled already, or is someone still having to do it manually?"]},
+ tip:function(){return "Look for real friction. Respect their staff."},q:"What did he say?",
+ o:[["Describes friction","busy"],["Runs smoothly","exit"],["Back to where I was","back"]]},
+obWhat:{ob:1,n:"",t:"\"What exactly do you do?\"",say:function(){return ["I look at where tradies lose customers on missed calls, and I set up an AI receptionist that picks up, takes the details and books it in. It really depends on the business, so how do you handle it at the moment?"]},
+ tip:function(){return "Plain outcome, then back to a question."},q:"What did he say?",
+ o:[["Back to the call","back"]]},
+obPrice:{ob:1,n:"",t:"\"How much is it?\"",say:function(){return ["The call's free. What it costs depends on what you need. That's what the call is for, to see your set-up, what we could improve and whether it makes sense for you."]},
+ tip:function(){return "Never lead with price on a cold call. Say the line, then ask to book."},q:"What did he say?",
+ o:[["Happy with that","time"],["Asks again for a number","obPrice2"],["Back to where I was","back"]]},
+obPrice2:{ob:1,n:"",t:"They insist on a price",say:function(){return ["It's from $290 every four weeks, plus $100 setup. It depends on what you need. If it catches one job you'd have missed, it pays for itself. Is that in the ballpark?"]},
+ tip:function(){return "Say it once, plainly, then stop talking."},q:"What did he say?",
+ o:[["Comfortable","time"],["\"No budget.\"","obBudget"],["Back to where I was","back"]]},
+obBudget:{ob:1,n:"",t:"\"No budget for that\"",say:function(){return ["Completely understandable. Is it more that you're not looking to invest in anything right now, or that you'd need to see it actually brings in a return?"]},
+ tip:function(){return "Find out if it's no money or doubt about the return."},q:"What did he say?",
+ o:[["Wants to see the return","time"],["Past bad experience comes out","obBad"],["No money, firm","exit"],["Back to where I was","back"]]},
+obBad:{ob:1,n:"",t:"Bad past experience: 1. Clarify",say:function(){return ["That's interesting. When you say it didn't work, what specifically went wrong?"]},
+ tip:function(){return "Don't defend yourself. Get the exact problem. Put it in the story box."},q:"What did he say?",
+ o:[["He explains","obBad2"],["Back to where I was","back"]]},
+obBad2:{ob:1,n:"",t:"Bad past experience: 2. Isolate",say:function(){return ["Right, so it sounds like your biggest worry isn't the cost, it's spending money on something that ends up making more work for you. Is that fair to say?"]},
+ tip:function(){return "Wait for a yes. If he disagrees, find the real worry."},q:"What did he say?",
+ o:[["\"Yeah, exactly.\"","obBad3"],["\"No, it's something else.\"","obBad"]]},
+obBad3:{ob:1,n:"",t:"Bad past experience: 3. Open the door",say:function(){return ["If I could show you a way of capturing the right customer details without the extra admin or the double bookings and texts, would that be something you'd be open to exploring?"]},
+ tip:function(){return "Then go straight to booking. No price here."},q:"What did he say?",
+ o:[["\"Yeah, if it works.\"","time"],["Still no","exit"]]},
+obAI:{ob:1,n:"",t:"\"I don't trust AI\"",say:function(){return ["That's understandable. What's your worry with it, wrong details or customers hating it?","(It is an AI. Say so honestly, and that it tells callers if they ask. Then talk about the job: it takes the details and texts you.)"]},
+ tip:function(){return "Don't hide that it's AI. Focus on the specific worry."},q:"What did he say?",
+ o:[["Worry named, still open","time"],["Firm no","exit"],["Back to where I was","back"]]},
+obBusyMeet:{ob:1,n:"",t:"\"Too busy for a meeting\"",say:function(){return ["I completely understand. That's actually part of the reason I think it could help, taking some of that off your plate. Would Monday arvo or Tuesday morning suit for 15 minutes?"]},
+ tip:function(){return "Tie it to the workload he mentioned. Two real slots."},q:"What did he say?",
+ o:[["He picks one","time"],["Declines","exit"],["Back to where I was","back"]]},
+obEmail:{ob:1,n:"",t:"\"Just send me an email\"",say:function(){return ["Yeah, absolutely. So I don't send you something irrelevant, is it more the missed calls side or the booking side that'd be useful?"]},
+ tip:function(){return "Get the email, send a short note about the issue he picked, then try to lock a 10 minute call."},q:"What did he say?",
+ o:[["Gives the email","time","Great, I'll send that now. And is a quick 10 minutes Thursday ok to go through it?",1],["Back to where I was","back"]]},
+obExp:{ob:1,n:"",t:"\"Have you done this before?\"",say:function(){return ["I'm early in building it, so I'm working closely with my first few clients. That's why I'd rather show you exactly how it'd work before you commit to anything."]},
+ tip:function(){return "Be honest. No past clients yet. Don't invent any."},q:"What did he say?",
+ o:[["Back to the call","back"]]},
+obPartner:{ob:1,n:"",t:"\"I need to ask my partner\"",say:function(){return ["Of course. Would it make sense to do a quick call with both of you, so you both see it?"]},
+ tip:function(){return "Include the decision-makers."},q:"What did he say?",
+ o:[["Yes","time"],["Wants to talk first: agree a callback","restart"],["Back to where I was","back"]]},
 exit:{n:"",t:"Leave politely",say:function(){return ["No worries, thanks for your time. If missed calls ever start bugging you, I'm around. Cheers, "+nm()+"."]},
- tip:function(){return "Two clear no's, no pain, or happy already: leave. Never pitch again after the second no."},
+ tip:function(){return "Two clear no's, no pain, or happy already: leave. Never pitch again after the second no. Log it."},
  q:"",o:[["Start the next call","restart"]]}
 };
+var OBJ=[["Busy now","obBusyNow"],["Not interested","obNo"],["Got someone","obHave"],["What do you do?","obWhat"],["How much?","obPrice"],["No budget","obBudget"],["Bad experience","obBad"],["Don't trust AI","obAI"],["Too busy to meet","obBusyMeet"],["Email me","obEmail"],["Done this before?","obExp"],["Ask my partner","obPartner"]];
 var pre=null;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function draw(){
@@ -149,9 +208,12 @@ function draw(){
   var bt=el("button",o[1]==="exit"?"exit":"",o[0]);bt.type="button";
   bt.onclick=function(){
    if(o[1]==="restart"){hist=[];cur="open";pre=null;["bGoal","bWay","bStory","bOften","bCost"].forEach(function(i){$(i).value=""});draw();return}
+   if(o[1]==="back"){var h=hist.pop();if(h){cur=h[0];pre=h[1]}else{cur="open";pre=null}draw();window.scrollTo(0,0);return}
    hist.push([cur,pre]);cur=o[1];pre=o[3]?o[2]:null;draw();window.scrollTo(0,0)};
   g.appendChild(bt)});
  st.appendChild(g);
+ if(!n.ob&&cur!=="exit"){st.appendChild(el("div","label","OR THEY SAID SOMETHING ELSE:"));var ob=el("div","opts objs");
+  OBJ.forEach(function(x){var b2=el("button",null,x[0]);b2.type="button";b2.onclick=function(){hist.push([cur,pre]);cur=x[1];pre=null;draw();window.scrollTo(0,0)};ob.appendChild(b2)});st.appendChild(ob)}
  if(hist.length){var nv=el("div","nav");var bk=el("button",null,"← Back");bk.type="button";
   bk.onclick=function(){var h=hist.pop();cur=h[0];pre=h[1];draw()};nv.appendChild(bk);st.appendChild(nv)}
 }
