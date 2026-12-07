@@ -39,7 +39,10 @@ sections whenever something changes.
   (https://claude.ai/artifact/FTckUkkWCSE8jcSDzeJ8Hw), brand "Call Cover", HOOK
   call framework. Cue card -> say the line -> reveal. Lesson 10 "Researched
   calls" added 2026-12-07 for leads found hiring an admin/receptionist.
-  (Older "Cold Call Dojo" artifact also exists.)
+  **Cold Call Dojo** artifact (https://claude.ai/artifact/A6h45XiftErMGKvfLBmzHw):
+  ElevenLabs voice prospects + scorecards + call sheet. Liam's main practice app.
+  2026-12-07 added a "Live coach" box (type what the prospect said, get the next
+  line) and a "Researched calls: they're hiring" script section.
 
 ## How Liam works
 
