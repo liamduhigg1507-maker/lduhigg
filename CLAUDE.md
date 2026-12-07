@@ -64,6 +64,25 @@ sections whenever something changes.
   Plan: calls Tue-Thu 6:45-7:30am and 3:30-5pm, confirm booked meetings by text
   within 5 minutes, calendar event with his boxes pasted in, reminder the day before.
   Gap: no demo receptionist line built yet for "hear it take a call".
+- **Mock call lessons (2026-12-07, 63 min with Devin from sales college, via Fathom
+  transcript Liam pasted):** Call 1 was salesy ("Hi I'm Liam from Call Cover...")
+  and he got lost in the app. Call 3 was a big improvement. Fixes to apply:
+  (1) Opener: "Is this [business]? Am I speaking with the owner?" then "Are you
+  taking on more customers or at capacity?" THEN admit it's a cold call and ask
+  permission. (2) Discovery before pitch: how do you handle calls when busy, is it
+  you or someone else, how many missed a day/week, average job worth, do you lose
+  jobs. (3) Say their numbers back as a fact (no "do you want to fix that?"), then
+  one short question. (4) Never volunteer price on a cold call; "the first call is
+  free, depends what you need". Only give "from $290" if they push twice, then stop
+  talking. (5) Budget / bad past AI experience: clarify what went wrong, isolate the
+  real worry, "if I could show you X without Y, open to 15 min?". (6) Book an exact
+  day + time + email and repeat it back ("later this week" is not a booking).
+  (7) Not owner on a landline: ask who handles bookings and when to call back.
+  (8) Talk less than them; every card ends in a question. Use the app to learn the
+  script, the flow chart on the call. Say dollars, not pounds (Devin is UK).
+  Caution: "law of averages" (next call is due to book) is not true, every call is
+  independent. Keep the "free" framing honest: the call is free, not the service.
+  Slip to fix: "60 grand a month" should be "a year".
 
 ## How Liam works
 
