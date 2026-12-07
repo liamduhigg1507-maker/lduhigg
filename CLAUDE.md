@@ -49,8 +49,9 @@ sections whenever something changes.
   read). Look he wants: one big step card (blue border), then "WHAT DID DAVE SAY?
   CLICK IT" with big tap buttons, plus boxes for his goal / way now / story / how
   often / cost. The original also had a Call Dave button for an ElevenLabs bot
-  and auto-fill from transcripts. Our version has the look, the buttons and the
-  boxes (typed by hand), but no call button or auto-fill.
+  and auto-fill from transcripts. Our version has the look, the buttons, the
+  boxes (typed by hand) and a Call Dave link (opens the ElevenLabs talk-to page
+  in a new tab, same agent as the Cold Call Dojo), but no auto-fill.
 
 ## How Liam works
 

@@ -10,6 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+.call{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;margin-bottom:6px;background:var(--blue);color:#fff;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none}
+.callnote{margin:0 0 14px;font-size:13px;color:var(--soft)}
 .top{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:10px}
 .top input{width:100%;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
 .mode{display:flex;gap:8px;margin-bottom:6px}
@@ -38,6 +40,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 </head>
 <body>
 <div class="wrap">
+<a class="call" href="https://elevenlabs.io/app/talk-to?agent_id=agent_0801m8b6bax3e6rb9m54m3p9p79v" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call Dave</a>
+<p class="callnote">Opens the ElevenLabs call in a new tab. Allow the microphone there, then come back here and follow the steps.</p>
 <div class="top">
 <input id="name" type="text" placeholder="Their name (Dave)" aria-label="Their name">
 <input id="trade" type="text" placeholder="Their trade (plumbers)" aria-label="Their trade">
