@@ -31,6 +31,10 @@ sections whenever something changes.
   on SEEK. SEEK blocks fetches (403), so the ad dates weren't verified.
   Killed: Xflow, Chrome Plumbing, Nisbet (couldn't verify), Priority Plus
   (already has a staffed office).
+- Liam: not plumbers only, all trades. Wider hunt added Lippiatt Electrical
+  (Kirrawee, ~13 reviews, hiring an admin, uses ServiceM8) and Endeavour Air
+  Conditioning (Mortdale, est. 1988, hiring a coordinator at $80–85k; bigger, so a
+  weaker fit). No pest/locksmith/roofing/garage-door hiring signals found.
 
 ## How Liam works
 
