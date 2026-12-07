@@ -15,6 +15,19 @@ sections whenever something changes.
 - **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
   an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
 
+## Second offer: AI receptionist (added 2026-12-07)
+
+- Answers missed and after-hours calls, takes details, pencils jobs into the
+  tradie's calendar. Plumbers first, then other tradies.
+- **Price:** $290 every 4 weeks + $100 setup. Sutherland Shire. Sells by cold
+  call. No past clients yet.
+- **"client-hunter" skill:** Liam asked for it in 4+ chats on 2026-12-07. It is
+  NOT on the account: not in ListSkills, SearchSkills, the plugin catalog, the
+  repo or ~/.claude. A fresh chat didn't fix it. Don't tell him to start a new
+  chat again. Ask him to paste the skill's own text (the SKILL.md) or check
+  claude.ai Settings → Capabilities/Skills that it's uploaded and switched on.
+  Call openers + objection handling were already given by hand.
+
 ## How Liam works
 
 - Usually on his phone (iOS app), sometimes on a laptop. Messages are short. Ask
