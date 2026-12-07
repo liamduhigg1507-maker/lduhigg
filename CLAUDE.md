@@ -58,6 +58,13 @@ sections whenever something changes.
   opened in Claude with the ElevenLabs connector; capabilities mcp + sample are
   declared on the artifact (declare_capabilities, after publishing).
 
+- Phone numbers (2026-12-07): only Endeavour Air Conditioning, Mortdale, 02 9585 9955
+  (directory + press release, unconfirmed on their own site) was findable. The others
+  hide numbers behind click-to-reveal; Liam gets them from the Google Maps listing.
+  Plan: calls Tue-Thu 6:45-7:30am and 3:30-5pm, confirm booked meetings by text
+  within 5 minutes, calendar event with his boxes pasted in, reminder the day before.
+  Gap: no demo receptionist line built yet for "hear it take a call".
+
 ## How Liam works
 
 - Usually on his phone (iOS app), sometimes on a laptop. Messages are short. Ask
