@@ -374,6 +374,106 @@
 			"width": 420,
 			"height": 205,
 			"color": "6"
+		},
+		{
+			"id": "grpPractice",
+			"type": "group",
+			"x": -1040,
+			"y": 3150,
+			"width": 1500,
+			"height": 1030,
+			"color": "6",
+			"label": "Objections from my practice calls"
+		},
+		{
+			"id": "obsA",
+			"type": "text",
+			"x": -1020,
+			"y": 3200,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## What are you selling? / What's this about?\n\n*Heard in: Friendly Dave, twice. You answered with a feature dump, or froze ('Um, well, hmm').*\n\n> Fair question. I help tradies stop losing jobs when they can't get to the phone.\n>\n> Before I say any more, how do you handle calls when you're out on a job?\n\n**Tip** \u00b7 One sentence, then a question. Never list features here."
+		},
+		{
+			"id": "obsB",
+			"type": "text",
+			"x": -550,
+			"y": 3200,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"Will it sound like a robot to my customers?\"\n\n*Heard in: Friendly Dave (you went silent for 20 seconds and the call ended).*\n\n> Fair worry. It is an AI, and it tells callers so if they ask. It's built to sound natural, it takes the job details and texts you, and you ring them back.\n>\n> What would worry you most about a customer talking to it?\n\n**Tip** \u00b7 Be honest it's AI. Ask what the worry is. Offer to let them hear it: text them the demo link. Never go quiet."
+		},
+		{
+			"id": "obsC",
+			"type": "text",
+			"x": -80,
+			"y": 3200,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"I've tried this before / free call, heard that one before\"\n\n*Heard in: Friendly Dave, Busy Rick.*\n\n> Fair enough, I'd feel the same. That's why I'm not asking you to sign anything. It's 15 minutes, you hear how it works, and if it's not for you, you tell me.\n>\n> What went wrong last time?\n\n**Tip** \u00b7 Then use the 3-step bad-experience chain (Clarify, Isolate, Open the door). No price."
+		},
+		{
+			"id": "obsD",
+			"type": "text",
+			"x": -1020,
+			"y": 3520,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"I'm not tech savvy\"\n\n*Heard in: Friendly Dave.*\n\n> That's actually the point, you don't set anything up. I do it all. You just get a text with the job details.\n>\n> Would 15 minutes where I show you on your phone work?\n\n**Tip** \u00b7 Make it easy. Don't explain how it works."
+		},
+		{
+			"id": "obsE",
+			"type": "text",
+			"x": -550,
+			"y": 3520,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"I answer every call myself. It's never a problem.\"\n\n*Heard in: After-hours Dave. You asked the same question 3 times and got \"I just answered that\".*\n\n> Fair enough, that's impressive. Does it ever cost you, like a weekend or a family dinner you had to leave?\n\n(Only ask ONE new angle. If it's still \"no\", leave politely.)\n\n**Tip** \u00b7 Never repeat a question. Accept the answer, then try one different angle. Two no's = exit."
+		},
+		{
+			"id": "obsF",
+			"type": "text",
+			"x": -80,
+			"y": 3520,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"I'm not paying someone to sit by the phone\"\n\n*Heard in: Friendly Dave.*\n\n> Nobody should. It isn't a person, so it costs way less than a wage. The exact price depends on what you need, and that's what the free 15 minutes is for.\n>\n> Would you be open to that?\n\n**Tip** \u00b7 They raised money, so don't dodge. Say it's not a person, then book. Number only if they ask twice."
+		},
+		{
+			"id": "obsG",
+			"type": "text",
+			"x": -1020,
+			"y": 3840,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"I've only got a minute / make it quick / job on\"\n\n*Heard in: Busy Rick, Friendly Dave, After-hours Dave.*\n\n> No dramas. One quick question, 30 seconds. When you're out on a job and the phone rings, what happens?\n\n(If they say no: \"When's better, later this arvo or tomorrow morning?\")\n\n**Tip** \u00b7 Respect the time. Cut straight to the one question, or book a callback."
+		},
+		{
+			"id": "obsH",
+			"type": "text",
+			"x": -550,
+			"y": 3840,
+			"width": 450,
+			"height": 290,
+			"color": "6",
+			"text": "## \"Don't call me again\" / \"You don't know my business\"\n\n*Heard in: Hostile Frank (two calls, scores 20 and 12).*\n\n> Fair enough, sorry to bother you. I'll take you off my list. Have a good one.\n\n(Then hang up. Don't pitch again.)\n\n**Tip** \u00b7 A clear no is a no. Don't push, don't repeat the benefits. Log it and move on."
+		},
+		{
+			"id": "obsI",
+			"type": "text",
+			"x": -80,
+			"y": 3840,
+			"width": 450,
+			"height": 290,
+			"color": "1",
+			"text": "## If you freeze or go blank\n\n*Heard in: Friendly Dave (\"Um, well, hmm\", then silence).*\n\nSay one of these, out loud, straight away:\n\n> Good question, let me answer that properly.\n\n> Sorry, I lost my train of thought. What was the main thing you were worried about?\n\n> That's a fair point. Tell me more about that.\n\n**Tip** \u00b7 Never go silent after a question. The call died after 20 seconds of silence. Buy time, then ask a question back."
 		}
 	],
 	"edges": [
@@ -888,6 +988,159 @@
 			"toSide": "bottom",
 			"color": "4",
 			"label": "\u21a9 Call again at the agreed time"
+		},
+		{
+			"id": "prac01",
+			"fromNode": "0000000000000004",
+			"toNode": "obsA",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac02",
+			"fromNode": "obsA",
+			"toNode": "0000000000000006",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac03",
+			"fromNode": "0000000000000009",
+			"toNode": "obsB",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac04",
+			"fromNode": "obsB",
+			"toNode": "0000000000000009",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac05",
+			"fromNode": "0000000000000009",
+			"toNode": "obsC",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac06",
+			"fromNode": "obsC",
+			"toNode": "0000000000000009",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac07",
+			"fromNode": "0000000000000009",
+			"toNode": "obsD",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac08",
+			"fromNode": "obsD",
+			"toNode": "0000000000000009",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac09",
+			"fromNode": "0000000000000006",
+			"toNode": "obsE",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac10",
+			"fromNode": "0000000000000009",
+			"toNode": "obsF",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac11",
+			"fromNode": "obsF",
+			"toNode": "0000000000000009",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac12",
+			"fromNode": "0000000000000004",
+			"toNode": "obsG",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac13",
+			"fromNode": "obsG",
+			"toNode": "0000000000000006",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac14",
+			"fromNode": "0000000000000004",
+			"toNode": "obsH",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac15",
+			"fromNode": "obsH",
+			"toNode": "0000000000000012",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
+		},
+		{
+			"id": "prac16",
+			"fromNode": "0000000000000009",
+			"toNode": "obsI",
+			"fromSide": "bottom",
+			"toSide": "top",
+			"color": "6",
+			"label": "They said this"
+		},
+		{
+			"id": "prac17",
+			"fromNode": "obsI",
+			"toNode": "0000000000000009",
+			"fromSide": "top",
+			"toSide": "bottom",
+			"color": "4",
+			"label": "\u21a9 Back to the call"
 		}
 	]
 }
