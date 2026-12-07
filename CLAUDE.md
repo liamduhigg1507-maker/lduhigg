@@ -15,6 +15,18 @@ sections whenever something changes.
 - **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
   an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
 
+## Second offer: AI receptionist (added 2026-12-07)
+
+- Answers missed and after-hours calls, takes the caller's details and pencils
+  jobs into the tradie's calendar.
+- For plumbers first, then other tradies (electricians, aircon, locksmiths, roofers).
+- **Price:** $290 every 4 weeks + $100 setup (13 billing periods ≈ $3,770/yr).
+- Territory: Sutherland Shire. Sells by phone (cold calls). No past clients yet.
+- 2026-12-07: asked for "client-hunter skill, lite mode". No skill by that name
+  exists in this account, so it was done by hand: call openers + target list
+  method, given in chat. Idea floated: first 3 clients get setup waived in
+  exchange for a testimonial (not confirmed by Liam).
+
 ## How Liam works
 
 - Usually on his phone (iOS app), sometimes on a laptop. Messages are short. Ask
