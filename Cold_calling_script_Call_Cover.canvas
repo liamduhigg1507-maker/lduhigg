@@ -554,6 +554,16 @@
       "height": 330,
       "color": "6",
       "text": "## \"Have you worked with plumbers before?\"\n\n*Heard in: Objection Machine (Mick).*\n\n> Not yet. You'd be one of my first, which is why the setup is only $100 and I'd be on the phone with you personally. What happens when someone rings you after hours?\n\n**Tip:** Be honest, no made-up discounts or \"average prices\". New is fine if you're straight about it.\n\n↩ Then go back to: after-hours question (step 3)"
+    },
+    {
+      "id": "calcCard",
+      "type": "text",
+      "x": -80,
+      "y": 5000,
+      "width": 450,
+      "height": 360,
+      "color": "6",
+      "text": "## The calculator move (make them feel the pain)\n\n*From Devin's debrief.*\n\n> Say you miss three calls a week and a job's worth $400. What's that over a year?\n\n**Tip:** Use THEIR numbers from discovery (calls missed a week x job value x 52). Get them to say the total out loud, even pull out a calculator. Then stay quiet. Check the maths: 3 x $400 x 52 = $62,400 a year, not a month.\n\n↩ Then go back to: say it back as a fact (step 4)"
     }
   ],
   "edges": [
