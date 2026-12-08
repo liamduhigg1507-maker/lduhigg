@@ -94,6 +94,13 @@ sections whenever something changes.
   -> job value -> lost jobs -> say back -> worth a look -> exact time -> email, plus 12 objection
   cards in a "they said something else" bar (busy, not interested, got someone, price, budget,
   bad experience 3 steps, AI, too busy, email, experience, partner).
+  2026-12-08: discovery switched to AFTER-HOURS first ("What happens when someone rings you after
+  hours or on a weekend?", then who picks up, ideal outcome, calls missed a week, job value,
+  say it back as a fact), daytime missed calls as a bonus. Applied to the canvas
+  (Cold_calling_script_Call_Cover.canvas, emailed to Liam) and the Call Flow Chart. Practice
+  scores so far: Friendly Dave 70/35/25/85/90, Gatekeeper Jess 56/65. Recurring slips: wrong
+  trade in the pitch, email read-back, going silent after a question. Practice agents tagged
+  cold-call-practice in ElevenLabs.
 
 ## How Liam works
 

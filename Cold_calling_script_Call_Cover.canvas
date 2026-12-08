@@ -133,7 +133,7 @@
 		{
 			"id": "44b1aca29b392082",
 			"type": "text",
-			"text": "**Count the problem (ask these, in order)**\n\n1. How many calls would you say you miss a day or a week?\n\n2. When you miss those, do you find those customers have already gone elsewhere?\n\n3. Out of curiosity, what's an average job worth to you? *(They say every number, you never do. Dollars.)*\n\n4. And how often do you reckon you actually lose a job because of that?\n\n**Then** go to *Say it back as a fact*.",
+			"text": "**Count the problem (ask these, in order)**\n\n1. How many after-hours or weekend calls would you say you miss in a week?\n\n2. When you miss those, do you find those customers have already gone elsewhere?\n\n3. Out of curiosity, what's an average job worth to you? *(They say every number, you never do. Dollars.)*\n\n4. And how often do you reckon you actually lose a job because of that?\n\n5. *Bonus:* And during the day, when you're out on a job?\n\n**Then** go to *Say it back as a fact*.",
 			"x": 700,
 			"y": 1040,
 			"width": 330,
@@ -221,7 +221,7 @@
 		{
 			"id": "0000000000000008",
 			"type": "text",
-			"text": "## 4 \u00b7 Say it back as a fact, then explain\n\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$] a month going to someone else.\n>\n> *(Stop. Say nothing. Let them react. Do NOT ask \"do you want to fix that?\")*\n>\n> From what you've told me, I think there's something really worth looking at. The reason I say that is that there are ways of automating parts of that process, whether that's responding to missed enquiries, following up with potential customers or getting people booked in without you having to do everything manually.\n>\n> There are ways of answering those calls, taking the details and booking the job into your calendar without you doing it by hand.\n\n*Their numbers, not yours. State it as a fact, then silence.*",
+			"text": "## 4 \u00b7 Say it back as a fact, then explain\n\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$] a month going to whoever picks up first, after hours.\n>\n> *(Stop. Say nothing. Let them react. Do NOT ask \"do you want to fix that?\")*\n>\n> From what you've told me, I think there's something really worth looking at. The reason I say that is that there are ways of automating parts of that process, whether that's responding to missed enquiries, following up with potential customers or getting people booked in without you having to do everything manually.\n>\n> There are ways of answering your after-hours and missed calls, taking the details and booking the job into your calendar without you doing it by hand.\n\n*Their numbers, not yours. State it as a fact, then silence.*",
 			"x": 0,
 			"y": 1480,
 			"width": 510,
@@ -280,7 +280,7 @@
 		{
 			"id": "0000000000000001",
 			"type": "text",
-			"text": "## Sydney cold calls \u00b7 Call Cover\n\n**Goal** \u00b7 Book a free 15 minute call (exact day, time and email) when you find a real problem. Never mention price unless they ask twice.\n\nFollow the blue arrows. Use the side cards when the prospect changes the direction of the call.\n\nObjections can come up at any point. Follow the **Next** cue on the matching card.",
+			"text": "## Sydney cold calls \u00b7 Call Cover\n\n**Goal** \u00b7 Book a free 15 minute call (exact day, time and email) when you find a real problem with after-hours and missed calls. Never mention price unless they ask twice.\n\nFollow the blue arrows. Use the side cards when the prospect changes the direction of the call.\n\nObjections can come up at any point. Follow the **Next** cue on the matching card.",
 			"x": 0,
 			"y": -420,
 			"width": 510,
@@ -290,7 +290,7 @@
 		{
 			"id": "0000000000000005",
 			"type": "text",
-			"text": "## 2 \u00b7 Explain why you called\n\n> So, my name's Liam, and I'm currently looking at how local [trade] businesses are handling their missed calls, following up with potential customers and managing bookings.",
+			"text": "## 2 \u00b7 Explain why you called\n\n> So, my name's Liam, and I'm looking at how local [trade] businesses handle calls after hours and on weekends.",
 			"x": 0,
 			"y": 728,
 			"width": 510,
@@ -300,7 +300,7 @@
 		{
 			"id": "0000000000000006",
 			"type": "text",
-			"text": "## 3 \u00b7 Ask what happens when they're busy\n\n> I'm curious \u2014 when a new customer calls or sends you an enquiry whilst you're busy with another customer, how do you normally handle that?\n\n*Let them respond.*",
+			"text": "## 3 \u00b7 Ask about after-hours calls\n\n> I'm curious. What happens when someone rings you after hours or on a weekend?\n\n*Let them respond. Then:*\n\n> Is that you picking up, or does it go to voicemail?\n>\n> What would you ideally want to happen with those calls?",
 			"x": 0,
 			"y": 985,
 			"width": 510,
@@ -393,7 +393,7 @@
 			"width": 450,
 			"height": 330,
 			"color": "6",
-			"text": "## What are you selling? / What's this about?\n\n*Heard in: Friendly Dave, twice. You answered with a feature dump, or froze ('Um, well, hmm').*\n\n> Fair question. I help tradies stop losing jobs when they can't get to the phone.\n>\n> Before I say any more, how do you handle calls when you're out on a job?\n\n**Tip** \u00b7 One sentence, then a question. Never list features here.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
+			"text": "## What are you selling? / What's this about?\n\n*Heard in: Friendly Dave, twice. You answered with a feature dump, or froze ('Um, well, hmm').*\n\n> Fair question. I help tradies stop losing jobs when they can't get to the phone.\n>\n> Before I say any more, what happens when someone rings you after hours or on a weekend?\n\n**Tip** \u00b7 One sentence, then a question. Never list features here.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
 		},
 		{
 			"id": "obsB",
@@ -453,7 +453,7 @@
 			"width": 450,
 			"height": 330,
 			"color": "6",
-			"text": "## \"I've only got a minute / make it quick / job on\"\n\n*Heard in: Busy Rick, Friendly Dave, After-hours Dave.*\n\n> No dramas. One quick question, 30 seconds. When you're out on a job and the phone rings, what happens?\n\n(If they say no: \"When's better, later this arvo or tomorrow morning?\")\n\n**Tip** \u00b7 Respect the time. Cut straight to the one question, or book a callback.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
+			"text": "## \"I've only got a minute / make it quick / job on\"\n\n*Heard in: Busy Rick, Friendly Dave, After-hours Dave.*\n\n> No dramas. One quick question, 30 seconds. What happens when someone rings you after hours or on a weekend?\n\n(If they say no: \"When's better, later this arvo or tomorrow morning?\")\n\n**Tip** \u00b7 Respect the time. Cut straight to the one question, or book a callback.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
 		},
 		{
 			"id": "obsH",
@@ -473,7 +473,7 @@
 			"width": 450,
 			"height": 330,
 			"color": "1",
-			"text": "## If you freeze or go blank\n\n*Heard in: Friendly Dave (\"Um, well, hmm\", then silence).*\n\nSay one of these, out loud, straight away:\n\n> Good question, let me answer that properly.\n\n> Sorry, I lost my train of thought. What was the main thing you were worried about?\n\n> That's a fair point. Tell me more about that.\n\n**Tip** \u00b7 Never go silent after a question. The call died after 20 seconds of silence. Buy time, then ask a question back.\n\n\u21a9 **Then go back to:** Wherever you froze: repeat the last question"
+			"text": "## If you freeze or go blank\n\n*Heard in: Friendly Dave (\"Um, well, hmm\", then silence).*\n\nSay one of these, out loud, straight away:\n\n> Good question, let me answer that properly.\n\n> Sorry, I lost my train of thought. What happens when someone rings you after hours?\n\n> That's a fair point. Tell me more about that.\n\n**Tip** \u00b7 Never go silent after a question. The call died after 20 seconds of silence. Buy time, then ask a question back.\n\n\u21a9 **Then go back to:** Wherever you froze: repeat the last question"
 		}
 	],
 	"edges": [
