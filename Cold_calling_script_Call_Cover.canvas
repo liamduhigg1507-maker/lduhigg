@@ -381,7 +381,7 @@
       "x": -1040,
       "y": 3150,
       "width": 1500,
-      "height": 1850,
+      "height": 2210,
       "color": "6",
       "label": "Objections from my practice calls"
     },
@@ -461,9 +461,9 @@
       "x": -550,
       "y": 3920,
       "width": 450,
-      "height": 330,
+      "height": 370,
       "color": "6",
-      "text": "## \"Don't call me again\" / \"You don't know my business\"\n\n*Heard in: Hostile Frank (two calls, scores 20 and 12).*\n\n> Fair enough, sorry to bother you. I'll take you off my list. Have a good one.\n\n(Then hang up. Don't pitch again.)\n\n**Tip** · A clear no is a no. Don't push, don't repeat the benefits. Log it and move on.\n\n↩ **Then go back to:** Close politely"
+      "text": "## \"Don't call me again\" / \"You don't know my business\"\n\n*Heard in: Hostile Frank (two calls, scores 20 and 12) and Objection Machine (Mick).*\n\n> Fair enough, sorry to bother you. I'll take you off my list. Have a good one.\n\n(Then hang up. Don't pitch again.)\n\n**Slip to avoid:** Mick said \"Don't call me again\" and the reply was \"what's the best email address?\". Never ask for anything after a clear no.\n\n**Tip** · A clear no is a no. Don't push, don't repeat the benefits. Log it and move on.\n\n↩ **Then go back to:** Close politely"
     },
     {
       "id": "obsI",
@@ -534,6 +534,26 @@
       "height": 330,
       "color": "6",
       "text": "## \"He's not in\" / \"Can I take a message?\" / \"What's it regarding?\"\n\n*Heard in: Gatekeeper Jess.*\n\n> No worries. Who normally handles the bookings, and when's a good time to catch them? ... I'm Liam, I'll try again then.\n\n**Tip:** Don't pitch the gatekeeper. Get a name, a time and what to call it. Then call back at that time.\n\n↩ Then go back to: step 1, when you ring back"
+    },
+    {
+      "id": "obsP",
+      "type": "text",
+      "x": -1020,
+      "y": 5000,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"Call me back later, I'm flat out.\"\n\n*Heard in: Objection Machine (Mick).*\n\n> No worries. Is this arvo or tomorrow morning better for a two-minute call?\n\n**Tip:** They said flat out, so don't offer next week. Get a day, a time and a number to ring, repeat it back, and let them go.\n\n↩ Then go back to: step 1 (when you ring back)"
+    },
+    {
+      "id": "obsQ",
+      "type": "text",
+      "x": -550,
+      "y": 5000,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"Have you worked with plumbers before?\"\n\n*Heard in: Objection Machine (Mick).*\n\n> Not yet. You'd be one of my first, which is why the setup is only $100 and I'd be on the phone with you personally. What happens when someone rings you after hours?\n\n**Tip:** Be honest, no made-up discounts or \"average prices\". New is fine if you're straight about it.\n\n↩ Then go back to: after-hours question (step 3)"
     }
   ],
   "edges": [
