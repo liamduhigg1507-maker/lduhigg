@@ -1,749 +1,809 @@
 {
-	"nodes": [
-		{
-			"id": "0000000000000013",
-			"type": "group",
-			"x": 1400,
-			"y": 520,
-			"width": 525,
-			"height": 925,
-			"color": "6",
-			"label": "Trust and credibility"
-		},
-		{
-			"id": "0000000000000017",
-			"type": "group",
-			"x": 920,
-			"y": 1840,
-			"width": 520,
-			"height": 886,
-			"color": "6",
-			"label": "Price and budget"
-		},
-		{
-			"id": "000000000000001b",
-			"type": "group",
-			"x": -1040,
-			"y": 1800,
-			"width": 470,
-			"height": 845,
-			"color": "6",
-			"label": "Scheduling and follow-up"
-		},
-		{
-			"id": "000000000000001f",
-			"type": "group",
-			"x": 920,
-			"y": 2800,
-			"width": 525,
-			"height": 265,
-			"color": "3",
-			"label": "Add objections as you hear them"
-		},
-		{
-			"id": "0000000000000010",
-			"type": "text",
-			"text": "## \u201cI'm not interested.\u201d\n\n> No worries. Just out of curiosity, is that because you've already got systems in place for managing enquiries and follow-ups, or is it just not a priority for you at the moment?\n\n**Next** \u00b7 If they're open to talking and mention a gap, go back to **Discovery**. For a firm no, go straight to **Close politely**.\n\n*Use the question only if they sound open to it. Respect a firm rejection.*",
-			"x": -920,
-			"y": 550,
-			"width": 420,
-			"height": 350,
-			"color": "3"
-		},
-		{
-			"id": "0000000000000011",
-			"type": "text",
-			"text": "## \u201cWe've already got someone doing that.\u201d\n\n> Fair enough. Is most of that process automated already, or is someone still having to manage everything manually?\n\n**Next** \u00b7 If they describe a task that causes friction, go to **Explain the opportunity**. If it runs smoothly, **Close politely**.\n\n*Look for genuine room to help and respect their existing staff and systems.*",
-			"x": -920,
-			"y": 985,
-			"width": 420,
-			"height": 299,
-			"color": "3"
-		},
-		{
-			"id": "0000000000000012",
-			"type": "text",
-			"text": "## Close politely\n\n> No worries at all. Thanks for your time. Have a good one.\n\n*Log the outcome in your CRM.*",
-			"x": -920,
-			"y": 1345,
-			"width": 420,
-			"height": 180,
-			"color": "1"
-		},
-		{
-			"id": "0000000000000015",
-			"type": "text",
-			"text": "## \u201cHave you worked with businesses like ours before?\u201d\n\n> I'm early in building this, so I'm working closely with my first few clients. (No clients yet, so never invent any.)\n>\n> That's why I'd rather show you exactly what could be implemented before asking you to commit to anything.\n\n**Next** \u00b7 If they're open to seeing an example, go to **Offer the walkthrough**.\n\n*Be transparent about your experience and reduce the risk of taking the first meeting.*",
-			"x": 1425,
-			"y": 855,
-			"width": 475,
-			"height": 295,
-			"color": "6"
-		},
-		{
-			"id": "0000000000000014",
-			"type": "text",
-			"text": "## \u201cWhat exactly does your business do?\u201d\n\n> Essentially, I look at repetitive processes within businesses and identify where technology could save time or prevent customer enquiries from being lost.\n>\n> That could be managing missed calls, following up with quotes or organising bookings. It really depends on the business.\n\n**Next** \u00b7 Return to **Discovery** and ask how they handle the relevant task.\n\n*Describe the outcome in plain language.*",
-			"x": 1425,
-			"y": 560,
-			"width": 475,
-			"height": 295,
-			"color": "6"
-		},
-		{
-			"id": "000000000000001c",
-			"type": "text",
-			"text": "## \u201cI'm too busy at the moment.\u201d\n\n> I completely understand. That's actually part of the reason I think this could be useful for you \u2014 potentially taking some of that workload off your plate.\n>\n> Would you have 15 minutes on Monday afternoon or Tuesday morning?\n\n**Next** \u00b7 If they choose a slot, agree an exact time and go to **Get their email and confirm**. If they decline, thank them.\n\n*Tie the meeting back to the workload they mentioned. Offer two real slots.*",
-			"x": -1015,
-			"y": 1810,
-			"width": 420,
-			"height": 330,
-			"color": "6"
-		},
-		{
-			"id": "000000000000001d",
-			"type": "text",
-			"text": "## \u201cJust send me an email.\u201d\n\n> Yeah, absolutely. Just so I'm not sending you something completely irrelevant, is it more the customer enquiry side of things or the administrative side that would be useful to you?\n\n**Next** \u00b7 Get the best email address, send a short note about the issue they chose, and log it as an email follow-up.\n\n*Personalise the note and respect how they want to communicate.*",
-			"x": -1015,
-			"y": 2155,
-			"width": 420,
-			"height": 224,
-			"color": "6"
-		},
-		{
-			"id": "0000000000000004",
-			"type": "text",
-			"text": "## 1 \u00b7 Ask permission\n\n> Okay, brilliant. The reason I ask is that I'm starting an AI receptionist business here in the Sutherland Shire.\n>\n> I'll be upfront, it is a cold call, but could I quickly explain why I've reached out, and you can tell me whether it's relevant to you?",
-			"x": 0,
-			"y": 440,
-			"width": 510,
-			"height": 220,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000016",
-			"type": "text",
-			"text": "## \u201cI don't trust AI.\u201d\n\n> That's understandable. What's the worry, wrong details or customers not liking it? It is an AI, and it tells callers so if they ask. It takes the details and texts you, it doesn't touch your other systems.\n\n**Next** \u00b7 Ask what concerns them. If there's a fit, return to **Explain the opportunity**.\n\n*Be honest it's AI. Focus on their specific worry.*",
-			"x": 1425,
-			"y": 1151,
-			"width": 475,
-			"height": 273,
-			"color": "6"
-		},
-		{
-			"id": "44b1aca29b392082",
-			"type": "text",
-			"text": "**Count the problem (ask these, in order)**\n\n1. How many after-hours or weekend calls would you say you miss in a week?\n\n2. When you miss those, do you find those customers have already gone elsewhere?\n\n3. Out of curiosity, what's an average job worth to you? *(They say every number, you never do. Dollars.)*\n\n4. And how often do you reckon you actually lose a job because of that?\n\n5. *Bonus:* And during the day, when you're out on a job?\n\n**Then** go to *Say it back as a fact*.",
-			"x": 700,
-			"y": 1040,
-			"width": 330,
-			"height": 470,
-			"color": "6"
-		},
-		{
-			"id": "0000000000000002",
-			"type": "text",
-			"text": "## 1 \u00b7 Check who answered\n\n> Hi, is that [Business Name]?\n>\n> Brilliant. Am I speaking with the owner, by any chance?",
-			"x": 0,
-			"y": -120,
-			"width": 510,
-			"height": 132,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000003",
-			"type": "text",
-			"text": "## 1 \u00b7 Ask about capacity\n\n> Quick question for you \u2014 are you guys currently looking to take on more customers, or are you pretty much at capacity?\n\n*Let them respond.*",
-			"x": 0,
-			"y": 140,
-			"width": 510,
-			"height": 198,
-			"color": "5"
-		},
-		{
-			"id": "b868f59b6c80ca03",
-			"type": "text",
-			"text": "Hi, it's Liam from Call Cover. I run an AI receptionist service for tradies around the Shire.\n\nThe reason I'm calling is that I help businesses answer missed and after-hours calls and book the jobs in, so you don't lose customers to whoever picks up first.\n\nI'd love to have a quick chat about how that could work for your business. Give me a call back when you get a chance.\n\nCheers!",
-			"x": 666,
-			"y": -120,
-			"width": 398,
-			"height": 333
-		},
-		{
-			"id": "000000000000000f",
-			"type": "text",
-			"text": "## \u201cI'm busy right now.\u201d\n\n> No problem at all. When would be a better time to give you a quick ring \u2014 later this afternoon or Monday?\n\n**Next** \u00b7 Agree a specific callback time and log it. If they decline a callback, thank them and end the call.\n\n*Respect their time and use two real options.*",
-			"x": 666,
-			"y": 280,
-			"width": 420,
-			"height": 217,
-			"color": "3"
-		},
-		{
-			"id": "000000000000000e",
-			"type": "text",
-			"text": "## \u201cWe're not looking for more customers.\u201d\n\n> That's fair enough. Is there anything on the administrative side of the business that's taking up more of your time than you'd like, or have you got that pretty streamlined as well?\n\n**Next** \u00b7 Admin friction \u2192 **Ask permission**, then ask about that task in **Discovery**. Everything is streamlined \u2192 **Close politely**.\n\n*Shift the conversation from winning customers to saving time.*",
-			"x": -680,
-			"y": 180,
-			"width": 420,
-			"height": 340,
-			"color": "3"
-		},
-		{
-			"id": "000000000000000d",
-			"type": "text",
-			"text": "## Someone else answers\n\n> Who normally looks after customer enquiries and bookings? Is there a good time to catch them?\n\n**Next** \u00b7 If they transfer you, restart at **Check who answered**. Otherwise, note who to ask for and when to ring.\n\n*If they confirm it's the wrong business, thank them and end the call.*",
-			"x": -680,
-			"y": -206,
-			"width": 420,
-			"height": 305,
-			"color": "3"
-		},
-		{
-			"id": "0000000000000019",
-			"type": "text",
-			"text": "## If they insist on a price\n\n> It's from $290 every four weeks plus a $100 setup, and it depends on what you need. If it catches one job you'd have missed, it pays for itself. Is that in the ballpark?\n\n**Next** \u00b7 If they're comfortable with the range, go to **Offer the walkthrough**.\n\n*Say it once, plainly, then stop talking. Only after they ask twice.*",
-			"x": 945,
-			"y": 2235,
-			"width": 475,
-			"height": 204,
-			"color": "6"
-		},
-		{
-			"id": "67896a8f6e8956fa",
-			"type": "text",
-			"text": "**Personalised Pitch (Default)**\n\nFrom what you've told me, you're struggling with [PROBLEM].\n\nI think there's an opportunity to help you [DESIRED OUTCOME] without having to [PAIN POINT].\n\nI'd be happy to show you one simple example of how that could work for your business on a free 15-minute call.\n\nWould you be open to that?",
-			"x": -460,
-			"y": 1525,
-			"width": 434,
-			"height": 350
-		},
-		{
-			"id": "0000000000000008",
-			"type": "text",
-			"text": "## 4 \u00b7 Say it back as a fact, then explain\n\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$] a month going to whoever picks up first, after hours.\n>\n> *(Stop. Say nothing. Let them react. Do NOT ask \"do you want to fix that?\")*\n>\n> From what you've told me, I think there's something really worth looking at. The reason I say that is that there are ways of automating parts of that process, whether that's responding to missed enquiries, following up with potential customers or getting people booked in without you having to do everything manually.\n>\n> There are ways of answering your after-hours and missed calls, taking the details and booking the job into your calendar without you doing it by hand.\n\n*Their numbers, not yours. State it as a fact, then silence.*",
-			"x": 0,
-			"y": 1480,
-			"width": 510,
-			"height": 360,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000009",
-			"type": "text",
-			"text": "## 5 \u00b7 Offer the walkthrough\n\n> What I'd be happy to do is have a quick look at how you're currently operating and put together an example of what an automated version of that process could look like for your business.\n>\n> The call is free, no obligation.\n>\n> Would you be open to spending 15 minutes going through it together?",
-			"x": 0,
-			"y": 1860,
-			"width": 510,
-			"height": 265,
-			"color": "5"
-		},
-		{
-			"id": "000000000000000a",
-			"type": "text",
-			"text": "## 5 \u00b7 Agree a day and time\n\n> Brilliant. Would Tuesday morning or Thursday afternoon suit better? *(then pin an exact time, e.g. Thursday 4pm)*\n\n*Two real slots. \"Later this week\" is NOT a booking. If they say \"I'll let you know\": \"Easier if I lock one in now, you can move it. Thursday 4pm?\"*",
-			"x": 0,
-			"y": 2199,
-			"width": 510,
-			"height": 177,
-			"color": "5"
-		},
-		{
-			"id": "000000000000000b",
-			"type": "text",
-			"text": "## 6 \u00b7 Get their email and confirm\n\n> What's the best email address to send the invitation to?\n>\n> So that's [day, time], and I'll send the invite to [email]. Cheers.\n\n*Repeat the day, time and email back.*",
-			"x": 0,
-			"y": 2482,
-			"width": 510,
-			"height": 161,
-			"color": "5"
-		},
-		{
-			"id": "000000000000000c",
-			"type": "text",
-			"text": "## Meeting booked\n\nSend the calendar invite for the agreed time. Add the issue they raised to your CRM so you can tailor the example.",
-			"x": 0,
-			"y": 2726,
-			"width": 510,
-			"height": 130,
-			"color": "4"
-		},
-		{
-			"id": "e06e2b0a890fdb20",
-			"type": "text",
-			"text": "### 2. Isolate the underlying concern\n\n\"Right, so it sounds like your biggest concern isn't necessarily the cost itself, but spending money on another system that ends up creating more work for you. Is that fair to say?\"\n\n_Wait for confirmation. If they disagree, explore their actual concern._\n\n### 3. Establish openness to a solution\n\n\"If I could show you a way of capturing the right customer information without creating additional admin or unnecessary notifications, would that be something you'd be open to exploring?\"\n\n_Wait for their response._",
-			"x": 1640,
-			"y": 1905,
-			"width": 450,
-			"height": 446
-		},
-		{
-			"id": "0000000000000001",
-			"type": "text",
-			"text": "## Sydney cold calls \u00b7 Call Cover\n\n**Goal** \u00b7 Book a free 15 minute call (exact day, time and email) when you find a real problem with after-hours and missed calls. Never mention price unless they ask twice.\n\nFollow the blue arrows. Use the side cards when the prospect changes the direction of the call.\n\nObjections can come up at any point. Follow the **Next** cue on the matching card.",
-			"x": 0,
-			"y": -420,
-			"width": 510,
-			"height": 194,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000005",
-			"type": "text",
-			"text": "## 2 \u00b7 Explain why you called\n\n> So, my name's Liam, and I'm looking at how local [trade] businesses handle calls after hours and on weekends.",
-			"x": 0,
-			"y": 728,
-			"width": 510,
-			"height": 192,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000006",
-			"type": "text",
-			"text": "## 3 \u00b7 Ask about after-hours calls\n\n> I'm curious. What happens when someone rings you after hours or on a weekend?\n\n*Let them respond. Then:*\n\n> Is that you picking up, or does it go to voicemail?\n>\n> What would you ideally want to happen with those calls?",
-			"x": 0,
-			"y": 985,
-			"width": 510,
-			"height": 170,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000007",
-			"type": "text",
-			"text": "## 3 \u00b7 Find out who handles it\n\n> And is that something you're personally managing, or have you got someone doing that for you?\n\n*Explore their answer. Listen for missed enquiries, slow follow-up or time spent on bookings.*",
-			"x": 0,
-			"y": 1220,
-			"width": 510,
-			"height": 180,
-			"color": "5"
-		},
-		{
-			"id": "0000000000000020",
-			"type": "text",
-			"text": "## New objection template\n\n**What they said**\n\n> Add the words you'd actually say back.\n\n**Next** \u00b7 Name the card to return to, or record the callback, email or close.\n\nDuplicate this card and connect it to the step where it came up.",
-			"x": 945,
-			"y": 2840,
-			"width": 475,
-			"height": 190,
-			"color": "3"
-		},
-		{
-			"id": "0000000000000018",
-			"type": "text",
-			"text": "## \u201cHow much is this going to cost me?\u201d\n\n> The initial call is completely free. In terms of actually implementing anything, it really depends on what you need.\n>\n> That's essentially what the call is for \u2014 to understand your current process, show you what we could potentially improve, and work out whether it makes financial sense for you.\n\n**Next** \u00b7 If they're happy with that, return to **Offer the walkthrough**. If they ask again, use the starting price below.\n\n*Establish value, then scope the work before quoting.*",
-			"x": 945,
-			"y": 1869,
-			"width": 475,
-			"height": 330,
-			"color": "6"
-		},
-		{
-			"id": "ec04a98319224483",
-			"type": "text",
-			"text": "## Objection: Previous Bad Experience / Fear of Wasting Money\n\n**Prospect:** \"We've already paid for two systems that didn't work, and I'm not keen on spending more money on another one.\"\n\n### 1. Clarify the objection\n\n\"Okay, that's interesting. When you say those systems didn't work, what specifically went wrong?\"\n\n_Let them explain. Ask further questions if necessary._\n",
-			"x": 1640,
-			"y": 1480,
-			"width": 450,
-			"height": 351
-		},
-		{
-			"id": "0c0873e67088ce36",
-			"type": "text",
-			"text": "### 4. Address the pricing concern\n\n\"In terms of pricing, we'd skip that for now, the call is free and that's where we'd work out what makes sense for you.\"\n\n### 5. Transition back to booking\n\n\"What I'd be happy to do is put together an example specifically addressing the problems you've experienced before, so you can see how it could work without committing to anything.\n\nWould you be open to spending 15 minutes going through that together?\"",
-			"x": 1640,
-			"y": 2400,
-			"width": 450,
-			"height": 462
-		},
-		{
-			"id": "000000000000001a",
-			"type": "text",
-			"text": "## \u201cWe haven't got the budget for that.\u201d\n\n> Completely understandable. Is it more that you're not looking to invest in anything right now, or that you'd need to see whether it would actually generate a return for you?\n\n**Next** \u00b7 If they want to see the value, offer the free walkthrough. If there's no budget, **Close politely**.\n\n*Find out whether the barrier is available budget or uncertainty about the return.*",
-			"x": 945,
-			"y": 2482,
-			"width": 475,
-			"height": 225,
-			"color": "6"
-		},
-		{
-			"id": "000000000000001e",
-			"type": "text",
-			"text": "## \u201cI need to speak to my business partner.\u201d\n\n> Of course. Would it make more sense for us to arrange a quick call with both of you, so you can both see what we're talking about?\n\n**Next** \u00b7 If yes, go to **Agree a day and time**. If they want to speak first, agree a callback if they're open to it.\n\n*Include the relevant decision-makers when possible.*",
-			"x": -1015,
-			"y": 2400,
-			"width": 420,
-			"height": 205,
-			"color": "6"
-		},
-		{
-			"id": "grpPractice",
-			"type": "group",
-			"x": -1040,
-			"y": 3150,
-			"width": 1500,
-			"height": 1130,
-			"color": "6",
-			"label": "Objections from my practice calls"
-		},
-		{
-			"id": "obsA",
-			"type": "text",
-			"x": -1020,
-			"y": 3200,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## What are you selling? / What's this about?\n\n*Heard in: Friendly Dave, twice. You answered with a feature dump, or froze ('Um, well, hmm').*\n\n> Fair question. I help tradies stop losing jobs when they can't get to the phone.\n>\n> Before I say any more, what happens when someone rings you after hours or on a weekend?\n\n**Tip** \u00b7 One sentence, then a question. Never list features here.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
-		},
-		{
-			"id": "obsB",
-			"type": "text",
-			"x": -550,
-			"y": 3200,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"Will it sound like a robot to my customers?\"\n\n*Heard in: Friendly Dave (you went silent for 20 seconds and the call ended).*\n\n> Fair worry. It is an AI, and it tells callers so if they ask. It's built to sound natural, it takes the job details and texts you, and you ring them back.\n>\n> What would worry you most about a customer talking to it?\n\n**Tip** \u00b7 Be honest it's AI. Ask what the worry is. Offer to let them hear it: text them the demo link. Never go quiet.\n\n\u21a9 **Then go back to:** Offer the walkthrough"
-		},
-		{
-			"id": "obsC",
-			"type": "text",
-			"x": -80,
-			"y": 3200,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"I've tried this before / free call, heard that one before\"\n\n*Heard in: Friendly Dave, Busy Rick.*\n\n> Fair enough, I'd feel the same. That's why I'm not asking you to sign anything. It's 15 minutes, you hear how it works, and if it's not for you, you tell me.\n>\n> What went wrong last time?\n\n**Tip** \u00b7 Then use the 3-step bad-experience chain (Clarify, Isolate, Open the door). No price.\n\n\u21a9 **Then go back to:** Offer the walkthrough"
-		},
-		{
-			"id": "obsD",
-			"type": "text",
-			"x": -1020,
-			"y": 3560,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"I'm not tech savvy\"\n\n*Heard in: Friendly Dave.*\n\n> That's actually the point, you don't set anything up. I do it all. You just get a text with the job details.\n>\n> Would 15 minutes where I show you on your phone work?\n\n**Tip** \u00b7 Make it easy. Don't explain how it works.\n\n\u21a9 **Then go back to:** Offer the walkthrough"
-		},
-		{
-			"id": "obsE",
-			"type": "text",
-			"x": -550,
-			"y": 3560,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"I answer every call myself. It's never a problem.\"\n\n*Heard in: After-hours Dave. You asked the same question 3 times and got \"I just answered that\".*\n\n> Fair enough, that's impressive. Does it ever cost you, like a weekend or a family dinner you had to leave?\n\n(Only ask ONE new angle. If it's still \"no\", leave politely.)\n\n**Tip** \u00b7 Never repeat a question. Accept the answer, then try one different angle. Two no's = exit.\n\n\u21a9 **Then go back to:** Count the problem (if there is pain), otherwise Close politely"
-		},
-		{
-			"id": "obsF",
-			"type": "text",
-			"x": -80,
-			"y": 3560,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"I'm not paying someone to sit by the phone\"\n\n*Heard in: Friendly Dave.*\n\n> Nobody should. It isn't a person, so it costs way less than a wage. The exact price depends on what you need, and that's what the free 15 minutes is for.\n>\n> Would you be open to that?\n\n**Tip** \u00b7 They raised money, so don't dodge. Say it's not a person, then book. Number only if they ask twice.\n\n\u21a9 **Then go back to:** Offer the walkthrough"
-		},
-		{
-			"id": "obsG",
-			"type": "text",
-			"x": -1020,
-			"y": 3920,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"I've only got a minute / make it quick / job on\"\n\n*Heard in: Busy Rick, Friendly Dave, After-hours Dave.*\n\n> No dramas. One quick question, 30 seconds. What happens when someone rings you after hours or on a weekend?\n\n(If they say no: \"When's better, later this arvo or tomorrow morning?\")\n\n**Tip** \u00b7 Respect the time. Cut straight to the one question, or book a callback.\n\n\u21a9 **Then go back to:** Ask what happens when they're busy"
-		},
-		{
-			"id": "obsH",
-			"type": "text",
-			"x": -550,
-			"y": 3920,
-			"width": 450,
-			"height": 330,
-			"color": "6",
-			"text": "## \"Don't call me again\" / \"You don't know my business\"\n\n*Heard in: Hostile Frank (two calls, scores 20 and 12).*\n\n> Fair enough, sorry to bother you. I'll take you off my list. Have a good one.\n\n(Then hang up. Don't pitch again.)\n\n**Tip** \u00b7 A clear no is a no. Don't push, don't repeat the benefits. Log it and move on.\n\n\u21a9 **Then go back to:** Close politely"
-		},
-		{
-			"id": "obsI",
-			"type": "text",
-			"x": -80,
-			"y": 3920,
-			"width": 450,
-			"height": 330,
-			"color": "1",
-			"text": "## If you freeze or go blank\n\n*Heard in: Friendly Dave (\"Um, well, hmm\", then silence).*\n\nSay one of these, out loud, straight away:\n\n> Good question, let me answer that properly.\n\n> Sorry, I lost my train of thought. What happens when someone rings you after hours?\n\n> That's a fair point. Tell me more about that.\n\n**Tip** \u00b7 Never go silent after a question. The call died after 20 seconds of silence. Buy time, then ask a question back.\n\n\u21a9 **Then go back to:** Wherever you froze: repeat the last question"
-		}
-	],
-	"edges": [
-		{
-			"id": "0000000000000021",
-			"fromNode": "0000000000000001",
-			"fromSide": "bottom",
-			"toNode": "0000000000000002",
-			"toSide": "top",
-			"color": "5"
-		},
-		{
-			"id": "0000000000000022",
-			"fromNode": "0000000000000002",
-			"fromSide": "bottom",
-			"toNode": "0000000000000003",
-			"toSide": "top",
-			"color": "5",
-			"label": "Owner or decision-maker"
-		},
-		{
-			"id": "0000000000000023",
-			"fromNode": "0000000000000003",
-			"fromSide": "bottom",
-			"toNode": "0000000000000004",
-			"toSide": "top",
-			"color": "5",
-			"label": "Open to more customers"
-		},
-		{
-			"id": "0000000000000024",
-			"fromNode": "0000000000000004",
-			"fromSide": "bottom",
-			"toNode": "0000000000000005",
-			"toSide": "top",
-			"color": "5",
-			"label": "Go ahead"
-		},
-		{
-			"id": "0000000000000025",
-			"fromNode": "0000000000000005",
-			"fromSide": "bottom",
-			"toNode": "0000000000000006",
-			"toSide": "top",
-			"color": "5"
-		},
-		{
-			"id": "0000000000000026",
-			"fromNode": "0000000000000006",
-			"fromSide": "bottom",
-			"toNode": "0000000000000007",
-			"toSide": "top",
-			"color": "5",
-			"label": "Let them answer"
-		},
-		{
-			"id": "0000000000000027",
-			"fromNode": "0000000000000007",
-			"fromSide": "bottom",
-			"toNode": "0000000000000008",
-			"toSide": "top",
-			"color": "5",
-			"label": "You found a specific issue"
-		},
-		{
-			"id": "0000000000000028",
-			"fromNode": "0000000000000008",
-			"fromSide": "bottom",
-			"toNode": "0000000000000009",
-			"toSide": "top",
-			"color": "5"
-		},
-		{
-			"id": "0000000000000029",
-			"fromNode": "0000000000000009",
-			"fromSide": "bottom",
-			"toNode": "000000000000000a",
-			"toSide": "top",
-			"color": "5",
-			"label": "Yes to the walkthrough"
-		},
-		{
-			"id": "000000000000002a",
-			"fromNode": "000000000000000a",
-			"fromSide": "bottom",
-			"toNode": "000000000000000b",
-			"toSide": "top",
-			"color": "5",
-			"label": "Exact slot agreed"
-		},
-		{
-			"id": "000000000000002b",
-			"fromNode": "000000000000000b",
-			"fromSide": "bottom",
-			"toNode": "000000000000000c",
-			"toSide": "top",
-			"color": "5"
-		},
-		{
-			"id": "000000000000002c",
-			"fromNode": "0000000000000002",
-			"fromSide": "left",
-			"toNode": "000000000000000d",
-			"toSide": "right",
-			"color": "3"
-		},
-		{
-			"id": "000000000000002d",
-			"fromNode": "0000000000000003",
-			"fromSide": "left",
-			"toNode": "000000000000000e",
-			"toSide": "right",
-			"color": "3"
-		},
-		{
-			"id": "000000000000002f",
-			"fromNode": "0000000000000004",
-			"fromSide": "left",
-			"toNode": "0000000000000010",
-			"toSide": "right",
-			"color": "3"
-		},
-		{
-			"id": "0000000000000030",
-			"fromNode": "0000000000000007",
-			"fromSide": "left",
-			"toNode": "0000000000000011",
-			"toSide": "right",
-			"color": "3"
-		},
-		{
-			"id": "0000000000000031",
-			"fromNode": "0000000000000007",
-			"fromSide": "left",
-			"toNode": "0000000000000012",
-			"toSide": "right",
-			"color": "3"
-		},
-		{
-			"id": "0000000000000032",
-			"fromNode": "0000000000000005",
-			"fromSide": "right",
-			"toNode": "0000000000000014",
-			"toSide": "left",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000033",
-			"fromNode": "0000000000000006",
-			"fromSide": "right",
-			"toNode": "0000000000000015",
-			"toSide": "left",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000034",
-			"fromNode": "0000000000000008",
-			"fromSide": "right",
-			"toNode": "0000000000000016",
-			"toSide": "left",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000035",
-			"fromNode": "0000000000000009",
-			"fromSide": "right",
-			"toNode": "0000000000000018",
-			"toSide": "left",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000036",
-			"fromNode": "000000000000000a",
-			"fromSide": "right",
-			"toNode": "000000000000001a",
-			"toSide": "left",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000037",
-			"fromNode": "0000000000000018",
-			"fromSide": "bottom",
-			"toNode": "0000000000000019",
-			"toSide": "top",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000038",
-			"fromNode": "0000000000000019",
-			"fromSide": "bottom",
-			"toNode": "000000000000001a",
-			"toSide": "top",
-			"color": "6"
-		},
-		{
-			"id": "0000000000000039",
-			"fromNode": "0000000000000009",
-			"fromSide": "left",
-			"toNode": "000000000000001c",
-			"toSide": "right",
-			"color": "6"
-		},
-		{
-			"id": "000000000000003a",
-			"fromNode": "000000000000000a",
-			"fromSide": "left",
-			"toNode": "000000000000001d",
-			"toSide": "right",
-			"color": "6"
-		},
-		{
-			"id": "000000000000003d",
-			"fromNode": "000000000000000b",
-			"fromSide": "left",
-			"toNode": "000000000000001e",
-			"toSide": "right",
-			"color": "6"
-		},
-		{
-			"id": "33b12aefbcdcf1d8",
-			"fromNode": "0000000000000004",
-			"fromSide": "right",
-			"toNode": "000000000000000f",
-			"toSide": "left",
-			"color": "3"
-		},
-		{
-			"id": "082fe464873465aa",
-			"fromNode": "0000000000000009",
-			"fromSide": "right",
-			"toNode": "ec04a98319224483",
-			"toSide": "left",
-			"color": "2"
-		},
-		{
-			"id": "a9aeb8da813cd242",
-			"fromNode": "ec04a98319224483",
-			"fromSide": "bottom",
-			"toNode": "e06e2b0a890fdb20",
-			"toSide": "top"
-		},
-		{
-			"id": "3bcc007798d0cf73",
-			"fromNode": "e06e2b0a890fdb20",
-			"fromSide": "bottom",
-			"toNode": "0c0873e67088ce36",
-			"toSide": "top"
-		},
-		{
-			"id": "ffd7262e58d4d33e",
-			"fromNode": "0000000000000007",
-			"fromSide": "right",
-			"toNode": "44b1aca29b392082",
-			"toSide": "left",
-			"color": "5"
-		},
-		{
-			"id": "e25111875e6a09b1",
-			"fromNode": "0000000000000007",
-			"fromSide": "bottom",
-			"toNode": "67896a8f6e8956fa",
-			"toSide": "top"
-		},
-		{
-			"id": "toPractice",
-			"fromNode": "0000000000000009",
-			"fromSide": "left",
-			"toNode": "grpPractice",
-			"toSide": "top",
-			"color": "6"
-		}
-	]
+  "nodes": [
+    {
+      "id": "0000000000000013",
+      "type": "group",
+      "x": 1400,
+      "y": 520,
+      "width": 525,
+      "height": 925,
+      "color": "6",
+      "label": "Trust and credibility"
+    },
+    {
+      "id": "0000000000000017",
+      "type": "group",
+      "x": 920,
+      "y": 1840,
+      "width": 520,
+      "height": 886,
+      "color": "6",
+      "label": "Price and budget"
+    },
+    {
+      "id": "000000000000001b",
+      "type": "group",
+      "x": -1040,
+      "y": 1800,
+      "width": 470,
+      "height": 845,
+      "color": "6",
+      "label": "Scheduling and follow-up"
+    },
+    {
+      "id": "000000000000001f",
+      "type": "group",
+      "x": 920,
+      "y": 2800,
+      "width": 525,
+      "height": 265,
+      "color": "3",
+      "label": "Add objections as you hear them"
+    },
+    {
+      "id": "0000000000000010",
+      "type": "text",
+      "text": "## “I'm not interested.”\n\n> No worries. Just out of curiosity, is that because you've already got systems in place for managing enquiries and follow-ups, or is it just not a priority for you at the moment?\n\n**Next** · If they're open to talking and mention a gap, go back to **Discovery**. For a firm no, go straight to **Close politely**.\n\n*Use the question only if they sound open to it. Respect a firm rejection.*",
+      "x": -920,
+      "y": 550,
+      "width": 420,
+      "height": 350,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000011",
+      "type": "text",
+      "text": "## “We've already got someone doing that.”\n\n> Fair enough. Is most of that process automated already, or is someone still having to manage everything manually?\n\n**Next** · If they describe a task that causes friction, go to **Explain the opportunity**. If it runs smoothly, **Close politely**.\n\n*Look for genuine room to help and respect their existing staff and systems.*",
+      "x": -920,
+      "y": 985,
+      "width": 420,
+      "height": 299,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000012",
+      "type": "text",
+      "text": "## Close politely\n\n> No worries at all. Thanks for your time. Have a good one.\n\n*Log the outcome in your CRM.*",
+      "x": -920,
+      "y": 1345,
+      "width": 420,
+      "height": 180,
+      "color": "1"
+    },
+    {
+      "id": "0000000000000015",
+      "type": "text",
+      "text": "## “Have you worked with businesses like ours before?”\n\n> I'm early in building this, so I'm working closely with my first few clients. (No clients yet, so never invent any.)\n>\n> That's why I'd rather show you exactly what could be implemented before asking you to commit to anything.\n\n**Next** · If they're open to seeing an example, go to **Offer the walkthrough**.\n\n*Be transparent about your experience and reduce the risk of taking the first meeting.*",
+      "x": 1425,
+      "y": 855,
+      "width": 475,
+      "height": 295,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000014",
+      "type": "text",
+      "text": "## “What exactly does your business do?”\n\n> Essentially, I look at repetitive processes within businesses and identify where technology could save time or prevent customer enquiries from being lost.\n>\n> That could be managing missed calls, following up with quotes or organising bookings. It really depends on the business.\n\n**Next** · Return to **Discovery** and ask how they handle the relevant task.\n\n*Describe the outcome in plain language.*",
+      "x": 1425,
+      "y": 560,
+      "width": 475,
+      "height": 295,
+      "color": "6"
+    },
+    {
+      "id": "000000000000001c",
+      "type": "text",
+      "text": "## “I'm too busy at the moment.”\n\n> I completely understand. That's actually part of the reason I think this could be useful for you — potentially taking some of that workload off your plate.\n>\n> Would you have 15 minutes on Monday afternoon or Tuesday morning?\n\n**Next** · If they choose a slot, agree an exact time and go to **Get their email and confirm**. If they decline, thank them.\n\n*Tie the meeting back to the workload they mentioned. Offer two real slots.*",
+      "x": -1015,
+      "y": 1810,
+      "width": 420,
+      "height": 330,
+      "color": "6"
+    },
+    {
+      "id": "000000000000001d",
+      "type": "text",
+      "text": "## “Just send me an email.”\n\n> Yeah, absolutely. Just so I'm not sending you something completely irrelevant, is it more the customer enquiry side of things or the administrative side that would be useful to you?\n\n**Next** · Get the best email address, send a short note about the issue they chose, and log it as an email follow-up.\n\n*Personalise the note and respect how they want to communicate.*",
+      "x": -1015,
+      "y": 2155,
+      "width": 420,
+      "height": 224,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000004",
+      "type": "text",
+      "text": "## 1 · Ask permission\n\n> Okay, brilliant. The reason I ask is that I'm starting an AI receptionist business here in the Sutherland Shire.\n>\n> I'll be upfront, it is a cold call, but could I quickly explain why I've reached out, and you can tell me whether it's relevant to you?",
+      "x": 0,
+      "y": 440,
+      "width": 510,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000016",
+      "type": "text",
+      "text": "## “I don't trust AI.”\n\n> That's understandable. What's the worry, wrong details or customers not liking it? It is an AI, and it tells callers so if they ask. It takes the details and texts you, it doesn't touch your other systems.\n\n**Next** · Ask what concerns them. If there's a fit, return to **Explain the opportunity**.\n\n*Be honest it's AI. Focus on their specific worry.*",
+      "x": 1425,
+      "y": 1151,
+      "width": 475,
+      "height": 273,
+      "color": "6"
+    },
+    {
+      "id": "44b1aca29b392082",
+      "type": "text",
+      "text": "**Count the problem (ask these, in order)**\n\n1. How many after-hours or weekend calls would you say you miss in a week?\n\n2. When you miss those, do you find those customers have already gone elsewhere?\n\n3. Out of curiosity, what's an average job worth to you? *(They say every number, you never do. Dollars.)*\n\n4. And how often do you reckon you actually lose a job because of that?\n\n5. *Bonus:* And during the day, when you're out on a job?\n\n**Then** go to *Say it back as a fact*.",
+      "x": 700,
+      "y": 1040,
+      "width": 330,
+      "height": 470,
+      "color": "6"
+    },
+    {
+      "id": "0000000000000002",
+      "type": "text",
+      "text": "## 1 · Check who answered\n\n> Hi, is that [Business Name]?\n>\n> Brilliant. Am I speaking with the owner, by any chance?",
+      "x": 0,
+      "y": -120,
+      "width": 510,
+      "height": 132,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000003",
+      "type": "text",
+      "text": "## 1 · Ask about capacity\n\n> Quick question for you — are you guys currently looking to take on more customers, or are you pretty much at capacity?\n\n*Let them respond.*",
+      "x": 0,
+      "y": 140,
+      "width": 510,
+      "height": 198,
+      "color": "5"
+    },
+    {
+      "id": "b868f59b6c80ca03",
+      "type": "text",
+      "text": "Hi, it's Liam from Call Cover. I run an AI receptionist service for tradies around the Shire.\n\nThe reason I'm calling is that I help businesses answer missed and after-hours calls and book the jobs in, so you don't lose customers to whoever picks up first.\n\nI'd love to have a quick chat about how that could work for your business. Give me a call back when you get a chance.\n\nCheers!",
+      "x": 666,
+      "y": -120,
+      "width": 398,
+      "height": 333
+    },
+    {
+      "id": "000000000000000f",
+      "type": "text",
+      "text": "## “I'm busy right now.”\n\n> No problem at all. When would be a better time to give you a quick ring — later this afternoon or Monday?\n\n**Next** · Agree a specific callback time and log it. If they decline a callback, thank them and end the call.\n\n*Respect their time and use two real options.*",
+      "x": 666,
+      "y": 280,
+      "width": 420,
+      "height": 217,
+      "color": "3"
+    },
+    {
+      "id": "000000000000000e",
+      "type": "text",
+      "text": "## “We're not looking for more customers.”\n\n> That's fair enough. Is there anything on the administrative side of the business that's taking up more of your time than you'd like, or have you got that pretty streamlined as well?\n\n**Next** · Admin friction → **Ask permission**, then ask about that task in **Discovery**. Everything is streamlined → **Close politely**.\n\n*Shift the conversation from winning customers to saving time.*",
+      "x": -680,
+      "y": 180,
+      "width": 420,
+      "height": 340,
+      "color": "3"
+    },
+    {
+      "id": "000000000000000d",
+      "type": "text",
+      "text": "## Someone else answers\n\n> Who normally looks after customer enquiries and bookings? Is there a good time to catch them?\n\n**Next** · If they transfer you, restart at **Check who answered**. Otherwise, note who to ask for and when to ring.\n\n*If they confirm it's the wrong business, thank them and end the call.*",
+      "x": -680,
+      "y": -206,
+      "width": 420,
+      "height": 305,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000019",
+      "type": "text",
+      "text": "## If they insist on a price\n\n> It's from $290 every four weeks plus a $100 setup, and it depends on what you need. If it catches one job you'd have missed, it pays for itself. Is that in the ballpark?\n\n**Next** · If they're comfortable with the range, go to **Offer the walkthrough**.\n\n*Say it once, plainly, then stop talking. Only after they ask twice.*",
+      "x": 945,
+      "y": 2235,
+      "width": 475,
+      "height": 204,
+      "color": "6"
+    },
+    {
+      "id": "67896a8f6e8956fa",
+      "type": "text",
+      "text": "**Personalised Pitch (Default)**\n\nFrom what you've told me, you're struggling with [PROBLEM].\n\nI think there's an opportunity to help you [DESIRED OUTCOME] without having to [PAIN POINT].\n\nI'd be happy to show you one simple example of how that could work for your business on a free 15-minute call.\n\nWould you be open to that?",
+      "x": -460,
+      "y": 1525,
+      "width": 434,
+      "height": 350
+    },
+    {
+      "id": "0000000000000008",
+      "type": "text",
+      "text": "## 4 · Say it back as a fact, then explain\n\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$] a month going to whoever picks up first, after hours.\n>\n> *(Stop. Say nothing. Let them react. Do NOT ask \"do you want to fix that?\")*\n>\n> From what you've told me, I think there's something really worth looking at. The reason I say that is that there are ways of automating parts of that process, whether that's responding to missed enquiries, following up with potential customers or getting people booked in without you having to do everything manually.\n>\n> There are ways of answering your after-hours and missed calls, taking the details and booking the job into your calendar without you doing it by hand.\n\n*Their numbers, not yours. State it as a fact, then silence.*",
+      "x": 0,
+      "y": 1480,
+      "width": 510,
+      "height": 360,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000009",
+      "type": "text",
+      "text": "## 5 · Offer the walkthrough\n\n> What I'd be happy to do is have a quick look at how you're currently operating and put together an example of what an automated version of that process could look like for your business.\n>\n> The call is free, no obligation.\n>\n> Would you be open to spending 15 minutes going through it together?",
+      "x": 0,
+      "y": 1860,
+      "width": 510,
+      "height": 265,
+      "color": "5"
+    },
+    {
+      "id": "000000000000000a",
+      "type": "text",
+      "text": "## 5 · Agree a day and time\n\n> Brilliant. Would Tuesday morning or Thursday afternoon suit better? *(then pin an exact time, e.g. Thursday 4pm)*\n\n*Two real slots. \"Later this week\" is NOT a booking. If they say \"I'll let you know\": \"Easier if I lock one in now, you can move it. Thursday 4pm?\"*",
+      "x": 0,
+      "y": 2199,
+      "width": 510,
+      "height": 177,
+      "color": "5"
+    },
+    {
+      "id": "000000000000000b",
+      "type": "text",
+      "text": "## 6 · Get their email and confirm\n\n> What's the best email address to send the invitation to?\n>\n> So that's [day, time], and I'll send the invite to [email]. Cheers.\n\n*Repeat the day, time and email back.*",
+      "x": 0,
+      "y": 2482,
+      "width": 510,
+      "height": 161,
+      "color": "5"
+    },
+    {
+      "id": "000000000000000c",
+      "type": "text",
+      "text": "## Meeting booked\n\nSend the calendar invite for the agreed time. Add the issue they raised to your CRM so you can tailor the example.",
+      "x": 0,
+      "y": 2726,
+      "width": 510,
+      "height": 130,
+      "color": "4"
+    },
+    {
+      "id": "e06e2b0a890fdb20",
+      "type": "text",
+      "text": "### 2. Isolate the underlying concern\n\n\"Right, so it sounds like your biggest concern isn't necessarily the cost itself, but spending money on another system that ends up creating more work for you. Is that fair to say?\"\n\n_Wait for confirmation. If they disagree, explore their actual concern._\n\n### 3. Establish openness to a solution\n\n\"If I could show you a way of capturing the right customer information without creating additional admin or unnecessary notifications, would that be something you'd be open to exploring?\"\n\n_Wait for their response._",
+      "x": 1640,
+      "y": 1905,
+      "width": 450,
+      "height": 446
+    },
+    {
+      "id": "0000000000000001",
+      "type": "text",
+      "text": "## Sydney cold calls · Call Cover\n\n**Goal** · Book a free 15 minute call (exact day, time and email) when you find a real problem with after-hours and missed calls. Never mention price unless they ask twice.\n\nFollow the blue arrows. Use the side cards when the prospect changes the direction of the call.\n\nObjections can come up at any point. Follow the **Next** cue on the matching card.",
+      "x": 0,
+      "y": -420,
+      "width": 510,
+      "height": 194,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000005",
+      "type": "text",
+      "text": "## 2 · Explain why you called\n\n> So, my name's Liam, and I'm looking at how local [trade] businesses handle calls after hours and on weekends.",
+      "x": 0,
+      "y": 728,
+      "width": 510,
+      "height": 192,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000006",
+      "type": "text",
+      "text": "## 3 · Ask about after-hours calls\n\n> I'm curious. What happens when someone rings you after hours or on a weekend?\n\n*Let them respond. Then:*\n\n> Is that you picking up, or does it go to voicemail?\n>\n> What would you ideally want to happen with those calls?",
+      "x": 0,
+      "y": 985,
+      "width": 510,
+      "height": 170,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000007",
+      "type": "text",
+      "text": "## 3 · Find out who handles it\n\n> And is that something you're personally managing, or have you got someone doing that for you?\n\n*Explore their answer. Listen for missed enquiries, slow follow-up or time spent on bookings.*",
+      "x": 0,
+      "y": 1220,
+      "width": 510,
+      "height": 180,
+      "color": "5"
+    },
+    {
+      "id": "0000000000000020",
+      "type": "text",
+      "text": "## New objection template\n\n**What they said**\n\n> Add the words you'd actually say back.\n\n**Next** · Name the card to return to, or record the callback, email or close.\n\nDuplicate this card and connect it to the step where it came up.",
+      "x": 945,
+      "y": 2840,
+      "width": 475,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "0000000000000018",
+      "type": "text",
+      "text": "## “How much is this going to cost me?”\n\n> The initial call is completely free. In terms of actually implementing anything, it really depends on what you need.\n>\n> That's essentially what the call is for — to understand your current process, show you what we could potentially improve, and work out whether it makes financial sense for you.\n\n**Next** · If they're happy with that, return to **Offer the walkthrough**. If they ask again, use the starting price below.\n\n*Establish value, then scope the work before quoting.*",
+      "x": 945,
+      "y": 1869,
+      "width": 475,
+      "height": 330,
+      "color": "6"
+    },
+    {
+      "id": "ec04a98319224483",
+      "type": "text",
+      "text": "## Objection: Previous Bad Experience / Fear of Wasting Money\n\n**Prospect:** \"We've already paid for two systems that didn't work, and I'm not keen on spending more money on another one.\"\n\n### 1. Clarify the objection\n\n\"Okay, that's interesting. When you say those systems didn't work, what specifically went wrong?\"\n\n_Let them explain. Ask further questions if necessary._\n",
+      "x": 1640,
+      "y": 1480,
+      "width": 450,
+      "height": 351
+    },
+    {
+      "id": "0c0873e67088ce36",
+      "type": "text",
+      "text": "### 4. Address the pricing concern\n\n\"In terms of pricing, we'd skip that for now, the call is free and that's where we'd work out what makes sense for you.\"\n\n### 5. Transition back to booking\n\n\"What I'd be happy to do is put together an example specifically addressing the problems you've experienced before, so you can see how it could work without committing to anything.\n\nWould you be open to spending 15 minutes going through that together?\"",
+      "x": 1640,
+      "y": 2400,
+      "width": 450,
+      "height": 462
+    },
+    {
+      "id": "000000000000001a",
+      "type": "text",
+      "text": "## “We haven't got the budget for that.”\n\n> Completely understandable. Is it more that you're not looking to invest in anything right now, or that you'd need to see whether it would actually generate a return for you?\n\n**Next** · If they want to see the value, offer the free walkthrough. If there's no budget, **Close politely**.\n\n*Find out whether the barrier is available budget or uncertainty about the return.*",
+      "x": 945,
+      "y": 2482,
+      "width": 475,
+      "height": 225,
+      "color": "6"
+    },
+    {
+      "id": "000000000000001e",
+      "type": "text",
+      "text": "## “I need to speak to my business partner.”\n\n> Of course. Would it make more sense for us to arrange a quick call with both of you, so you can both see what we're talking about?\n\n**Next** · If yes, go to **Agree a day and time**. If they want to speak first, agree a callback if they're open to it.\n\n*Include the relevant decision-makers when possible.*",
+      "x": -1015,
+      "y": 2400,
+      "width": 420,
+      "height": 205,
+      "color": "6"
+    },
+    {
+      "id": "grpPractice",
+      "type": "group",
+      "x": -1040,
+      "y": 3150,
+      "width": 1500,
+      "height": 1850,
+      "color": "6",
+      "label": "Objections from my practice calls"
+    },
+    {
+      "id": "obsA",
+      "type": "text",
+      "x": -1020,
+      "y": 3200,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## What are you selling? / What's this about?\n\n*Heard in: Friendly Dave, twice. You answered with a feature dump, or froze ('Um, well, hmm').*\n\n> Fair question. I help tradies stop losing jobs when they can't get to the phone.\n>\n> Before I say any more, what happens when someone rings you after hours or on a weekend?\n\n**Tip** · One sentence, then a question. Never list features here.\n\n↩ **Then go back to:** Ask what happens when they're busy"
+    },
+    {
+      "id": "obsB",
+      "type": "text",
+      "x": -550,
+      "y": 3200,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"Will it sound like a robot to my customers?\"\n\n*Heard in: Friendly Dave (you went silent for 20 seconds and the call ended).*\n\n> Fair worry. It is an AI, and it tells callers so if they ask. It's built to sound natural, it takes the job details and texts you, and you ring them back.\n>\n> What would worry you most about a customer talking to it?\n\n**Tip** · Be honest it's AI. Ask what the worry is. Offer to let them hear it: text them the demo link. Never go quiet.\n\n↩ **Then go back to:** Offer the walkthrough"
+    },
+    {
+      "id": "obsC",
+      "type": "text",
+      "x": -80,
+      "y": 3200,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"I've tried this before / free call, heard that one before\"\n\n*Heard in: Friendly Dave, Busy Rick.*\n\n> Fair enough, I'd feel the same. That's why I'm not asking you to sign anything. It's 15 minutes, you hear how it works, and if it's not for you, you tell me.\n>\n> What went wrong last time?\n\n**Tip** · Then use the 3-step bad-experience chain (Clarify, Isolate, Open the door). No price.\n\n↩ **Then go back to:** Offer the walkthrough"
+    },
+    {
+      "id": "obsD",
+      "type": "text",
+      "x": -1020,
+      "y": 3560,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"I'm not tech savvy\"\n\n*Heard in: Friendly Dave.*\n\n> That's actually the point, you don't set anything up. I do it all. You just get a text with the job details.\n>\n> Would 15 minutes where I show you on your phone work?\n\n**Tip** · Make it easy. Don't explain how it works.\n\n↩ **Then go back to:** Offer the walkthrough"
+    },
+    {
+      "id": "obsE",
+      "type": "text",
+      "x": -550,
+      "y": 3560,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"I answer every call myself. It's never a problem.\"\n\n*Heard in: After-hours Dave. You asked the same question 3 times and got \"I just answered that\".*\n\n> Fair enough, that's impressive. Does it ever cost you, like a weekend or a family dinner you had to leave?\n\n(Only ask ONE new angle. If it's still \"no\", leave politely.)\n\n**Tip** · Never repeat a question. Accept the answer, then try one different angle. Two no's = exit.\n\n↩ **Then go back to:** Count the problem (if there is pain), otherwise Close politely"
+    },
+    {
+      "id": "obsF",
+      "type": "text",
+      "x": -80,
+      "y": 3560,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"I'm not paying someone to sit by the phone\"\n\n*Heard in: Friendly Dave.*\n\n> Nobody should. It isn't a person, so it costs way less than a wage. The exact price depends on what you need, and that's what the free 15 minutes is for.\n>\n> Would you be open to that?\n\n**Tip** · They raised money, so don't dodge. Say it's not a person, then book. Number only if they ask twice.\n\n↩ **Then go back to:** Offer the walkthrough"
+    },
+    {
+      "id": "obsG",
+      "type": "text",
+      "x": -1020,
+      "y": 3920,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"I've only got a minute / make it quick / job on\"\n\n*Heard in: Busy Rick, Friendly Dave, After-hours Dave.*\n\n> No dramas. One quick question, 30 seconds. What happens when someone rings you after hours or on a weekend?\n\n(If they say no: \"When's better, later this arvo or tomorrow morning?\")\n\n**Tip** · Respect the time. Cut straight to the one question, or book a callback.\n\n↩ **Then go back to:** Ask what happens when they're busy"
+    },
+    {
+      "id": "obsH",
+      "type": "text",
+      "x": -550,
+      "y": 3920,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"Don't call me again\" / \"You don't know my business\"\n\n*Heard in: Hostile Frank (two calls, scores 20 and 12).*\n\n> Fair enough, sorry to bother you. I'll take you off my list. Have a good one.\n\n(Then hang up. Don't pitch again.)\n\n**Tip** · A clear no is a no. Don't push, don't repeat the benefits. Log it and move on.\n\n↩ **Then go back to:** Close politely"
+    },
+    {
+      "id": "obsI",
+      "type": "text",
+      "x": -80,
+      "y": 3920,
+      "width": 450,
+      "height": 330,
+      "color": "1",
+      "text": "## If you freeze or go blank\n\n*Heard in: Friendly Dave (\"Um, well, hmm\", then silence).*\n\nSay one of these, out loud, straight away:\n\n> Good question, let me answer that properly.\n\n> Sorry, I lost my train of thought. What happens when someone rings you after hours?\n\n> That's a fair point. Tell me more about that.\n\n**Tip** · Never go silent after a question. The call died after 20 seconds of silence. Buy time, then ask a question back.\n\n↩ **Then go back to:** Wherever you froze: repeat the last question"
+    },
+    {
+      "id": "obsJ",
+      "type": "text",
+      "x": -1020,
+      "y": 4280,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"Why should I care?\" / \"What's in it for me?\"\n\n*Heard in: Friendly Dave, Busy Rick.*\n\n> Fair question. Most tradies miss a few calls after hours, and each one is a job that goes to the next plumber on Google. I don't know if that's you yet. What happens when someone rings you after hours?\n\n**Tip:** Don't pitch. Say the cost of a missed call, then ask about THEIR calls.\n\n↩ Then go back to: the after-hours question (step 3)"
+    },
+    {
+      "id": "obsK",
+      "type": "text",
+      "x": -550,
+      "y": 4280,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"How'd you get my number?\" / \"Who is this?\"\n\n*Heard in: Busy Rick.*\n\n> It's on your Google listing, so I rang. I'm Liam from Call Cover. Quick question and I'll let you go: are you taking on more work at the moment?\n\n**Tip:** Say your name and company here, even if you skipped it in the opener. Short and calm.\n\n↩ Then go back to: capacity question (step 1)"
+    },
+    {
+      "id": "obsL",
+      "type": "text",
+      "x": -80,
+      "y": 4280,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"We're all set, got someone answering phones\"\n\n*Heard in: Busy Rick.*\n\n> Good to hear. Is that someone there after hours and on weekends too, or just during the day?\n\n**Tip:** Don't argue with them. Find the gap: nights, weekends, when she's on the other line.\n\n↩ Then go back to: after-hours question (step 3)"
+    },
+    {
+      "id": "obsM",
+      "type": "text",
+      "x": -1020,
+      "y": 4640,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"We tried an answering service. It was a mess.\"\n\n*Heard in: Busy Rick.*\n\n> Yeah, a lot of them are. What went wrong with it? ... Was it the messages, or the cost?\n\n**Tip:** Listen first. Whatever they say is the real worry. Fix that one thing, don't defend.\n\n↩ Then go back to: Bad experience card (3 steps), then step 3"
+    },
+    {
+      "id": "obsN",
+      "type": "text",
+      "x": -550,
+      "y": 4640,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"It's not the volume, it's the follow-up.\"\n\n*Heard in: Busy Rick.*\n\n> So the issue is following up on quotes and calls that slip through? How many a week do you reckon get missed?\n\n**Tip:** That's a buying clue. Say it back as a fact, then ask for the number.\n\n↩ Then go back to: count the problem (step 3)"
+    },
+    {
+      "id": "obsO",
+      "type": "text",
+      "x": -80,
+      "y": 4640,
+      "width": 450,
+      "height": 330,
+      "color": "6",
+      "text": "## \"He's not in\" / \"Can I take a message?\" / \"What's it regarding?\"\n\n*Heard in: Gatekeeper Jess.*\n\n> No worries. Who normally handles the bookings, and when's a good time to catch them? ... I'm Liam, I'll try again then.\n\n**Tip:** Don't pitch the gatekeeper. Get a name, a time and what to call it. Then call back at that time.\n\n↩ Then go back to: step 1, when you ring back"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0000000000000021",
+      "fromNode": "0000000000000001",
+      "fromSide": "bottom",
+      "toNode": "0000000000000002",
+      "toSide": "top",
+      "color": "5"
+    },
+    {
+      "id": "0000000000000022",
+      "fromNode": "0000000000000002",
+      "fromSide": "bottom",
+      "toNode": "0000000000000003",
+      "toSide": "top",
+      "color": "5",
+      "label": "Owner or decision-maker"
+    },
+    {
+      "id": "0000000000000023",
+      "fromNode": "0000000000000003",
+      "fromSide": "bottom",
+      "toNode": "0000000000000004",
+      "toSide": "top",
+      "color": "5",
+      "label": "Open to more customers"
+    },
+    {
+      "id": "0000000000000024",
+      "fromNode": "0000000000000004",
+      "fromSide": "bottom",
+      "toNode": "0000000000000005",
+      "toSide": "top",
+      "color": "5",
+      "label": "Go ahead"
+    },
+    {
+      "id": "0000000000000025",
+      "fromNode": "0000000000000005",
+      "fromSide": "bottom",
+      "toNode": "0000000000000006",
+      "toSide": "top",
+      "color": "5"
+    },
+    {
+      "id": "0000000000000026",
+      "fromNode": "0000000000000006",
+      "fromSide": "bottom",
+      "toNode": "0000000000000007",
+      "toSide": "top",
+      "color": "5",
+      "label": "Let them answer"
+    },
+    {
+      "id": "0000000000000027",
+      "fromNode": "0000000000000007",
+      "fromSide": "bottom",
+      "toNode": "0000000000000008",
+      "toSide": "top",
+      "color": "5",
+      "label": "You found a specific issue"
+    },
+    {
+      "id": "0000000000000028",
+      "fromNode": "0000000000000008",
+      "fromSide": "bottom",
+      "toNode": "0000000000000009",
+      "toSide": "top",
+      "color": "5"
+    },
+    {
+      "id": "0000000000000029",
+      "fromNode": "0000000000000009",
+      "fromSide": "bottom",
+      "toNode": "000000000000000a",
+      "toSide": "top",
+      "color": "5",
+      "label": "Yes to the walkthrough"
+    },
+    {
+      "id": "000000000000002a",
+      "fromNode": "000000000000000a",
+      "fromSide": "bottom",
+      "toNode": "000000000000000b",
+      "toSide": "top",
+      "color": "5",
+      "label": "Exact slot agreed"
+    },
+    {
+      "id": "000000000000002b",
+      "fromNode": "000000000000000b",
+      "fromSide": "bottom",
+      "toNode": "000000000000000c",
+      "toSide": "top",
+      "color": "5"
+    },
+    {
+      "id": "000000000000002c",
+      "fromNode": "0000000000000002",
+      "fromSide": "left",
+      "toNode": "000000000000000d",
+      "toSide": "right",
+      "color": "3"
+    },
+    {
+      "id": "000000000000002d",
+      "fromNode": "0000000000000003",
+      "fromSide": "left",
+      "toNode": "000000000000000e",
+      "toSide": "right",
+      "color": "3"
+    },
+    {
+      "id": "000000000000002f",
+      "fromNode": "0000000000000004",
+      "fromSide": "left",
+      "toNode": "0000000000000010",
+      "toSide": "right",
+      "color": "3"
+    },
+    {
+      "id": "0000000000000030",
+      "fromNode": "0000000000000007",
+      "fromSide": "left",
+      "toNode": "0000000000000011",
+      "toSide": "right",
+      "color": "3"
+    },
+    {
+      "id": "0000000000000031",
+      "fromNode": "0000000000000007",
+      "fromSide": "left",
+      "toNode": "0000000000000012",
+      "toSide": "right",
+      "color": "3"
+    },
+    {
+      "id": "0000000000000032",
+      "fromNode": "0000000000000005",
+      "fromSide": "right",
+      "toNode": "0000000000000014",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000033",
+      "fromNode": "0000000000000006",
+      "fromSide": "right",
+      "toNode": "0000000000000015",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000034",
+      "fromNode": "0000000000000008",
+      "fromSide": "right",
+      "toNode": "0000000000000016",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000035",
+      "fromNode": "0000000000000009",
+      "fromSide": "right",
+      "toNode": "0000000000000018",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000036",
+      "fromNode": "000000000000000a",
+      "fromSide": "right",
+      "toNode": "000000000000001a",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000037",
+      "fromNode": "0000000000000018",
+      "fromSide": "bottom",
+      "toNode": "0000000000000019",
+      "toSide": "top",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000038",
+      "fromNode": "0000000000000019",
+      "fromSide": "bottom",
+      "toNode": "000000000000001a",
+      "toSide": "top",
+      "color": "6"
+    },
+    {
+      "id": "0000000000000039",
+      "fromNode": "0000000000000009",
+      "fromSide": "left",
+      "toNode": "000000000000001c",
+      "toSide": "right",
+      "color": "6"
+    },
+    {
+      "id": "000000000000003a",
+      "fromNode": "000000000000000a",
+      "fromSide": "left",
+      "toNode": "000000000000001d",
+      "toSide": "right",
+      "color": "6"
+    },
+    {
+      "id": "000000000000003d",
+      "fromNode": "000000000000000b",
+      "fromSide": "left",
+      "toNode": "000000000000001e",
+      "toSide": "right",
+      "color": "6"
+    },
+    {
+      "id": "33b12aefbcdcf1d8",
+      "fromNode": "0000000000000004",
+      "fromSide": "right",
+      "toNode": "000000000000000f",
+      "toSide": "left",
+      "color": "3"
+    },
+    {
+      "id": "082fe464873465aa",
+      "fromNode": "0000000000000009",
+      "fromSide": "right",
+      "toNode": "ec04a98319224483",
+      "toSide": "left",
+      "color": "2"
+    },
+    {
+      "id": "a9aeb8da813cd242",
+      "fromNode": "ec04a98319224483",
+      "fromSide": "bottom",
+      "toNode": "e06e2b0a890fdb20",
+      "toSide": "top"
+    },
+    {
+      "id": "3bcc007798d0cf73",
+      "fromNode": "e06e2b0a890fdb20",
+      "fromSide": "bottom",
+      "toNode": "0c0873e67088ce36",
+      "toSide": "top"
+    },
+    {
+      "id": "ffd7262e58d4d33e",
+      "fromNode": "0000000000000007",
+      "fromSide": "right",
+      "toNode": "44b1aca29b392082",
+      "toSide": "left",
+      "color": "5"
+    },
+    {
+      "id": "e25111875e6a09b1",
+      "fromNode": "0000000000000007",
+      "fromSide": "bottom",
+      "toNode": "67896a8f6e8956fa",
+      "toSide": "top"
+    },
+    {
+      "id": "toPractice",
+      "fromNode": "0000000000000009",
+      "fromSide": "left",
+      "toNode": "grpPractice",
+      "toSide": "top",
+      "color": "6"
+    }
+  ]
 }
