@@ -60,7 +60,7 @@ sections whenever something changes.
 - "They're hiring" leads (Shire trades advertising admin/scheduler roles, from the earlier
   multi-agent search; use the flow chart's "They're hiring" opener): Lippiatt Electrical (Kirrawee),
   Jeremy Macpherson Plumbing (Caringbah, 02 9524 6656, open 7–4 weekdays but advertises 24/7), MPJ Plumbing Group (Sans Souci), Forrester & Johnson
-  (Taren Point, maybe "FJ Plumbing"), Endeavour Air Conditioning (Mortdale, 02 9585 9955).
+  (Taren Point, maybe "FJ Plumbing"), Endeavour Air Conditioning (Mortdale, 02 9585 9955, sales@endeavouraircon.com.au: on 2026-12-09 said "email us, call back in 2 months", so email drafted in Gmail and call back ~9 Feb 2027).
   Only Endeavour's number was found online; get the rest from Google Maps.
 - 2026-12-09: gave Liam a 20-number call list (south Sydney mobiles from the leads map).
 
