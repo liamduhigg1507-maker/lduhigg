@@ -64,7 +64,7 @@ sections whenever something changes.
   Only Endeavour's number was found online; get the rest from Google Maps.
 - 2026-12-09: gave Liam a 20-number call list (south Sydney mobiles from the leads map).
 - 2026-12-09: non-plumber Shire tradie list (from web search, unverified): Voltman Electrical 0498 952 002,
-  Skyco Trades 02 9060 0250, Farran-Heit Air-Con 0424 327 726, Robert Mann Air Con 02 9542 2284,
+  Skyco Trades 02 9060 0250, Farran-Heit Air-Con 0424 327 726, Robert Mann Air Con 02 9542 2284 (2026-12-09: asked for an email with capabilities, price and what we need; drafted in Gmail to info@robertmahn.com.au, address unverified),
   Mark Air 02 9543 2629, SJ Air 0426 237 611, Alpha & Omega Air 1300 156 466, Copes Pest 0400 739 462,
   AB1 Termite & Pest 0481 194 619, Preddeys Locksmiths 02 9525 4644, TQN Locksmith 0477 567 567,
   Shire Roofing 02 9538 7456, Storm Roofing 0426 576 291, Sutherland Shire Lawn & Garden 0411 706 814,
@@ -81,3 +81,6 @@ sections whenever something changes.
   Design (UXKIN), audit-suite. Check with ListPlugins whether they're installed.
 - Suggested starting price range (not yet confirmed by Liam): about $800–1,500
   per build, $30–60/month hosting and updates.
+- Call Cover pricing conflict to resolve: the public page (Shire Receptionist Co,
+  https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) says $100 setup + $450/month with 600 minutes;
+  the 2026-12-08 practice calls quoted $290 every four weeks. Emails so far use the page's $450.
