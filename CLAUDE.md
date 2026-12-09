@@ -71,6 +71,11 @@ sections whenever something changes.
   Sutherland Shire Landscapes 0401 643 022, Island Landscapes 0415 587 590, Garden Crew 0466 656 786,
   Bargwanna & Sons (mechanic, Como) 02 9528 9840, G.T. Body Repairs 02 9502 1609, CGF Security & Electrical 1300 243 732.
 
+- **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
+  https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
+  Plan: make ~100 calls himself, then work out calls per meeting before hiring a caller
+  (suggested pay when he does: ~$34/hr casual + $50 per held meeting; check award and contractor status).
+
 ## Decisions and ideas so far
 
 - Liam likes design inspiration from Instagram (e.g. @buildingwiththane). Tools
