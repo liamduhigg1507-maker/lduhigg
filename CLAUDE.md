@@ -57,6 +57,11 @@ sections whenever something changes.
 - **Sydney No-Website Leads** (map of ~14.9k OSM leads, ~210 with mobiles, only 3 in the Shire):
   https://claude.ai/artifact/U2v6GmtwjJUYVCHW5qTD1T
 - The calling script pitches **Call Cover**, an AI receptionist for Shire tradies (missed after-hours calls).
+- "They're hiring" leads (Shire trades advertising admin/scheduler roles, from the earlier
+  multi-agent search; use the flow chart's "They're hiring" opener): Lippiatt Electrical (Kirrawee),
+  Jeremy Macpherson Plumbing (Caringbah), MPJ Plumbing Group (Sans Souci), Forrester & Johnson
+  (Taren Point, maybe "FJ Plumbing"), Endeavour Air Conditioning (Mortdale, 02 9585 9955).
+  Only Endeavour's number was found online; get the rest from Google Maps.
 - 2026-12-09: gave Liam a 20-number call list (south Sydney mobiles from the leads map).
 
 ## Decisions and ideas so far
