@@ -48,6 +48,17 @@ sections whenever something changes.
 - [ ] Stripe payment link for deposits
 - [ ] Prospect list of local businesses with no website + walk-in pitch
 
+## Cold calling kit (artifacts on Liam's claude.ai account)
+
+- **Dave** (practice prospect, Dave's Plumbing, ElevenLabs voice agent):
+  https://elevenlabs.io/app/talk-to?agent_id=agent_0801m8b6bax3e6rb9m54m3p9p79v
+- **Call Flow Chart** (step-by-step script + objection answers): https://claude.ai/artifact/9xon5FhR9eCADKwniybo4d
+- **Cold Call Dojo** (Dave + 3 other practice callers, objection cheat sheet, scoring): https://claude.ai/artifact/A6h45XiftErMGKvfLBmzHw
+- **Sydney No-Website Leads** (map of ~14.9k OSM leads, ~210 with mobiles, only 3 in the Shire):
+  https://claude.ai/artifact/U2v6GmtwjJUYVCHW5qTD1T
+- The calling script pitches **Call Cover**, an AI receptionist for Shire tradies (missed after-hours calls).
+- 2026-12-09: gave Liam a 20-number call list (south Sydney mobiles from the leads map).
+
 ## Decisions and ideas so far
 
 - Liam likes design inspiration from Instagram (e.g. @buildingwiththane). Tools
