@@ -63,6 +63,13 @@ sections whenever something changes.
   (Taren Point, maybe "FJ Plumbing"), Endeavour Air Conditioning (Mortdale, 02 9585 9955, sales@endeavouraircon.com.au: on 2026-12-09 said "email us, call back in 2 months", so email drafted in Gmail and call back ~9 Feb 2027).
   Only Endeavour's number was found online; get the rest from Google Maps.
 - 2026-12-09: gave Liam a 20-number call list (south Sydney mobiles from the leads map).
+- 2026-12-09: non-plumber Shire tradie list (from web search, unverified): Voltman Electrical 0498 952 002,
+  Skyco Trades 02 9060 0250, Farran-Heit Air-Con 0424 327 726, Robert Mann Air Con 02 9542 2284,
+  Mark Air 02 9543 2629, SJ Air 0426 237 611, Alpha & Omega Air 1300 156 466, Copes Pest 0400 739 462,
+  AB1 Termite & Pest 0481 194 619, Preddeys Locksmiths 02 9525 4644, TQN Locksmith 0477 567 567,
+  Shire Roofing 02 9538 7456, Storm Roofing 0426 576 291, Sutherland Shire Lawn & Garden 0411 706 814,
+  Sutherland Shire Landscapes 0401 643 022, Island Landscapes 0415 587 590, Garden Crew 0466 656 786,
+  Bargwanna & Sons (mechanic, Como) 02 9528 9840, G.T. Body Repairs 02 9502 1609, CGF Security & Electrical 1300 243 732.
 
 ## Decisions and ideas so far
 
