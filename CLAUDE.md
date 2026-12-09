@@ -88,5 +88,6 @@ sections whenever something changes.
   per build, $30–60/month hosting and updates.
 - Call Cover price: Liam decided on 2026-12-09 it is **$100 setup + $290 every four weeks** (no lock-in, 14 days notice, no GST).
   The Robert Mann email (sent to info@robertmann.com.au) went out saying $450/month, so a correction reply was drafted in Gmail.
-  The public page (Shire Receptionist Co, https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) still says $450/month with 600 minutes
-  and a Stripe checkout; update it, and the Stripe amount, to match before sending prospects there.
+  The public page (Shire Receptionist Co, https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) was updated to $290 every four weeks on
+  2026-12-09 (minutes allowance removed, calculator uses ~$314/month). Still to check: the Stripe amount, the n8n sign-up form and
+  the agreement/terms text, which may still say $450/month.
