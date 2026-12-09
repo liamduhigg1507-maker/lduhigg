@@ -86,6 +86,7 @@ sections whenever something changes.
   Design (UXKIN), audit-suite. Check with ListPlugins whether they're installed.
 - Suggested starting price range (not yet confirmed by Liam): about $800–1,500
   per build, $30–60/month hosting and updates.
-- Call Cover pricing conflict to resolve: the public page (Shire Receptionist Co,
-  https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) says $100 setup + $450/month with 600 minutes;
-  the 2026-12-08 practice calls quoted $290 every four weeks. Emails so far use the page's $450.
+- Call Cover price: Liam decided on 2026-12-09 it is **$100 setup + $290 every four weeks** (no lock-in, 14 days notice, no GST).
+  The Robert Mann email (sent to info@robertmann.com.au) went out saying $450/month, so a correction reply was drafted in Gmail.
+  The public page (Shire Receptionist Co, https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) still says $450/month with 600 minutes
+  and a Stripe checkout; update it, and the Stripe amount, to match before sending prospects there.
