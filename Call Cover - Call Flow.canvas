@@ -299,6 +299,136 @@
    "width": 560,
    "height": 310,
    "color": "6"
+  },
+  {
+   "id": "hub",
+   "type": "text",
+   "text": "## Hiring lead? Use the ad\nCheck the ad is still live before you ring. If it's gone: *\"I saw you were looking for someone for the office. Did you fill it?\"*\n\nOpen with the cold-call line, then add:\n> I saw you're hiring for [role]. What's making the phones hard to cover?\n\nThen go to step 2 and carry on. Pitch it as covering the gaps, not replacing the person. Ads can be 3-4 weeks old.\n\nBusinesses and their ads are in the column to the left.",
+   "x": -1350,
+   "y": 350,
+   "width": 520,
+   "height": 490,
+   "color": "3"
+  },
+  {
+   "id": "h0",
+   "type": "text",
+   "text": "## Xflow Plumbing\n**Kirrawee**\nRole: Office Administrator, $68-72k, scheduling (28d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-79507ecd8901c12762e3decad4aef5fd)\n\n> Did you fill it? Either way, what happens to calls after hours or when the guys are on jobs?",
+   "x": -2050,
+   "y": -500,
+   "width": 520,
+   "height": 370,
+   "color": "4"
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "text": "## Greene Fire\n**Taren Point**\nRole: Service Coordinator, part time (1d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-3d27a7705e4464adfde6a191e41dddce)\n\n> Who picks up the call-outs when that role isn't in?",
+   "x": -2050,
+   "y": -100,
+   "width": 520,
+   "height": 310,
+   "color": "4"
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "text": "## Skyco Trades\n**Kirrawee \u00b7 02 9060 0250**\nRole: Office admin, $60-70k, simPRO\nJob ad: No direct link. Search Skyco Trades on Jora or SEEK\n\n> What's the hardest part of covering the phones while the team's on jobs?",
+   "x": -2050,
+   "y": 240,
+   "width": 520,
+   "height": 280,
+   "color": "4"
+  },
+  {
+   "id": "h3",
+   "type": "text",
+   "text": "## Lippiatt Electrical\n**Kirrawee**\nRole: Administrator, ServiceM8 + Excel (Indeed)\nJob ad: No direct link. Search Lippiatt Electrical on Indeed\n\n> Is the phone the main thing falling through?",
+   "x": -2050,
+   "y": 550,
+   "width": 520,
+   "height": 310,
+   "color": "4"
+  },
+  {
+   "id": "h4",
+   "type": "text",
+   "text": "## Jeremy Macpherson Plumbing\n**Caringbah \u00b7 02 9524 6656**\nRole: Admin/scheduler\nJob ad: No direct link. Search on Jora or Indeed\n\n> You advertise 24/7 but the office is 7 to 4. Who gets the after-hours calls?",
+   "x": -2050,
+   "y": 890,
+   "width": 520,
+   "height": 280,
+   "color": "4"
+  },
+  {
+   "id": "h5",
+   "type": "text",
+   "text": "## MPJ Plumbing Group\n**Sans Souci**\nRole: Admin/scheduler\nJob ad: No direct link. Search MPJ Plumbing Group\n\n> Great reviews. How do you keep up with calls while the guys are out?",
+   "x": -2050,
+   "y": 1200,
+   "width": 520,
+   "height": 280,
+   "color": "4"
+  },
+  {
+   "id": "h6",
+   "type": "text",
+   "text": "## Miranda Auto Body\n**Caringbah**\nRole: Part-time office admin\nJob ad: No direct link. Search on Jora or SEEK\n\n> Who answers when the office isn't staffed?",
+   "x": -2050,
+   "y": 1510,
+   "width": 520,
+   "height": 280,
+   "color": "4"
+  },
+  {
+   "id": "h7",
+   "type": "text",
+   "text": "## Planet Plumbing\n**Campsie \u00b7 1300 955 083**\nRole: Service coordinator/admin, parental leave cover\nJob ad: No direct link. Search Planet Plumbing on SEEK\n\n> How are you handling the phones until someone's in?",
+   "x": -2050,
+   "y": 1820,
+   "width": 520,
+   "height": 310,
+   "color": "4"
+  },
+  {
+   "id": "h8",
+   "type": "text",
+   "text": "## Plumber To The Rescue\n**St Peters \u00b7 1300 360 335**\nRole: Admin and customer service coordinator\nJob ad: No direct link. Search on SEEK\n\n> You say 24 hours. What does the after-hours volume look like?",
+   "x": -2050,
+   "y": 2160,
+   "width": 520,
+   "height": 280,
+   "color": "4"
+  },
+  {
+   "id": "h9",
+   "type": "text",
+   "text": "## Waterworks Group\n**Kingsgrove**\nRole: Office administrator\nJob ad: No direct link. Search on SEEK\n\n> What's taking most of their time, phones or bookings?",
+   "x": -2050,
+   "y": 2470,
+   "width": 520,
+   "height": 250,
+   "color": "4"
+  },
+  {
+   "id": "h10",
+   "type": "text",
+   "text": "## ARA Building Services\n**Kingsgrove \u00b7 ARA Group 1300 233 305**\nRole: Service Coordinator (23d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-ad3713cf7fde0550f0f889b98755f4dc)\n\n> Is the coordinator mostly on the phones, or scheduling trades?",
+   "x": -2050,
+   "y": 2750,
+   "width": 520,
+   "height": 310,
+   "color": "4"
+  },
+  {
+   "id": "h11",
+   "type": "text",
+   "text": "## Lead Group\n**Sutherland**\nRole: Service Coordinator / Office admin, Simpro (21d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-1513d62373f7d555a0a10b2441895e75)\n\n> What's the call volume like after hours?",
+   "x": -2050,
+   "y": 3090,
+   "width": 520,
+   "height": 310,
+   "color": "4"
   }
  ],
  "edges": [
@@ -561,6 +691,111 @@
    "toNode": "log",
    "toSide": "top",
    "color": "6"
+  },
+  {
+   "id": "he0",
+   "fromNode": "h0",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he1",
+   "fromNode": "h1",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he2",
+   "fromNode": "h2",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he3",
+   "fromNode": "h3",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he4",
+   "fromNode": "h4",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he5",
+   "fromNode": "h5",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he6",
+   "fromNode": "h6",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he7",
+   "fromNode": "h7",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he8",
+   "fromNode": "h8",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he9",
+   "fromNode": "h9",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he10",
+   "fromNode": "h10",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "he11",
+   "fromNode": "h11",
+   "fromSide": "right",
+   "toNode": "hub",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "hubs1",
+   "fromNode": "hub",
+   "fromSide": "right",
+   "toNode": "s1",
+   "toSide": "left",
+   "label": "They're hiring",
+   "color": "3"
   }
  ]
 }
