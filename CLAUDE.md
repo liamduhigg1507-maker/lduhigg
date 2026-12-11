@@ -73,8 +73,15 @@ sections whenever something changes.
 
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
+  (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
+  made 2026-12-11 with the first calls logged; the Drive connector can create sheets but not edit cells, so each update means a new version.)
   Plan: make ~100 calls himself, then work out calls per meeting before hiring a caller
   (suggested pay when he does: ~$34/hr casual + $50 per held meeting; check award and contractor status).
+
+- 2026-12-11 call log: Shire Roofing called (outcome not recorded). Sutherland Shire Lawn & Garden: said no, unhappy, wouldn't
+  let Liam pitch (do not call again). Sutherland Shire Landscapes and Island Landscapes: no answer, retry Mon 14 Dec early or after 3:30pm.
+  Lesson: gardeners/landscapers are on jobs mid-day, so call 6:30-7:30am, lunch or after 3:30pm. New opener in the Call Flow Chart
+  says "it's a cold call, is now a bad time?" up front, then offers to ring back.
 
 ## Decisions and ideas so far
 
