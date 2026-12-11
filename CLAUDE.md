@@ -98,6 +98,17 @@ sections whenever something changes.
 
 - **Team (2026-12-11)**: Liam wants to stop cold calling himself. Jensen = business partner / potential cofounder (sales talk, on camera, personal brand; equity not agreed, suggested 15-25% vesting after a paid trial, needs a Pty Ltd first). Axel = mate doing cold calls, **decided 2026-12-11: $100 per held meeting** (meeting must actually happen, confirmed by Jensen or Liam). Liam's role: product, delivery, leads, scripts, training, tracker.
 
+- **n8n is gone (found 2026-12-11)**: the n8n Cloud trial ended ("No instance here", asks to upgrade). Everything the Shire Receptionist
+  Switchboard (https://claude.ai/artifact/H4N9PsfrWucuwThippjMYq, a map only, it runs nothing) shows on n8n has stopped: lead search,
+  email finder, cold emails + follow-ups from shiretradereceptionist@gmail.com, reply watcher/Telegram, the sign-up form + agreement.
+  Still working: website shirereceptionist.pages.dev (Cloudflare), demo agent agent_9901m7bexny9fbj85ywk7efk8tf4, Meta reels.
+  Done 2026-12-12: public page "Start now" buttons now jump to the email section (#start) instead of the dead form.
+  Scheduled task "Call Cover reply check" (trig_01He5YZvbhGkZe23pzbKJj3t, weekdays 7:37/12:37/4:37pm Sydney, push on) checks main Gmail
+  for forwarded replies; it was created WITHOUT connectors, so Liam must add Gmail at https://claude.ai/code/routines/trig_01He5YZvbhGkZe23pzbKJj3t,
+  and set shiretradereceptionist@gmail.com to forward to his main Gmail. Replacement sign-up = Google Form + Stripe $100 payment link
+  (steps + agreement in "Call Cover - Sign-up Form and Agreement.md"); when Liam sends the form link, point the buttons at it.
+  Note: artifact db can't take sign-ups from the public (only signed-in claude.ai users can write).
+
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
   (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
