@@ -108,6 +108,8 @@ sections whenever something changes.
   Lesson: gardeners/landscapers are on jobs mid-day, so call 6:30-7:30am, lunch or after 3:30pm. New opener in the Call Flow Chart
   says "it's a cold call, is now a bad time?" up front, then offers to ring back.
 
+- 2026-12-11 (later): Skyco Trades spoke to someone, owner is in Bali (ask when he's back, ring back then; they may have called before, no record). Xflow Plumbing: no answer, retry at a different time. Calling Jeremy Macpherson Plumbing next. Tracker v2 not updated (needs a new version).
+
 - **/watch skill** (github.com/bradautomates/claude-video, reviewed 2026-12-11, MIT): lets Claude watch videos by URL.
   Installed only in that cloud container (it resets), so to reinstall: shallow-clone the repo, copy `skills/watch` to
   `~/.claude/skills/watch`, `pip install yt-dlp`. Instagram reels worked without login. No speech-to-text is set up, so it
