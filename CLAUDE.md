@@ -86,6 +86,14 @@ sections whenever something changes.
   Prime Lawyers (Sutherland), Caringbah showroom business, medical/dental/physio practices in Miranda and Caringbah.
   Numbers still need Google Maps.
 
+- **Receptionist-hiring call order (2026-12-11)**: numbers found: Skyco Trades 02 9060 0250, Planet Plumbing Group (Campsie) 1300 955 083 (ZoomInfo, unverified),
+  Plumber To The Rescue (St Peters) 1300 360 335 (Cylex, unverified; Electrician To The Rescue is next door, number unclear), Jeremy Macpherson Plumbing 02 9524 6656,
+  ARA Group (parent of ARA Building Services) 1300 233 305. No number found for Xflow Plumbing, Greene Fire, Waterworks Group, Lippiatt, MPJ: use Google Maps.
+  Sydney-wide tradie numbers (OSM, unverified): All Hours Plumbing Aus 0425 008 874, Plumbing Paramedics 0430 054 007, Robert & Sons Electrical 02 9158 9934,
+  Powertech Electrical 0420 433 040, Epic Air 02 9898 9779, New Wave Air 02 4627 4436, Oxley HVACR 02 8378 4244, Lawson Air 02 9188 6877, Balmain ABC Air 0434 506 979,
+  Hunt Heating 02 7209 6235, AYM Pest 0450 502 222, B2B Pest 0450 221 393, DJE Building 02 9740 4322, Horizon Built 02 9388 1050, J&E Kogan Painting 02 8072 4149,
+  Easy Cut Painting 0416 283 735, McMinn Cabinet Making 02 9949 9254.
+
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
   (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
