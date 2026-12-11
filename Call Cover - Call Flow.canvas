@@ -429,6 +429,136 @@
    "width": 520,
    "height": 310,
    "color": "4"
+  },
+  {
+   "id": "ob_t",
+   "type": "text",
+   "text": "## Objections you'll face from people who are hiring\nSay the answer, then ask for the 15 minutes. Two no's = exit politely.",
+   "x": 0,
+   "y": 4970,
+   "width": 560,
+   "height": 160,
+   "color": "1"
+  },
+  {
+   "id": "ob0",
+   "type": "text",
+   "text": "**\"We're already hiring someone.\"**\nGreat, that's why I rang. A person covers 9 to 5. Who gets the calls after hours, on weekends, and when they're out on a job? This covers those gaps, it doesn't replace them.",
+   "x": -540,
+   "y": 5250,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob1",
+   "type": "text",
+   "text": "**\"I want a real person answering.\"**\nFair. A person is still the best for the relationship. This is for the calls nobody gets to: it takes the details, books it in, and puts urgent ones straight through to you. Better than voicemail.",
+   "x": 20,
+   "y": 5250,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob2",
+   "type": "text",
+   "text": "**\"How much is it?\" (hiring)**\nCompared to a wage: $290 every four weeks plus $100 setup, no lock-in. A $60-70k admin is about $5,000 a month. If it saves one job a month, it's paid for itself.",
+   "x": 580,
+   "y": 5250,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob3",
+   "type": "text",
+   "text": "**\"My customers won't talk to a robot.\"**\nIt says it's an AI if they ask, and it's friendly and short. Most callers just want the job booked. The alternative is voicemail, and half of those callers ring the next plumber.",
+   "x": -540,
+   "y": 5500,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob4",
+   "type": "text",
+   "text": "**\"What if it gets a booking wrong?\"**\nIt only books times free in your Google Calendar, and anything it's unsure about becomes a message for you instead of a guess. We test it with you before it goes live.",
+   "x": 20,
+   "y": 5500,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob5",
+   "type": "text",
+   "text": "**\"I'll wait and see who applies.\"**\nMakes sense. Meanwhile, every week without cover is about [their missed calls] lost calls. Want to see it working for 15 minutes while you keep looking?",
+   "x": 580,
+   "y": 5500,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob6",
+   "type": "text",
+   "text": "**\"We use an answering service.\"**\nWhat does it cost, and does it book into your calendar or just pass on messages? This books the job and costs less than most services. Worth 15 minutes to compare?",
+   "x": -540,
+   "y": 5750,
+   "width": 520,
+   "height": 190,
+   "color": "3"
+  },
+  {
+   "id": "ob7",
+   "type": "text",
+   "text": "**\"I need to see it work first.\"**\nTotally. That's what the 15 minutes is: a live demo call to a number with your business details. No obligation.",
+   "x": 20,
+   "y": 5750,
+   "width": 520,
+   "height": 190,
+   "color": "3"
+  },
+  {
+   "id": "ob8",
+   "type": "text",
+   "text": "**\"Send me something to read.\"**\nHappy to. So I send the right thing, is it missed calls or booking that matters more? Then: can I lock in 10 minutes Thursday to go through it?",
+   "x": 580,
+   "y": 5750,
+   "width": 520,
+   "height": 190,
+   "color": "3"
+  },
+  {
+   "id": "ob9",
+   "type": "text",
+   "text": "**\"Is it going to mess with my phone line?\"**\nNo. You turn on call forwarding for missed calls only, with one code from your phone. Dial another code and it's off. Nothing changes for callers when you pick up.",
+   "x": -540,
+   "y": 5970,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob10",
+   "type": "text",
+   "text": "**\"What if I get a lot of calls?\"**\nIt handles calls at the same time, so nobody gets a busy signal. It takes the details for each one. Busy firms are a better fit.",
+   "x": 20,
+   "y": 5970,
+   "width": 520,
+   "height": 220,
+   "color": "3"
+  },
+  {
+   "id": "ob11",
+   "type": "text",
+   "text": "**\"Is it legal to record calls?\"**\nIt tells callers at the start that the call may be recorded, as in the opening line. We'll go through the privacy details in the agreement before you sign.",
+   "x": 580,
+   "y": 5970,
+   "width": 520,
+   "height": 220,
+   "color": "3"
   }
  ],
  "edges": [
@@ -795,6 +925,110 @@
    "toNode": "s1",
    "toSide": "left",
    "label": "They're hiring",
+   "color": "3"
+  },
+  {
+   "id": "ob_te",
+   "fromNode": "log",
+   "fromSide": "bottom",
+   "toNode": "ob_t",
+   "toSide": "top",
+   "color": "1"
+  },
+  {
+   "id": "obe0",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob0",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe1",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob1",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe2",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob2",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe3",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob3",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe4",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob4",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe5",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob5",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe6",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob6",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe7",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob7",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe8",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob8",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe9",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob9",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe10",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob10",
+   "toSide": "top",
+   "color": "3"
+  },
+  {
+   "id": "obe11",
+   "fromNode": "ob_t",
+   "fromSide": "bottom",
+   "toNode": "ob11",
+   "toSide": "top",
    "color": "3"
   }
  ]
