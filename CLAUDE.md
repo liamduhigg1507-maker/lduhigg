@@ -52,6 +52,8 @@ sections whenever something changes.
 
 - **Dave** (practice prospect, Dave's Plumbing, ElevenLabs voice agent):
   https://elevenlabs.io/app/talk-to?agent_id=agent_0801m8b6bax3e6rb9m54m3p9p79v
+- **Dave (hiring) practice caller** (made 2026-12-11, medium difficulty: Dave Kowalski is advertising for an office admin, misses ~6 calls a week, jobs ~$450):
+  https://elevenlabs.io/app/talk-to?agent_id=agent_7301m9hjh908f41ttjaa7a2seam6
 - **Call Flow Chart** (step-by-step script + objection answers): https://claude.ai/artifact/9xon5FhR9eCADKwniybo4d
 - **Cold Call Dojo** (Dave + 3 other practice callers, objection cheat sheet, scoring): https://claude.ai/artifact/A6h45XiftErMGKvfLBmzHw
 - **Sydney No-Website Leads** (map of ~14.9k OSM leads, ~210 with mobiles, only 3 in the Shire):
