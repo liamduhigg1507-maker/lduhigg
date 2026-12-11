@@ -1,8 +1,13 @@
 # CLAUDE.md
 
-Read this first. It's the running memory for Liam's website business, so a new
+Read this first. It's the running memory for Liam's business, so a new
 session doesn't have to start from zero. Update the "Status" and "Decisions"
 sections whenever something changes.
+
+> **Pivot (2026-12-11):** Liam is NOT doing websites any more. The business now
+> sells **AI receptionists** (voice agents that answer calls and take bookings for
+> local businesses). Anything below about websites is old context, kept for
+> reference only. See "Decisions" and "Status".
 
 ## Who and what
 
@@ -10,10 +15,11 @@ sections whenever something changes.
 - **Business name:** L Duhigg (rebranded from "LX Website Design").
 - **ABN:** 59753894010
 - **Contact on the site:** liamduhigg@gmail.com · 0483 865 270
-- **What it sells:** websites for local Sydney businesses that don't have one yet:
-  cafés, restaurants, takeaway, bakeries, trades, salons, barbers, retail, clinics.
-- **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
-  an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
+- **What it sells (current):** AI receptionists for local Sydney businesses that miss
+  calls: trades, salons, barbers, clinics, cafés, restaurants. Pricing and package
+  not decided yet.
+- **Old offer (dropped):** websites, one-off fixed-price build plus optional monthly
+  hosting fee.
 
 ## How Liam works
 
@@ -38,6 +44,16 @@ sections whenever something changes.
 
 ## Status (update this)
 
+AI receptionist business (current):
+- [ ] Decide package and pricing (setup fee + monthly)
+- [ ] Build a demo voice agent (ElevenLabs is connected; pick a voice, test calls)
+- [ ] Phone number and call-forwarding setup for Australia
+- [ ] Booking connection (Google Calendar is connected)
+- [ ] Privacy and call-recording answer for clients (Australian law)
+- [ ] Update the L Duhigg site to sell AI receptionists
+- [ ] Prospect list of local businesses that miss calls + pitch
+
+Old website business (dropped, kept for reference):
 - [x] One-page business site built and merged to `main`
 - [ ] Site live online (GitHub Pages: Settings → Pages → deploy from `main`)
 - [ ] Domain bought (e.g. lduhigg.com.au; .com.au needs the ABN)
@@ -50,6 +66,12 @@ sections whenever something changes.
 
 ## Decisions and ideas so far
 
+- 2026-12-11: Liam dropped websites and is selling AI receptionists instead. He asked
+  whether to learn coding: advice given was no deep coding needed; learn prompt and
+  call-flow design, test calls, AU phone setup, calendar/booking links (no-code
+  or webhooks), and privacy rules. Platform options: ElevenLabs (connected), Vapi, Retell.
+
+Older website-era notes:
 - Liam likes design inspiration from Instagram (e.g. @buildingwiththane). Tools
   it pointed to: **21st.dev** (component library, free to browse), **SiteReel.ai**
   (website prompts, "Copy prompt" and paste into chat). Manus.im is paid and
