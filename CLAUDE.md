@@ -96,7 +96,7 @@ sections whenever something changes.
   Hunt Heating 02 7209 6235, AYM Pest 0450 502 222, B2B Pest 0450 221 393, DJE Building 02 9740 4322, Horizon Built 02 9388 1050, J&E Kogan Painting 02 8072 4149,
   Easy Cut Painting 0416 283 735, McMinn Cabinet Making 02 9949 9254.
 
-- **Team (2026-12-11)**: Liam wants to stop cold calling himself. Jensen = business partner / potential cofounder (sales talk, on camera, personal brand; equity not agreed, suggested 15-25% vesting after a paid trial, needs a Pty Ltd first). Axel = mate doing cold calls for $100 per result (what the $100 is for is not confirmed; suggested per held meeting or per signed customer). Liam's role: product, delivery, leads, scripts, training, tracker.
+- **Team (2026-12-11)**: Liam wants to stop cold calling himself. Jensen = business partner / potential cofounder (sales talk, on camera, personal brand; equity not agreed, suggested 15-25% vesting after a paid trial, needs a Pty Ltd first). Axel = mate doing cold calls, **decided 2026-12-11: $100 per held meeting** (meeting must actually happen, confirmed by Jensen or Liam). Liam's role: product, delivery, leads, scripts, training, tracker.
 
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
