@@ -79,6 +79,13 @@ sections whenever something changes.
   Maybe trades (industry not stated): Lead Group (Sutherland, 21d, Simpro), Workforce Extensions (Menai), Enware Australia (Caringbah, metering coordinator).
   Outside the Shire: Compact Home Lifts (Rosebery), Search And Gro (Revesby). Phone numbers still need Google Maps except those noted.
 
+- **Receptionist-hiring leads, wider (2026-12-11, from SEEK/Jora search snippets; Indeed not reachable, dates unverified)**:
+  Trades: HVAC business in Carlton (receptionist/administrator, near Hurstville), Planet Plumbing Group (Campsie, service coordinator/admin, parental leave cover),
+  Waterworks Group (Kingsgrove, plumbing office administrator), Plumber & Electrician To The Rescue (St Peters, admin/customer service coordinator),
+  Plumber Select (Homebush, casual receptionist). Non-trade but local (receptionist-heavy, weaker fit): Watkins Tapsell Solicitors (Kirrawee),
+  Prime Lawyers (Sutherland), Caringbah showroom business, medical/dental/physio practices in Miranda and Caringbah.
+  Numbers still need Google Maps.
+
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
   (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
