@@ -71,6 +71,14 @@ sections whenever something changes.
   Sutherland Shire Landscapes 0401 643 022, Island Landscapes 0415 587 590, Garden Crew 0466 656 786,
   Bargwanna & Sons (mechanic, Como) 02 9528 9840, G.T. Body Repairs 02 9502 1609, CGF Security & Electrical 1300 243 732.
 
+- **Shire tradies hiring (built 2026-12-11)**: Indeed, SEEK and CareerOne block automated fetches (403), so this comes from Jora
+  pages and search snippets. Ages are as shown on Jora on 2026-12-11; confirm still open before ringing. Use the "They're hiring" opener.
+  Best leads: Xflow Plumbing Services (Kirrawee, Office Administrator, 28d), Greene Fire (Taren Point, Service Coordinator part time, 1d),
+  Skyco Trades (Kirrawee, office admin, 02 9060 0250, already in tracker), Lippiatt Electrical (Kirrawee, Administrator, Indeed),
+  ARA Building Services (Kingsgrove, Service Coordinator, 23d), Miranda Auto Body (Caringbah, part-time office admin).
+  Maybe trades (industry not stated): Lead Group (Sutherland, 21d, Simpro), Workforce Extensions (Menai), Enware Australia (Caringbah, metering coordinator).
+  Outside the Shire: Compact Home Lifts (Rosebery), Search And Gro (Revesby). Phone numbers still need Google Maps except those noted.
+
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
   (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
