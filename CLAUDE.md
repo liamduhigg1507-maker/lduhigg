@@ -37,8 +37,9 @@ sections whenever something changes.
 
 ## The repo
 
-- `index.html`: the L Duhigg one-page site (still has the old website-selling copy,
-  being rewritten for AI receptionists). Single file, no build step.
+- `index.html`: the L Duhigg one-page site. All website-selling copy was wiped on
+  2026-12-11; every blank is a `[PLACEHOLDER]` in capitals that Liam is filling in
+  himself, section by section. Single file, no build step.
   Fonts: Bricolage Grotesque (display) + Figtree (body). Colours: harbour teal
   `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
