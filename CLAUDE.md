@@ -83,6 +83,13 @@ sections whenever something changes.
   Lesson: gardeners/landscapers are on jobs mid-day, so call 6:30-7:30am, lunch or after 3:30pm. New opener in the Call Flow Chart
   says "it's a cold call, is now a bad time?" up front, then offers to ring back.
 
+- **/watch skill** (github.com/bradautomates/claude-video, reviewed 2026-12-11, MIT): lets Claude watch videos by URL.
+  Installed only in that cloud container (it resets), so to reinstall: shallow-clone the repo, copy `skills/watch` to
+  `~/.claude/skills/watch`, `pip install yt-dlp`. Instagram reels worked without login. No speech-to-text is set up, so it
+  sees frames and on-screen text only; a free Gemini key (aistudio.google.com/apikey) would let it hear audio too.
+- 2026-12-11 reel from @angelotturri, "3 unsaturated ways to get clients for your AI Agency": 1) Indeed method
+  (businesses hiring for admin roles; same idea as the "They're hiring" opener), 2) agency partnerships, 3) Facebook groups.
+
 ## Decisions and ideas so far
 
 - Liam likes design inspiration from Instagram (e.g. @buildingwiththane). Tools
