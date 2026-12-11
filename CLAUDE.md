@@ -46,7 +46,11 @@ sections whenever something changes.
 
 AI receptionist business (current):
 - [ ] Decide package and pricing (setup fee + monthly)
-- [ ] Build a demo voice agent (ElevenLabs is connected; pick a voice, test calls)
+- [x] Build a demo voice agent: "Demo – Southside Plumbing receptionist" (made-up
+  plumber, voice Isla, agent_id `agent_8601m9kn1k0sebdtb8dm565cbs67`). 3 tests pass
+  (no price quoting, gas-smell urgency, admits it's AI). Not yet on a phone number,
+  no calendar or booking connected, only takes details for a callback.
+- [ ] Make demos for other trades (barber, salon, café) once Liam has tried the plumber
 - [ ] Phone number and call-forwarding setup for Australia
 - [ ] Booking connection (Google Calendar is connected)
 - [ ] Privacy and call-recording answer for clients (Australian law)
