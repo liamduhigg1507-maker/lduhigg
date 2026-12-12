@@ -1,0 +1,408 @@
+/**
+ * Quoting agent (Google Sheets + Forms + Apps Script + Claude).
+ *
+ * Lives in the SAME Apps Script project as Code.gs (the follow-up script).
+ *
+ * How it works:
+ *  1. The tradie fills in the "New quote request" form on their phone
+ *     (customer details + a description of the job, in their own words).
+ *  2. Claude reads the job against the client's own price list and rules and
+ *     picks the line items and quantities. Prices always come from the price
+ *     list sheet, never from the AI. Anything not on the list is flagged as
+ *     an "extra" for the tradie to check.
+ *  3. A branded Google Doc quote is created and a row is added to the
+ *     Quotes sheet with Status "Draft". The tradie gets an email with the link.
+ *  4. The tradie checks the doc, edits it if needed, then changes Status to
+ *     "Approved". The quote goes to the customer as a PDF from the tradie's
+ *     name, Status becomes "Open", and Code.gs starts the day 2/7/14 chase.
+ *
+ * One-time setup (laptop, about 5 minutes):
+ *  - Paste this file into the sheet's Apps Script project next to Code.gs.
+ *  - Project Settings > Script Properties > add ANTHROPIC_API_KEY (from
+ *    console.anthropic.com). Never paste the key into this file.
+ *  - Run setupQuotingAgent once and allow the permissions.
+ *  - Fill in the "Price list" and "Quote settings" tabs.
+ */
+
+const QA = {
+  model: 'claude-opus-5-5',
+  effort: 'low',               // 'medium' = more careful, but slower
+  priceSheet: 'Price list',
+  settingsSheet: 'Quote settings',
+  requestSheet: 'Quote requests',
+  quotesSheet: 'Quotes',       // same sheet Code.gs chases
+  folderName: 'Quotes (PDF + Docs)'
+};
+
+// ---------- setup ----------
+
+function addQuotingMenu() {
+  SpreadsheetApp.getUi().createMenu('Quoting agent')
+    .addItem('Draft quote from selected request', 'draftFromSelectedRequest')
+    .addItem('Send approved quotes now', 'sendApprovedQuotes')
+    .addSeparator()
+    .addItem('Set up (run once)', 'setupQuotingAgent')
+    .addToUi();
+}
+
+function setupQuotingAgent() {
+  const ss = SpreadsheetApp.getActive();
+
+  let price = ss.getSheetByName(QA.priceSheet);
+  if (!price) {
+    price = ss.insertSheet(QA.priceSheet);
+    price.getRange(1, 1, 1, 4).setValues([['Item', 'Unit', 'Price ex GST', 'Notes for the AI']]).setFontWeight('bold');
+    price.getRange(2, 1, 12, 4).setValues([
+      ['Call-out fee', 'each', 120, 'Every job that needs a visit'],
+      ['Labour', 'hour', 110, 'Round to the nearest half hour'],
+      ['Apprentice labour', 'hour', 65, 'Only on jobs over 4 hours'],
+      ['Tap replacement (mixer)', 'each', 180, 'Labour included, tap supplied by customer'],
+      ['Supply mixer tap (mid range)', 'each', 240, ''],
+      ['Toilet cistern repair', 'each', 160, 'Includes inlet/outlet valve'],
+      ['Toilet replacement (supply + install)', 'each', 890, 'Standard close-coupled suite'],
+      ['Hot water system 250L electric (supply + install)', 'each', 2150, 'Includes removal of old unit'],
+      ['Hot water system 26L gas continuous (supply + install)', 'each', 2650, 'Gas compliance cert included'],
+      ['Blocked drain clear (jet)', 'each', 380, 'Up to 1 hour on site'],
+      ['CCTV drain camera inspection', 'each', 290, ''],
+      ['Materials and consumables', 'job', 45, 'Small jobs only']
+    ]);
+    price.setFrozenRows(1);
+    price.autoResizeColumns(1, 4);
+  }
+
+  let set = ss.getSheetByName(QA.settingsSheet);
+  if (!set) {
+    set = ss.insertSheet(QA.settingsSheet);
+    set.getRange(1, 1, 1, 2).setValues([['Setting', 'Value']]).setFontWeight('bold');
+    set.getRange(2, 1, 11, 2).setValues([
+      ['Business name', CONFIG.businessName],
+      ['Tradie name', CONFIG.tradieName],
+      ['ABN', ''],
+      ['Licence number', ''],
+      ['Phone', ''],
+      ['Owner email (gets the drafts)', Session.getActiveUser().getEmail()],
+      ['Prices include GST?', 'No'],
+      ['Quote valid for (days)', 30],
+      ['Deposit %', 0],
+      ['Payment terms', 'Payment due on completion.'],
+      ['Rules for the AI', 'Always add a call-out fee. Round labour up to the nearest half hour. If the job is unclear, quote the most likely scope and list questions to check.']
+    ]);
+    set.setColumnWidth(1, 240); set.setColumnWidth(2, 520);
+  }
+
+  let quotes = ss.getSheetByName(QA.quotesSheet);
+  if (!quotes) {
+    quotes = ss.insertSheet(QA.quotesSheet);
+    quotes.getRange(1, 1, 1, 11).setValues([['Customer', 'Phone', 'Email', 'Job', 'Amount', 'Quote sent',
+      'Status', 'Follow-up 1', 'Follow-up 2', 'Follow-up 3', 'Notes']]).setFontWeight('bold');
+    quotes.setFrozenRows(1);
+  }
+
+  // The tradie's phone form.
+  const form = FormApp.create('New quote request: ' + setting_('Business name'));
+  form.setDescription('Fill this in after a site visit or phone call. The quoting agent drafts the quote and emails you the link to check.');
+  form.addTextItem().setTitle('Customer name').setRequired(true);
+  form.addTextItem().setTitle('Customer email').setRequired(true);
+  form.addTextItem().setTitle('Customer phone');
+  form.addTextItem().setTitle('Job address / suburb');
+  form.addParagraphTextItem().setTitle('Describe the job').setHelpText('Write it like you would tell a mate: what is broken, what you saw, sizes, access, anything unusual.').setRequired(true);
+  form.addMultipleChoiceItem().setTitle('How urgent?').setChoiceValues(['Today', 'This week', 'No rush']);
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  SpreadsheetApp.flush();
+
+  // Rename the new responses tab.
+  const respSheet = ss.getSheets().find(s => {
+    const url = s.getFormUrl && s.getFormUrl();
+    return url && url.indexOf(form.getId()) !== -1;
+  });
+  if (respSheet && !ss.getSheetByName(QA.requestSheet)) respSheet.setName(QA.requestSheet);
+
+  // Triggers (removes old copies first so it is safe to run twice).
+  ScriptApp.getProjectTriggers()
+    .filter(t => ['onQuoteRequest', 'onQuoteEdit'].indexOf(t.getHandlerFunction()) !== -1)
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('onQuoteRequest').forSpreadsheet(ss).onFormSubmit().create();
+  ScriptApp.newTrigger('onQuoteEdit').forSpreadsheet(ss).onEdit().create();
+
+  const msg = 'Quoting agent is set up.\n\nForm for your phone (bookmark it):\n' + form.getPublishedUrl() +
+    '\n\nEdit the form:\n' + form.getEditUrl() + '\n\nSheet:\n' + ss.getUrl() +
+    '\n\nNext: fill in the Price list and Quote settings tabs, and add ANTHROPIC_API_KEY in Script Properties.';
+  Logger.log(msg);
+  MailApp.sendEmail(setting_('Owner email (gets the drafts)') || Session.getActiveUser().getEmail(),
+    'Quoting agent links', msg);
+}
+
+// ---------- triggers ----------
+
+function onQuoteRequest(e) {
+  if (!e || !e.range || e.range.getSheet().getName() !== QA.requestSheet) return;
+  draftQuote_(requestFromRow_(e.range.getSheet(), e.range.getRow()));
+}
+
+function draftFromSelectedRequest() {
+  const sheet = SpreadsheetApp.getActiveSheet();
+  if (sheet.getName() !== QA.requestSheet) {
+    SpreadsheetApp.getUi().alert('Click a row on the "' + QA.requestSheet + '" tab first.');
+    return;
+  }
+  draftQuote_(requestFromRow_(sheet, sheet.getActiveRange().getRow()));
+}
+
+function onQuoteEdit(e) {
+  if (!e || !e.range) return;
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== QA.quotesSheet || e.range.getColumn() !== 7 || e.range.getRow() < 2) return;
+  if (String(e.value || '').trim().toLowerCase() === 'approved') sendQuote_(sheet, e.range.getRow());
+}
+
+function sendApprovedQuotes() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+  const last = sheet.getLastRow();
+  if (last < 2) return;
+  const statuses = sheet.getRange(2, 7, last - 1, 1).getValues();
+  statuses.forEach((s, i) => {
+    if (String(s[0]).trim().toLowerCase() === 'approved') sendQuote_(sheet, i + 2);
+  });
+}
+
+// ---------- drafting ----------
+
+function requestFromRow_(sheet, row) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const vals = sheet.getRange(row, 1, 1, headers.length).getValues()[0];
+  const get = name => {
+    const i = headers.indexOf(name);
+    return i === -1 ? '' : String(vals[i] || '').trim();
+  };
+  return {
+    name: get('Customer name'), email: get('Customer email'), phone: get('Customer phone'),
+    address: get('Job address / suburb'), job: get('Describe the job'), urgency: get('How urgent?')
+  };
+}
+
+function draftQuote_(req) {
+  const owner = setting_('Owner email (gets the drafts)');
+  try {
+    const prices = priceList_();
+    if (!prices.length) throw new Error('The Price list tab is empty.');
+    const ai = askClaudeForQuote_(req, prices);
+    const q = priceUp_(ai, prices);
+    const doc = buildQuoteDoc_(req, ai, q);
+
+    const quotes = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+    quotes.appendRow([req.name, req.phone, req.email, ai.title, round2_(q.total), '', 'Draft', '', '', '',
+      'Quote doc: ' + doc.getUrl() + (q.extras.length ? ' | CHECK EXTRAS' : '')]);
+
+    const lines = q.lines.map(l => '- ' + l.qty + ' x ' + l.item + ' = $' + money_(l.amount)).join('\n');
+    const extras = q.extras.map(x => '- ' + x.description + ' (AI estimate $' + money_(x.estimate) + ', please check)').join('\n');
+    MailApp.sendEmail(owner, 'Draft quote ready: ' + req.name + ' - $' + money_(q.total),
+      'New draft quote for ' + req.name + ' (' + ai.title + ').\n\n' + lines +
+      (extras ? '\n\nNot on your price list:\n' + extras : '') +
+      '\n\nTotal: $' + money_(q.total) + ' inc GST\nConfidence: ' + ai.confidence +
+      (ai.questions.length ? '\n\nWorth checking with the customer:\n- ' + ai.questions.join('\n- ') : '') +
+      '\n\nCheck or edit the quote here:\n' + doc.getUrl() +
+      '\n\nHappy with it? In the Quotes tab change Status to Approved and it goes to the customer as a PDF.');
+  } catch (err) {
+    MailApp.sendEmail(owner, 'Quote could not be drafted: ' + (req.name || 'new request'),
+      'The quoting agent hit a problem: ' + err.message + '\n\nJob: ' + req.job +
+      '\n\nYou can try again from the sheet: Quoting agent > Draft quote from selected request.');
+    throw err;
+  }
+}
+
+function askClaudeForQuote_(req, prices) {
+  const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  if (!key) throw new Error('Add ANTHROPIC_API_KEY in Project Settings > Script Properties.');
+
+  const itemNames = prices.map(p => p.item);
+  const schema = {
+    type: 'object',
+    additionalProperties: false,
+    required: ['title', 'scope', 'lines', 'extras', 'assumptions', 'questions', 'confidence'],
+    properties: {
+      title: { type: 'string', description: 'Short job title, e.g. "Hot water system replacement"' },
+      scope: { type: 'string', description: '2-3 plain sentences for the customer describing the work' },
+      lines: {
+        type: 'array',
+        items: {
+          type: 'object', additionalProperties: false, required: ['item', 'qty', 'note'],
+          properties: {
+            item: { type: 'string', enum: itemNames },
+            qty: { type: 'number' },
+            note: { type: 'string' }
+          }
+        }
+      },
+      extras: {
+        type: 'array',
+        description: 'Only things the job clearly needs that are NOT on the price list',
+        items: {
+          type: 'object', additionalProperties: false, required: ['description', 'estimate'],
+          properties: { description: { type: 'string' }, estimate: { type: 'number' } }
+        }
+      },
+      assumptions: { type: 'array', items: { type: 'string' } },
+      questions: { type: 'array', items: { type: 'string' } },
+      confidence: { type: 'string', enum: ['high', 'medium', 'low'] }
+    }
+  };
+
+  const system = 'You draft quotes for ' + setting_('Business name') + ', an Australian trades business. ' +
+    'Pick line items ONLY from the price list and choose sensible quantities. Never invent prices for listed items. ' +
+    'If the job clearly needs something not on the list, put it in extras with a conservative ex-GST estimate. ' +
+    'Write in plain Australian English. The tradie checks every quote before it is sent.\n\n' +
+    'Business rules:\n' + setting_('Rules for the AI') + '\n\nPrice list (ex GST):\n' +
+    prices.map(p => '- ' + p.item + ' | per ' + p.unit + ' | $' + p.price + (p.notes ? ' | ' + p.notes : '')).join('\n');
+
+  const user = 'Job from the tradie:\n' + req.job +
+    (req.address ? '\nAddress/suburb: ' + req.address : '') +
+    (req.urgency ? '\nUrgency: ' + req.urgency : '');
+
+  const body = {
+    model: QA.model,
+    max_tokens: 8000,
+    system: system,
+    fallbacks: 'default',
+    output_config: { effort: QA.effort, format: { type: 'json_schema', schema: schema } },
+    messages: [{ role: 'user', content: user }]
+  };
+
+  const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      'x-api-key': key,
+      'anthropic-version': '2026-10-21',
+      'anthropic-beta': 'server-side-fallback-2026-07-01'
+    },
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true
+  });
+
+  const code = res.getResponseCode();
+  const data = JSON.parse(res.getContentText() || '{}');
+  if (code !== 200) throw new Error('Claude API error ' + code + ': ' + ((data.error && data.error.message) || res.getContentText()));
+  if (data.stop_reason === 'refusal') throw new Error('Claude declined this request.');
+  if (data.stop_reason === 'max_tokens') throw new Error('The answer was cut off. Try a shorter job description.');
+
+  const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  let out;
+  try { out = JSON.parse(text); } catch (e) { throw new Error('Could not read the AI answer.'); }
+  out.lines = (out.lines || []).filter(l => itemNames.indexOf(l.item) !== -1 && Number(l.qty) > 0);
+  out.extras = out.extras || []; out.assumptions = out.assumptions || []; out.questions = out.questions || [];
+  return out;
+}
+
+// Prices and totals are worked out here, from the sheet, not by the AI.
+function priceUp_(ai, prices) {
+  const byName = {};
+  prices.forEach(p => { byName[p.item] = p; });
+  const incGst = /^y/i.test(String(setting_('Prices include GST?')));
+  const lines = ai.lines.map(l => {
+    const p = byName[l.item];
+    return { item: l.item, unit: p.unit, qty: Number(l.qty), price: p.price, note: l.note, amount: round2_(p.price * Number(l.qty)) };
+  });
+  const extras = ai.extras.map(x => ({ description: x.description, estimate: round2_(Number(x.estimate) || 0) }));
+  let subtotal = lines.reduce((s, l) => s + l.amount, 0) + extras.reduce((s, x) => s + x.estimate, 0);
+  let gst, total;
+  if (incGst) { total = subtotal; gst = total / 11; subtotal = total - gst; }
+  else { gst = subtotal * 0.1; total = subtotal + gst; }
+  const depositPct = Number(setting_('Deposit %')) || 0;
+  return { lines, extras, subtotal: round2_(subtotal), gst: round2_(gst), total: round2_(total),
+    deposit: round2_(total * depositPct / 100), depositPct };
+}
+
+function buildQuoteDoc_(req, ai, q) {
+  const biz = setting_('Business name');
+  const today = new Date();
+  const validDays = Number(setting_('Quote valid for (days)')) || 30;
+  const valid = new Date(today.getTime() + validDays * 86400000);
+  const tz = Session.getScriptTimeZone();
+  const d = dt => Utilities.formatDate(dt, tz, 'd MMM yyyy');
+
+  const doc = DocumentApp.create('Quote - ' + req.name + ' - ' + ai.title);
+  const b = doc.getBody();
+  b.appendParagraph(biz).setHeading(DocumentApp.ParagraphHeading.TITLE);
+  const contact = [setting_('Phone'), setting_('ABN') && 'ABN ' + setting_('ABN'),
+    setting_('Licence number') && 'Lic. ' + setting_('Licence number')].filter(String).join('  |  ');
+  if (contact) b.appendParagraph(contact);
+  b.appendParagraph('QUOTE').setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  b.appendParagraph('For: ' + req.name + (req.address ? ', ' + req.address : ''));
+  b.appendParagraph('Date: ' + d(today) + '    Valid until: ' + d(valid));
+  b.appendParagraph(ai.title).setHeading(DocumentApp.ParagraphHeading.HEADING2);
+  b.appendParagraph(ai.scope);
+
+  const rows = [['Item', 'Qty', 'Price', 'Amount']];
+  q.lines.forEach(l => rows.push([l.item + (l.note ? ' (' + l.note + ')' : ''), String(l.qty) + ' ' + l.unit, '$' + money_(l.price), '$' + money_(l.amount)]));
+  q.extras.forEach(x => rows.push([x.description, '1', '$' + money_(x.estimate), '$' + money_(x.estimate)]));
+  rows.push(['', '', 'Subtotal', '$' + money_(q.subtotal)]);
+  rows.push(['', '', 'GST', '$' + money_(q.gst)]);
+  rows.push(['', '', 'Total inc GST', '$' + money_(q.total)]);
+  const table = b.appendTable(rows);
+  table.getRow(0).editAsText().setBold(true);
+  table.getRow(rows.length - 1).editAsText().setBold(true);
+
+  if (q.deposit > 0) b.appendParagraph('Deposit to book: $' + money_(q.deposit) + ' (' + q.depositPct + '%)');
+  if (ai.assumptions.length) {
+    b.appendParagraph('This quote assumes').setHeading(DocumentApp.ParagraphHeading.HEADING3);
+    ai.assumptions.forEach(a => b.appendListItem(a));
+  }
+  b.appendParagraph(setting_('Payment terms'));
+  b.appendParagraph('To go ahead, just reply to the email this came with. Thanks, ' + setting_('Tradie name') + '.');
+  doc.saveAndClose();
+
+  const file = DriveApp.getFileById(doc.getId());
+  folder_().addFile(file);
+  DriveApp.getRootFolder().removeFile(file);
+  return doc;
+}
+
+// ---------- sending ----------
+
+function sendQuote_(sheet, row) {
+  const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
+  const name = String(r[0]), email = String(r[2]).trim(), job = String(r[3]), notes = String(r[10] || '');
+  const m = notes.match(/document\/d\/([a-zA-Z0-9_-]+)/);
+  if (!email || !m) {
+    sheet.getRange(row, 11).setValue(notes + ' | Not sent: missing customer email or quote doc link.');
+    return;
+  }
+  const pdf = DriveApp.getFileById(m[1]).getAs('application/pdf').setName('Quote - ' + name + '.pdf');
+  const first = name.split(' ')[0];
+  const tradie = setting_('Tradie name'), biz = setting_('Business name');
+  GmailApp.sendEmail(email, 'Your quote from ' + biz + ': ' + job,
+    'Hi ' + first + ',\n\nThanks for having us out. Your quote for the ' + job.toLowerCase() +
+    ' is attached.\n\nIf you are happy to go ahead, just reply to this email and we will lock in a time.\n\nCheers,\n' +
+    tradie + '\n' + biz + (setting_('Phone') ? '\n' + setting_('Phone') : ''),
+    { attachments: [pdf], name: tradie + ' - ' + biz });
+
+  sheet.getRange(row, 6).setValue(new Date());
+  sheet.getRange(row, 7).setValue('Open');   // Code.gs now chases it on day 2, 7 and 14
+  sheet.getRange(row, 11).setValue(notes + ' | Sent ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'));
+}
+
+// ---------- helpers ----------
+
+function priceList_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(QA.priceSheet);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues()
+    .filter(r => String(r[0]).trim() && r[2] !== '' && !isNaN(Number(r[2])))
+    .map(r => ({ item: String(r[0]).trim(), unit: String(r[1] || 'each').trim(), price: Number(r[2]), notes: String(r[3] || '').trim() }));
+}
+
+function setting_(name) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(QA.settingsSheet);
+  if (!sh) return '';
+  const rows = sh.getRange(1, 1, sh.getLastRow(), 2).getValues();
+  const hit = rows.find(r => String(r[0]).trim() === name);
+  return hit ? hit[1] : '';
+}
+
+function folder_() {
+  const it = DriveApp.getFoldersByName(QA.folderName);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(QA.folderName);
+}
+
+function round2_(n) { return Math.round(n * 100) / 100; }
+function money_(n) { return Number(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }

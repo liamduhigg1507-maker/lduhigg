@@ -41,6 +41,19 @@ sections whenever something changes.
   Form's agreement says **$500 setup + $200 a month, month to month, 14 days
   notice** (Liam typed these; I'd suggested $300 + $149). Axel sends the form link
   after a yes.
+- **Quoting agent BUILT 2026-12-12:** `ai-demos/quote-followup/QuotingAgent.gs`, same
+  Apps Script project as Code.gs. Phone form "New quote request" -> Claude (claude-opus-5-5,
+  structured JSON, items limited to the client's "Price list" tab) -> totals/GST/deposit
+  worked out in the script -> Google Doc quote + Quotes row Status "Draft" + email to tradie
+  -> tradie sets Status "Approved" -> PDF emailed to customer, Status "Open", follow-ups
+  chase it. Needs ANTHROPIC_API_KEY in Script Properties; run setupQuotingAgent once.
+  Mock-tested only (no live API call yet). Quoting agent price not set yet.
+- **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
+  (quotes)" 1m-Sy6XgTMDRltvnojMkChSe-0mpLtr62yRWLHEx371s (keeps Liam's own edits: own
+  script, price note) and "Axel's pack: running meetings (quotes)"
+  1R2AIc3-AnBfdJUvdOOrRncNRo1Rc2K2PtE-lRIaxbJI ($500 + $200/month filled in). Previous
+  versions renamed "OLD - ...". Drive connector can't edit doc text, so updates = new doc
+  + rename old.
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
   wasn't landing). Chases unanswered quotes day 2/7/14 by email/SMS from the
   tradie's name, stops on reply. Suggested price ~$500 setup + $150-250/month (not

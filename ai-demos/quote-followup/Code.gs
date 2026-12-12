@@ -40,6 +40,7 @@ function onOpen() {
     .addItem('Turn on daily run', 'turnOnDaily')
     .addItem('Turn off daily run', 'turnOffDaily')
     .addToUi();
+  if (typeof addQuotingMenu === 'function') addQuotingMenu();   // QuotingAgent.gs
 }
 
 function turnOnDaily() {
