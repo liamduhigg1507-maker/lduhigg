@@ -154,5 +154,6 @@ sections whenever something changes.
 - Call Cover price: Liam decided on 2026-12-09 it is **$100 setup + $290 every four weeks** (no lock-in, 14 days notice, no GST).
   The Robert Mann email (sent to info@robertmann.com.au) went out saying $450/month, so a correction reply was drafted in Gmail.
   The public page (Shire Receptionist Co, https://claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch) was updated to $290 every four weeks on
-  2026-12-09 (minutes allowance removed, calculator uses ~$314/month). Still to check: the Stripe amount, the n8n sign-up form and
-  the agreement/terms text, which may still say $450/month.
+  2026-12-09 (minutes allowance removed, calculator uses ~$314/month). Sign-up forms and agreement now say $100 + $290 (checked 2026-12-12).
+
+- **Short opener (2026-12-12)**: cold = "Hi, it's Liam from the Shire, quick one. Who looks after your phones when the guys are on jobs?" Hiring = "...I saw you're hiring for [role]. Who's covering the phones until then?" Whatever they answer goes straight to the after-hours question. Updated in the Call Script .md, the Call Flow Chart artifact and the canvas.
