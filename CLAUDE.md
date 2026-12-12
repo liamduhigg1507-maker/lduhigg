@@ -34,6 +34,10 @@ sections whenever something changes.
   pack: cold calls (quote follow-ups)" (pay suggested $100/held meeting, unconfirmed)
   and "Axel's pack: running meetings (quote follow-ups)" (pay blank). Quote
   follow-up price still blank in both. All earlier packs renamed "OLD - ...".
+- **Client sign-up form (2026-12-12):** `ai-demos/quote-followup/SignupForm.gs`
+  builds "Quote follow-ups: sign-up" Google Form + responses sheet + email alert.
+  Emailed to Liam to run at script.google.com (prices to fill in at the top). Not
+  yet run. Axel sends the form link after a yes.
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
   wasn't landing). Chases unanswered quotes day 2/7/14 by email/SMS from the
   tradie's name, stops on reply. Suggested price ~$500 setup + $150-250/month (not
