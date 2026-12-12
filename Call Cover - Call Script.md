@@ -1,6 +1,6 @@
 ---
 tags: [call-cover, cold-call, script]
-updated: 2026-12-11
+updated: 2026-12-12
 price: "$100 setup + $290 every 4 weeks"
 ---
 
@@ -16,14 +16,18 @@ price: "$100 setup + $290 every 4 weeks"
 - Rules: admit it's a cold call. Ask before you pitch. Use their numbers, not yours. Two no's = leave. Say it's an AI if asked.
 
 ## 1. Open (cold)
-> "Hi, is that [name]? It's Liam, I'm local, in the Shire. I'll be upfront, this is a cold call. Is now a bad time? I can ring back."
+> "Hi, it's Liam from the Shire, quick one. Who looks after your phones when the guys are on jobs?"
 
-- "Go ahead" -> step 2
+Short on purpose: one sentence, one question, no "cold call" speech. Whatever they answer goes straight into steps 5 to 7.
+
+- They answer -> go to step 5 (after-hours calls). Skip steps 2 to 4 unless they ask who you are.
+- "Who's this?" -> "Liam, I'm local, I set up AI receptionists for Shire tradies. Quick question, what happens to calls when you're on a job?"
 - "Busy" -> "No problem, when's better, later this arvo or tomorrow morning?" Log the time.
 - "Someone else" -> "Who looks after customer enquiries and bookings? When's a good time to catch them?"
+- Hang-up risk: if they sound short, say "Fair enough, it's a cold call. 30 seconds?" and carry on.
 
 ## 1b. Open (they're hiring)
-> "Hi, it's Liam, I'm local. Cold call, is now ok? I saw you're hiring for [role]. What's making the phones hard to cover?"
+> "Hi, it's Liam from the Shire, quick one. I saw you're hiring for [role]. Who's covering the phones until then?"
 
 If the ad is gone: "I saw you were looking for someone for the office. Did you fill it?"
 
