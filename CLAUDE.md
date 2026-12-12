@@ -129,6 +129,9 @@ sections whenever something changes.
 
 - 2026-12-11 (later): Skyco Trades spoke to someone, owner is in Bali (ask when he's back, ring back then; they may have called before, no record). Xflow Plumbing: no answer, retry at a different time. Calling Jeremy Macpherson Plumbing next. Tracker v2 not updated (needs a new version).
 
+- 2026-12-12 call log: Jeremy Macpherson Plumbing said no. Planet Plumbing Group (Campsie) went to an IVR ("press 1/2") then voicemail, no owner reached. Liam found he rarely got past the first sentence, so the opener needs to be shorter ("quick one, who looks after your phones when the guys are on jobs?").
+- 2026-12-12: forwarding from shiretradereceptionist@gmail.com to main Gmail now works (confirmed address, plus a filter forwarding everything to that address). Liam asked me NOT to send anything to Axel or Jensen yet (Axel Starter Pack stays with Liam).
+
 - **/watch skill** (github.com/bradautomates/claude-video, reviewed 2026-12-11, MIT): lets Claude watch videos by URL.
   Installed only in that cloud container (it resets), so to reinstall: shallow-clone the repo, copy `skills/watch` to
   `~/.claude/skills/watch`, `pip install yt-dlp`. Instagram reels worked without login. No speech-to-text is set up, so it
