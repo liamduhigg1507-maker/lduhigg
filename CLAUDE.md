@@ -49,7 +49,9 @@ sections whenever something changes.
   worked out in the script -> Google Doc quote + Quotes row Status "Draft" + email to tradie
   -> tradie sets Status "Approved" -> PDF emailed to customer, Status "Open", follow-ups
   chase it. Needs ANTHROPIC_API_KEY in Script Properties; run setupQuotingAgent once.
-  Mock-tested only (no live API call yet). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
+  Mock-tested only (no live API call yet). Demo sheet "DEMO - Kestrel Plumbing quoting agent"
+  1qZbjyAVrwJDTB--vPNMlsIfSmcDbe3-IBHwLokV0deE made 2026-12-12; set-up steps + both scripts
+  emailed to Liam (he still has to get an API key, paste scripts, run setupQuotingAgent). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
   included, month to month, 14 days notice.** Sign-up form script:
   `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
 - **Stripe payment links DONE 2026-12-12 (live, no GST):**
