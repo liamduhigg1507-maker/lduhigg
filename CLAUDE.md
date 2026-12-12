@@ -59,6 +59,15 @@ sections whenever something changes.
   Quote follow-ups $500 setup + $200/month: https://buy.stripe.com/28E28t2nrch4cSa3W18IU0a
   Both forms' confirmation messages now show their Stripe link (Liam did it). Scripts updated
   with the links for future runs. Delete the test response in the quoting sign-ups sheet.
+- **Sales kit (2026-12-12), all in Drive:** "Sales kit: START HERE (Jensen + Axel)"
+  13rYxIquzDBYwJE4SQUor5S8JU3y_2oKDB1TQDR8EZXU (process + every link); "Email + text
+  templates" 1uQDEYYInU_Tq1XlPVfgyA4Lsu94CTicWlzKX11Jsh80 (12 templates); "Client one-pager"
+  1yZ_SdIx1v4lX1DcKk_wPd0wAnlS-jBPTfDtmdaRRA_M (needs link sharing on); "L Duhigg service
+  terms" 1_IgVAFSbSwyJEmCMsVYvY95kDi23_HbdvIqsz9KSCAA; "New client onboarding checklist"
+  1BSd-81iVL03S3J3nfUxzFBYxFqXlHiSs7HRbHGhbxH8. Live sign-up forms: quote follow-ups
+  1MqB8K5mWz-eFSLyB0TN-UVm1lJvEr_ajxnxEnCFl0Jo, quoting agent
+  1bFTaQGTQnhqkpQvhv3uU5Iop0fbj_YK5xVmRk6Bz068 (older duplicates 1qcKthol... and 19AuPyil...
+  can be deleted).
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1ffP14V2nIhpz8RYUIL4BTflCGoWf12IwfHnOpscpdu4 (co-founder version) (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"
