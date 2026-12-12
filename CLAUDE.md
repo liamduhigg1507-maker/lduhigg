@@ -68,6 +68,11 @@ sections whenever something changes.
   1MqB8K5mWz-eFSLyB0TN-UVm1lJvEr_ajxnxEnCFl0Jo, quoting agent
   1bFTaQGTQnhqkpQvhv3uU5Iop0fbj_YK5xVmRk6Bz068 (older duplicates 1qcKthol... and 19AuPyil...
   can be deleted). "L Duhigg prices" doc 1Y5tAAM35_RLo2HZT7VBfmEntfHigDqFT21a8w5DqVGU.
+- **Meeting reminders (2026-12-12):** `ai-demos/meeting-reminders/MeetingReminders.gs`.
+  Checks the calendar every 5 min; meetings titled "15 min: ..." get client reminders 1 day,
+  3h, 1h and 10 min before (email; SMS optional via ClickSend). Client = first guest not in
+  teamEmails; description lines "Name:" and "Phone:". Mock-tested. Emailed to Liam; he must
+  paste it, add Jensen/Axel emails to teamEmails, run turnOnReminders.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1ffP14V2nIhpz8RYUIL4BTflCGoWf12IwfHnOpscpdu4 (co-founder version) (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"
