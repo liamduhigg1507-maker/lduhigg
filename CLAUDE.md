@@ -53,7 +53,7 @@ sections whenever something changes.
 - **Stripe payment links DONE 2026-12-12 (live, no GST):**
   Quoting agent $2,500 setup + $400/month: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09
   Quote follow-ups $500 setup + $200/month: https://buy.stripe.com/28E28t2nrch4cSa3W18IU0a
-  Liam pastes each into its form's confirmation message (no Forms tool). Scripts updated
+  Both forms' confirmation messages now show their Stripe link (Liam did it). Scripts updated
   with the links for future runs. Delete the test response in the quoting sign-ups sheet.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1m-Sy6XgTMDRltvnojMkChSe-0mpLtr62yRWLHEx371s (keeps Liam's own edits: own
