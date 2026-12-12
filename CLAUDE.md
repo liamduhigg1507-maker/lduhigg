@@ -50,12 +50,11 @@ sections whenever something changes.
   Mock-tested only (no live API call yet). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
   included, month to month, 14 days notice.** Sign-up form script:
   `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
-- **NEXT (2026-12-12): Stripe payment links.** Liam ran the quoting agent sign-up form
-  (works; a test response is in its sheet, delete it). He wants the form thank-you pages to
-  link to Stripe like Call Cover did. Liam is connecting the Stripe connector, then: make
-  (1) "Quoting agent" $400 AUD/month + $2,500 one-time setup and (2) "Quote follow-ups"
-  $200 AUD/month + $500 setup, no GST. Give him confirmation-message text with each link to
-  paste into each form (Settings > Presentation > Confirmation message); no Forms tool here.
+- **Stripe payment links DONE 2026-12-12 (live, no GST):**
+  Quoting agent $2,500 setup + $400/month: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09
+  Quote follow-ups $500 setup + $200/month: https://buy.stripe.com/28E28t2nrch4cSa3W18IU0a
+  Liam pastes each into its form's confirmation message (no Forms tool). Scripts updated
+  with the links for future runs. Delete the test response in the quoting sign-ups sheet.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1m-Sy6XgTMDRltvnojMkChSe-0mpLtr62yRWLHEx371s (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"

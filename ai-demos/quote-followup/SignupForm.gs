@@ -5,8 +5,8 @@
  */
 
 // ---- Fill these in before running ----
-const PRICE_SETUP = '$___';        // e.g. '$500'
-const PRICE_MONTHLY = '$___';      // e.g. '$200 a month'
+const PRICE_SETUP = '$500';
+const PRICE_MONTHLY = '$200 a month';
 const TERMS = 'Month to month. Cancel any time with 14 days notice.';
 const ALERT_EMAIL = 'liamduhigg@gmail.com';
 // ---------------------------------------
@@ -19,7 +19,7 @@ function createSignupForm() {
     'Nothing is sent to any customer until you approve the messages.')
     .setCollectEmail(false)
     .setProgressBar(true)
-    .setConfirmationMessage('Thanks! Liam will be in touch within one business day to show you your messages before anything goes live.');
+    .setConfirmationMessage('Thanks! Last step: set up your payment here: https://buy.stripe.com/28E28t2nrch4cSa3W18IU0a ($500 setup, then $200 a month, cancel any time with 14 days notice). Liam will be in touch within one business day to show you your messages before anything goes live.');
 
   const email = FormApp.createTextValidation().requireTextIsEmail().build();
   const num = FormApp.createTextValidation().requireNumber().build();

@@ -21,7 +21,7 @@ function createQuotingSignupForm() {
     'Nothing goes to any customer until you approve it.')
     .setCollectEmail(false)
     .setProgressBar(true)
-    .setConfirmationMessage('Thanks! Liam will be in touch within one business day to go through your price list and set things up.');
+    .setConfirmationMessage('Thanks! Last step: set up your payment here: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09 ($2,500 setup, then $400 a month, cancel any time with 14 days notice). Liam will be in touch within one business day to go through your price list.');
 
   const email = FormApp.createTextValidation().requireTextIsEmail().build();
   const num = FormApp.createTextValidation().requireNumber().build();
