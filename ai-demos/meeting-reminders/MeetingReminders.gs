@@ -8,15 +8,16 @@
  * Setup (laptop, 5 minutes):
  *  1. script.google.com > New project. Paste this file. Save.
  *  2. Check CONFIG below (calendar, team emails, names).
- *  3. Pick turnOnReminders at the top and click Run. Allow the permissions.
+ *  3. Left side: Services (+) > Google Calendar API > Add (so it can read Meet links).
+ *  4. Pick turnOnReminders at the top and click Run. Allow the permissions.
  *  It then checks the calendar every 5 minutes by itself.
  *
  * How Jensen books a meeting so it works:
  *  - Title starts with "15 min:"  e.g. "15 min: winning back quiet quotes (Mick's Plumbing)"
  *  - Invite the client's email, Axel, and the calendar this script watches.
  *  - In the description add two lines:  Name: Mick   and   Phone: 0412 345 678
- *  - If it's a phone call, Axel rings them. If there's a Google Meet link, it's
- *    included in the reminders automatically.
+ *  - Click "Add Google Meet video conferencing" when making the event. The Meet
+ *    link then goes in the invite and in every reminder automatically.
  */
 
 const RCONFIG = {
@@ -131,6 +132,15 @@ function fill_(t, info, start, ev) {
 }
 
 function meetLink_(ev) {
+  // Google Meet links added with "Add Google Meet video conferencing" live in the
+  // event's conference data. Reading it needs the Calendar API service:
+  // in the editor, Services (+) > Google Calendar API > Add.
+  try {
+    const id = ev.getId().replace(/@google\.com$/, '');
+    const calId = RCONFIG.calendarId === 'primary' ? 'primary' : RCONFIG.calendarId;
+    const full = Calendar.Events.get(calId, id);
+    if (full && full.hangoutLink) return full.hangoutLink;
+  } catch (e) { /* service not added: fall back to links in the location or description */ }
   const text = (ev.getLocation() || '') + ' ' + (ev.getDescription() || '');
   const m = text.match(/https:\/\/meet\.google\.com\/[a-z0-9-]+/i) || text.match(/https:\/\/[^\s"<]*zoom\.us\/[^\s"<]+/i);
   return m ? m[0] : '';
