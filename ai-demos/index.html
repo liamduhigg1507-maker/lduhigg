@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI systems for trades businesses</title>
+<meta name="claude:search" content="A working demo of three AI systems for a small trades business: a quoting agent that drafts itemised quotes from a job description, a staff knowledge base chat that answers from the company's own procedures, and an audit calculator that shows hours and dollars saved. Tabbed tool with a red and slate newspaper-style look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#555,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7fb6d1);--pan:light-dark(#e3ecf0,#17252d);--line:light-dark(#cfd9de,#2a3b45);--card:light-dark(#fff,#132028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size:19px}
+header{border-top:6px solid var(--red);padding:22px 0 0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:12px}
+.lede{color:var(--mut);max-width:68ch;margin:10px 0 18px}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+nav button{font:600 15px Inter,sans-serif;background:none;color:var(--ink);border:0;padding:12px 16px;min-height:44px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav button[aria-selected=true]{border-color:var(--red);color:var(--red)}
+main{background:var(--pan);padding:26px 0 40px;min-height:70vh}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);padding:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+textarea,input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px;border-radius:0}
+textarea{min-height:130px;resize:vertical}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.btn{font:600 15px Inter,sans-serif;background:var(--red);color:#fff;border:0;padding:12px 18px;min-height:44px;cursor:pointer;margin-top:12px}
+.btn.alt{background:none;color:var(--sl);border:1px solid var(--sl)}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips button{font:14px Inter,sans-serif;background:var(--pan);color:var(--ink);border:1px solid var(--line);padding:8px 12px;min-height:40px;cursor:pointer;text-align:left}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.status{font-size:13px;font-weight:600;color:var(--sl)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:600}tfoot tr:last-child td{font-size:18px;color:var(--red);border-bottom:0}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.pl input{padding:6px;width:90px;text-align:right}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,6vw,54px);line-height:1;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.kpi span{display:block;font-size:14px;color:var(--mut)}
+.bar{margin:12px 0}.bar .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.bar .tr{height:12px;background:var(--pan);margin-top:5px}.bar .f{height:100%;background:var(--sl)}
+.bar.top .f{background:var(--red)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow:auto;padding:4px}
+.msg{padding:10px 12px;max-width:88%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--sl);color:#fff}
+.msg.a{align-self:flex-start;background:var(--pan)}
+.msg small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+.msg.u small{color:#dfeef5}
+.doc{border-bottom:1px solid var(--line);padding:6px 0}.doc p{margin:6px 0;font-size:14px;color:var(--mut)}
+.q{background:var(--pan);padding:10px;margin-top:10px}
+.out{white-space:pre-wrap;font-size:15px}
+ul{padding-left:20px;margin:6px 0}
+.hide{display:none}
+.steps{display:flex;gap:0;flex-wrap:wrap;margin:6px 0 4px;font-size:14px}
+.steps span{background:var(--card);border:1px solid var(--line);padding:6px 10px;margin:0 -1px -1px 0}
+.steps span b{color:var(--red)}
+footer{padding:18px 0;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<span class="tag">Live demo</span>
+<h1>Three AI systems that give a trades owner their evenings back</h1>
+<p class="lede">Try each one below. They run on a made-up business, Kestrel Plumbing, so you can see them working before we set them up on your own prices, procedures and software.</p>
+<nav role="tablist">
+<button role="tab" id="t-quote" data-v="quote">1. Quoting agent</button>
+<button role="tab" id="t-knowledge" data-v="knowledge">2. Staff knowledge base</button>
+<button role="tab" id="t-audit" data-v="audit">3. AI audit</button>
+</nav>
+</div></header>
+
+<main><div class="w">
+
+<section id="v-quote" class="view">
+<div class="steps"><span><b>1</b> Tradie describes the job</span><span><b>2</b> AI drafts the quote from your price list</span><span><b>3</b> Owner checks and sends</span><span><b>4</b> Follow-up text ready</span></div>
+<p class="note">Writing a quote like this by hand takes about 20–30 minutes. Here it takes seconds, priced from your own list.</p>
+<div class="grid">
+<div class="card">
+<h2>Describe the job</h2>
+<label for="job">What the customer needs (type it, or paste a text or voice-memo transcript)</label>
+<textarea id="job">Customer in Gymea, 4 people in the house. Old 250L electric hot water system in the garage is leaking from the bottom. They want to switch to gas continuous flow, gas meter is on the same wall. Wants it done this week, weekday is fine.</textarea>
+<div class="chips row" id="jobChips"></div>
+<button class="btn" id="qGo">Draft the quote</button>
+<span class="status" id="qStatus"></span>
+<details style="margin-top:12px"><summary>Price list and quoting rules (edit them)</summary>
+<table class="pl"><thead><tr><th>Item</th><th class="n">Price ex GST</th></tr></thead><tbody id="plBody"></tbody></table>
+<p class="note" id="rulesText"></p>
+</details>
+</div>
+<div class="card" id="qOut">
+<h2>Your quote appears here</h2>
+<p class="note">Press "Draft the quote" to see it.</p>
+</div>
+</div>
+</section>
+
+<section id="v-knowledge" class="view hide">
+<div class="steps"><span><b>1</b> Load the owner's know-how</span><span><b>2</b> Staff ask from the van</span><span><b>3</b> AI answers from your rules only</span><span><b>4</b> Unknowns go to the owner and get learned</span></div>
+<p class="note">Instead of ringing the boss ten times a day, staff ask this. Set up on WhatsApp, Slack or a simple web page.</p>
+<div class="grid">
+<div class="card">
+<h2>What it knows</h2>
+<p class="note">Kestrel Plumbing's procedures. In a real setup this comes from the owner's documents and 2–3 recorded interviews.</p>
+<div id="docs"></div>
+<div id="ownerQ"></div>
+</div>
+<div class="card">
+<h2>Ask it like a staff member would</h2>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="chips row" id="kChips" style="margin-top:10px"></div>
+<form id="kForm" class="row" style="margin-top:8px">
+<input id="kIn" placeholder="e.g. Do I need a deposit on a $4,000 job?" aria-label="Question">
+<button class="btn" style="margin-top:0" id="kGo">Ask</button>
+</form>
+<span class="status" id="kStatus"></span>
+</div>
+</div>
+</section>
+
+<section id="v-audit" class="view hide">
+<div class="steps"><span><b>1</b> 45-minute call</span><span><b>2</b> Measure the hours lost</span><span><b>3</b> Rank the automations by payback</span><span><b>4</b> One-page roadmap</span></div>
+<p class="note">Start every client here. Nobody pays for an AI system off one call, but everyone wants to see what their wasted hours are costing them.</p>
+<div class="grid">
+<div class="card">
+<h2>About the business</h2>
+<label for="aName">Business</label><input id="aName" value="Kestrel Plumbing">
+<label for="aType">Trade</label><input id="aType" value="Plumbing, 4 staff">
+<label for="aRate">Owner's time is worth ($ per hour)</label><input id="aRate" type="number" inputmode="decimal" value="90">
+<h3 style="margin-top:18px">Hours per week spent on…</h3>
+<div id="aHours"></div>
+<details style="margin-top:10px"><summary>Your prices for each build</summary><div id="aPrices"></div>
+<p class="note">Starting suggestions only. Set your own.</p></details>
+</div>
+<div class="card">
+<div class="kpis">
+<div class="kpi"><div class="big" id="kHrs">0</div><span>hours back per year</span></div>
+<div class="kpi"><div class="big" id="kVal">$0</div><span>value of that time per year</span></div>
+</div>
+<h2>Where to start, ranked by value</h2>
+<div id="aBars"></div>
+<button class="btn" id="aGo">Write the one-page roadmap</button>
+<button class="btn alt" id="aCopy">Copy roadmap</button>
+<span class="status" id="aStatus"></span>
+<div class="out q" id="aOut">The roadmap for the owner appears here.</div>
+</div>
+</div>
+</section>
+
+</div></main>
+<footer><div class="w">Kestrel Plumbing, its staff, prices and procedures are made up for this demo. When the live AI isn't available on your device, the demo falls back to a simpler built-in version.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-AU');
+const money2=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- AI helper ---------- */
+let sample=null;
+window.claude?.use?.('sample').then(s=>{sample=s;setMode()}).catch(()=>{});
+function setMode(){for(const id of ['qStatus','kStatus','aStatus'])$('#'+id).textContent=sample?'':'Built-in mode'}
+async function askJSON(prompt){
+  if(!sample) throw {code:'none'};
+  if(typeof sample.json==='function') return await sample.json(prompt,{modelTier:'default'});
+  const r=await sample(prompt,{modelTier:'default'});const t=r.text;
+  return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+}
+async function askText(prompt){if(!sample)throw{code:'none'};return (await sample(prompt,{modelTier:'default'})).text}
+
+/* ---------- Tabs ---------- */
+const views=['quote','knowledge','audit'];
+function show(v){if(!views.includes(v))v='quote';for(const x of views){$('#v-'+x).classList.toggle('hide',x!==v);$('#t-'+x).setAttribute('aria-selected',x===v)}}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- 1. Quoting agent ---------- */
+const PRICES=[
+ ['callout','Call-out fee (first 30 min)',129],['labour','Labour per hour, licensed plumber',110],['apprentice','Labour per hour, apprentice',65],
+ ['hws-elec','250L electric hot water unit (supply)',1350],['hws-gas','Gas continuous-flow unit, 26L (supply)',1650],['hws-install','Hot water install, standard (fixed)',650],
+ ['gas-conv','Gas conversion: new gas line and flue',900],['tempering','Tempering valve (supply and fit)',180],['disposal','Old unit removal and disposal',90],
+ ['tap','Mixer tap (supply)',220],['toilet','Toilet suite, mid range (supply)',480],['cistern','Cistern repair kit (supply and fit)',85],
+ ['drain-jet','High-pressure drain jetting',390],['camera','CCTV drain camera inspection',290],['compliance','Compliance certificate',45]
+].map(([k,name,price])=>({k,name,price}));
+const RULES='All prices ex GST, add 10% GST. Quotes valid 30 days. Over $3,000 needs a 30% deposit. Add 15% contingency for work inside walls or under slabs. Never fixed-price a blocked drain without a camera inspection. After-hours and weekends: labour x1.5. Every hot water install includes a tempering valve and a compliance certificate. Call-out fee is waived on quoted installs.';
+$('#rulesText').textContent='Rules: '+RULES;
+$('#plBody').innerHTML=PRICES.map((p,i)=>`<tr><td>${esc(p.name)}</td><td class="n"><input type="number" inputmode="decimal" data-i="${i}" value="${p.price}" aria-label="Price for ${esc(p.name)}"></td></tr>`).join('');
+$('#plBody').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null)PRICES[i].price=+e.target.value||0});
+const JOBS={
+ 'Hot water to gas':$('#job').value,
+ 'Blocked drain':'Kitchen sink and laundry both draining slowly in an older brick house in Miranda, big trees out the back. Owner has tried drain cleaner. Wants it sorted Saturday morning.',
+ 'Bathroom fixtures':'Replace the toilet suite and the basin mixer tap in the main bathroom. Toilet keeps running too. Weekday, house in Caringbah.'
+};
+$('#jobChips').innerHTML=Object.keys(JOBS).map(k=>`<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+$('#jobChips').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k)$('#job').value=JOBS[k]});
+
+function fallbackQuote(job){
+  const j=job.toLowerCase(),L=[],by=k=>PRICES.find(p=>p.k===k),add=(k,q=1,u='each')=>{const p=by(k);L.push({item:p.name,qty:q,unit:u,rate:p.price})};
+  const ah=/saturday|sunday|weekend|after.?hours|tonight/.test(j);
+  if(/hot water/.test(j)){add(/gas/.test(j)?'hws-gas':'hws-elec');add('hws-install');if(/gas/.test(j)&&/electric/.test(j))add('gas-conv');add('tempering');add('disposal');add('compliance')}
+  if(/drain|block|slow/.test(j)){add('callout');add('camera');add('drain-jet')}
+  if(/toilet/.test(j))add('toilet');if(/running|cistern/.test(j)&&!/toilet suite|replace the toilet/.test(j))add('cistern');
+  if(/tap|mixer/.test(j))add('tap');
+  if(/toilet|tap/.test(j)){add('labour',3,'hours');add('compliance')}
+  if(!L.length){add('callout');add('labour',2,'hours')}
+  if(ah)L.forEach(l=>{if(/Labour/.test(l.item)){l.rate*=1.5;l.item+=' (after-hours x1.5)'}});
+  return {title:'Quote: '+(job.split(/[.,]/)[0]||'job').slice(0,60),summary:'Drafted from the price list using built-in rules.',lines:L,assumptions:['Access is clear and standard.','Prices ex GST; GST added below.'],questions:['Can you send a photo of the area and the existing unit?'],followup_sms:'Hi, it\'s Kestrel Plumbing. Just checking you got our quote and if you have any questions. Happy to lock in a time this week.'};
+}
+function renderQuote(q,secs,mode){
+  const lines=(q.lines||[]).map(l=>({item:String(l.item||''),qty:+l.qty||1,unit:String(l.unit||''),rate:+l.rate||0}));
+  const sub=lines.reduce((s,l)=>s+l.qty*l.rate,0),gst=sub*.1,tot=sub+gst;
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#qOut').innerHTML=`<p class="status">Drafted in ${secs}s · ${esc(mode)}</p><h2>${esc(q.title||'Quote')}</h2><p>${esc(q.summary||'')}</p>
+  <table class="stack"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+  ${lines.map(l=>`<tr><td>${esc(l.item)}</td><td class="n">${esc(l.qty)} ${esc(l.unit)}</td><td class="n">${money2(l.rate)}</td><td class="n">${money2(l.qty*l.rate)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td colspan="3">Subtotal</td><td class="n">${money2(sub)}</td></tr><tr><td colspan="3">GST 10%</td><td class="n">${money2(gst)}</td></tr><tr><td colspan="3">Total inc GST</td><td class="n">${money2(tot)}</td></tr></tfoot></table>
+  ${tot>3300?`<p class="note">Over $3,000: a 30% deposit of ${money2(tot*.3)} is due before parts are ordered.</p>`:''}
+  <h3 style="margin-top:14px">Assumptions</h3><ul>${li(q.assumptions)}</ul>
+  ${(q.questions||[]).length?`<h3>Check with the customer</h3><ul>${li(q.questions)}</ul>`:''}
+  <h3>Follow-up text (sends in 2 days if no reply)</h3><p class="q">${esc(q.followup_sms||'')}</p>
+  <div class="row"><button class="btn" id="qCopy">Approve and copy quote</button><span class="status" id="qCopied"></span></div>`;
+  $('#qCopy').addEventListener('click',()=>{
+    const t=[q.title,'',...lines.map(l=>`${l.item} | ${l.qty} ${l.unit} x ${money2(l.rate)} = ${money2(l.qty*l.rate)}`),'',`Subtotal ${money2(sub)}`,`GST ${money2(gst)}`,`Total inc GST ${money2(tot)}`,'','Valid 30 days.'].join('\n');
+    navigator.clipboard.writeText(t).then(()=>$('#qCopied').textContent='Copied',()=>$('#qCopied').textContent='Copy blocked here')});
+}
+$('#qGo').addEventListener('click',async()=>{
+  const job=$('#job').value.trim();if(!job)return;
+  const b=$('#qGo');b.disabled=true;$('#qStatus').textContent='Drafting…';const t0=Date.now();let q,mode='live AI';
+  try{
+    q=await askJSON(`You are the quoting assistant for Kestrel Plumbing, a plumbing business in Sydney's Sutherland Shire. Draft a quote for the job below using ONLY items and rates from the price list (you may use labour hours for anything not listed). Apply the rules. Be realistic about labour hours. Australian English.
+PRICE LIST (ex GST, AUD): ${JSON.stringify(PRICES.map(p=>({item:p.name,rate:p.price})))}
+RULES: ${RULES}
+JOB: ${job}
+Reply with JSON only: {"title":string,"summary":string (1-2 sentences for the customer),"lines":[{"item":string,"qty":number,"unit":string,"rate":number}],"assumptions":[string],"questions":[string] (things to confirm with the customer),"followup_sms":string (friendly, under 300 characters)}. Do not include GST or totals in lines.`);
+    if(!q||!Array.isArray(q.lines))throw{code:'bad'};
+  }catch(e){q=fallbackQuote(job);mode='built-in mode'}
+  renderQuote(q,((Date.now()-t0)/1000).toFixed(1),mode);b.disabled=false;$('#qStatus').textContent='';
+});
+
+/* ---------- 2. Knowledge base ---------- */
+const DOCS=[
+ ['Hot water replacement SOP','Size the unit: 1–2 people 125L, 3–4 people 250L, 5 or more 315L, or a 26L continuous-flow unit for 3–5 people. Photo the old unit\'s compliance plate and send it to Mel before ordering. Isolate power at the board and lock out, or turn the gas off at the meter. Drain the old unit into the floor waste, never the garden. Fit a tempering valve set to 50°C on every install. Test the relief valve and check for leaks after 15 minutes. Upload the compliance certificate to the job within 24 hours.'],
+ ['Quoting rules','All prices are ex GST and quotes are valid 30 days. Anything over $3,000 needs a 30% deposit before parts are ordered. Add 15% contingency on work inside walls or under slabs. Never quote a blocked drain at a fixed price without a camera inspection. Discounts over 5% must be approved by Dave.'],
+ ['Call-out and after-hours','Standard hours are 7am to 4pm, Monday to Friday. After-hours and weekends are charged at 1.5 times labour, public holidays at 2 times. The call-out fee covers the first 30 minutes and is waived if the customer goes ahead with a quoted job over $500. Travel inside the Sutherland Shire is free; outside it, add $40.'],
+ ['Van stock','Every van carries 2 tempering valves, 3 mixer tap cartridges, cistern repair kits, 15mm and 20mm copper fittings, PEX and crimps, thread tape and a drain auger. Restock from the Kirrawee yard every Friday. Log anything over $50 used on a job against that job.'],
+ ['Warranty and callbacks','Our workmanship is guaranteed for 12 months. If a customer calls back within 12 months about the same problem, book it as a no-charge callback and tell Dave the same day. Hot water tanks carry 7 to 10 year manufacturer warranties and continuous-flow units 12 years on the heat exchanger. Never tell a customer something is covered until the office has checked the serial number.'],
+ ['Who to ask','Quotes, discounts and complaints go to Dave, the owner. Scheduling and parts orders go to Mel in the office. Gas compliance questions go to Dave. For a safety incident, stop work, call Dave straight away, then fill in the incident form in the app.'],
+ ['Customer communication','Text the customer when you are 30 minutes away. Wear shoe covers inside. Before leaving, show the customer the finished work and photograph it. Ask happy customers if we can send them a Google review link.']
+].map(([t,b])=>({t,b}));
+const ownerQs=[];
+function renderDocs(){
+  $('#docs').innerHTML=DOCS.map(d=>`<details class="doc"><summary>${esc(d.t)}</summary><p>${esc(d.b)}</p></details>`).join('');
+  $('#ownerQ').innerHTML=ownerQs.length?`<h3 style="margin-top:16px">Waiting for Dave to answer</h3>`+ownerQs.map((q,i)=>`<div class="q"><b>${esc(q)}</b><label for="oa${i}">Dave's answer (it gets learned)</label><input id="oa${i}"><button class="btn alt" data-oa="${i}">Teach it</button></div>`).join(''):'';
+}
+$('#ownerQ').addEventListener('click',e=>{const i=e.target.dataset?.oa;if(i==null)return;const a=$('#oa'+i).value.trim();if(!a)return;
+  DOCS.push({t:'Learned from Dave: '+ownerQs[i],b:a});ownerQs.splice(i,1);renderDocs();addMsg('a','Thanks Dave. I\'ve learned that, and I\'ll answer it myself next time.','New knowledge added')});
+renderDocs();
+function addMsg(who,text,meta){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(meta){const s=document.createElement('small');s.textContent=meta;d.append(s)}$('#chat').append(d);$('#chat').scrollTop=1e6}
+addMsg('a','G\'day. Ask me anything about how Kestrel Plumbing does things. If I don\'t know, I\'ll pass it to Dave.');
+const KQ=['Do I need a deposit on a $4,000 job?','What size hot water for a family of 4?','Customer wants 10% off, can I give it?','It\'s Saturday, what do I charge for labour?','Is a 3 year old Rheem tank under warranty?','Can I use a different brand of tempering valve?'];
+$('#kChips').innerHTML=KQ.map(q=>`<button type="button">${esc(q)}</button>`).join('');
+$('#kChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('#kForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#kIn').value.trim();if(v){$('#kIn').value='';ask(v)}});
+const words=s=>s.toLowerCase().match(/[a-z0-9$]+/g)?.filter(w=>w.length>2&&!['the','and','for','can','what','does','with','how','are','you','our','this','that','have','need','who'].includes(w))||[];
+function fallbackAnswer(q){
+  const qw=words(q);let best=null,bs=0;
+  for(const d of DOCS){const dw=words(d.t+' '+d.b);const s=qw.filter(w=>dw.some(x=>x.startsWith(w.slice(0,5)))).length;if(s>bs){bs=s;best=d}}
+  if(!best||bs<2||bs/qw.length<.5)return null;
+  const sents=best.b.split(/(?<=\.)\s+/).map(s=>({s,sc:qw.filter(w=>s.toLowerCase().includes(w.slice(0,5))).length})).sort((a,b)=>b.sc-a.sc).slice(0,2).map(x=>x.s);
+  return {answer:sents.join(' '),sources:[best.t]};
+}
+async function ask(q){
+  addMsg('u',q);$('#kGo').disabled=true;$('#kStatus').textContent='Checking the procedures…';let r,mode='live AI';
+  try{
+    r=await askJSON(`You are the internal assistant for Kestrel Plumbing staff. Answer the staff member's question using ONLY the company knowledge below. Be short and practical, like a helpful boss on the phone, in Australian English. If the knowledge does not clearly answer it, set answer to null. Never guess about warranties, prices or safety.
+KNOWLEDGE: ${JSON.stringify(DOCS.map(d=>({title:d.t,text:d.b})))}
+QUESTION: ${q}
+Reply JSON only: {"answer":string|null,"sources":[titles used]}`);
+  }catch(e){r=fallbackAnswer(q);mode='built-in mode'}
+  if(r&&r.answer)addMsg('a',r.answer,'From: '+(r.sources||[]).join(', ')+' · '+mode);
+  else{addMsg('a','That one isn\'t in our procedures, so I\'ve sent it to Dave. You\'ll get his answer by text, and I\'ll know it next time.','Sent to owner');ownerQs.push(q);renderDocs()}
+  $('#kGo').disabled=false;$('#kStatus').textContent=sample?'':'Built-in mode';
+}
+
+/* ---------- 3. Audit ---------- */
+const AUTO=[
+ {k:'quote',task:'Writing quotes',hrs:10,name:'Quoting agent',save:.8,build:6000,mo:600},
+ {k:'kb',task:'Answering staff questions',hrs:5,name:'Staff knowledge base',save:.6,build:5000,mo:500},
+ {k:'fu',task:'Chasing quotes and follow-ups',hrs:3,name:'Automatic follow-ups',save:.9,build:2500,mo:250},
+ {k:'sched',task:'Scheduling and rescheduling',hrs:4,name:'Scheduling assistant',save:.5,build:3000,mo:300},
+ {k:'inv',task:'Invoicing and chasing payments',hrs:4,name:'Invoice automation',save:.7,build:2500,mo:250}
+];
+$('#aHours').innerHTML=AUTO.map(a=>`<label for="h-${a.k}">${esc(a.task)}</label><input id="h-${a.k}" type="number" inputmode="decimal" min="0" value="${a.hrs}">`).join('');
+$('#aPrices').innerHTML=AUTO.map(a=>`<label for="p-${a.k}">${esc(a.name)}: build / monthly ($)</label><div class="row"><input id="p-${a.k}" type="number" value="${a.build}" style="flex:1" aria-label="${esc(a.name)} build price"><input id="m-${a.k}" type="number" value="${a.mo}" style="flex:1" aria-label="${esc(a.name)} monthly price"></div>`).join('');
+let calc=[];
+function audit(){
+  const rate=+$('#aRate').value||0;
+  calc=AUTO.map(a=>{const h=+$('#h-'+a.k).value||0,build=+$('#p-'+a.k).value||0,mo=+$('#m-'+a.k).value||0,hy=h*48*a.save,val=hy*rate,net=val/12-mo;
+    return {...a,h,build,mo,hy,val,pay:net>0?build/net:Infinity}}).sort((x,y)=>y.val-x.val);
+  const max=Math.max(1,...calc.map(c=>c.val));
+  $('#kHrs').textContent=Math.round(calc.reduce((s,c)=>s+c.hy,0)).toLocaleString('en-AU');
+  $('#kVal').textContent=money(calc.reduce((s,c)=>s+c.val,0));
+  $('#aBars').innerHTML=calc.map((c,i)=>`<div class="bar${i?'':' top'}"><div class="t"><b>${esc(c.name)}</b><span>${Math.round(c.hy)} hrs · ${money(c.val)}/yr · ${isFinite(c.pay)?'pays back in '+(c.pay<1?'under 1 month':Math.ceil(c.pay)+' months'):'doesn\'t pay back at these numbers'}</span></div><div class="tr"><div class="f" style="width:${(c.val/max*100).toFixed(1)}%"></div></div></div>`).join('');
+}
+document.querySelectorAll('#v-audit input').forEach(i=>i.addEventListener('input',audit));audit();
+function fallbackRoadmap(){
+  const n=$('#aName').value,top=calc.filter(c=>isFinite(c.pay)).slice(0,3);
+  return `AI roadmap for ${n}\n\nRight now about ${$('#kHrs').textContent} hours a year of the team's time could be handed to automation, worth about ${$('#kVal').textContent}.\n\n`+
+  top.map((c,i)=>`${i+1}. ${c.name}\n   Saves about ${Math.round(c.hy)} hours a year (${money(c.val)}). Build ${money(c.build)}, then ${money(c.mo)} a month. Pays back in about ${Math.max(1,Math.ceil(c.pay))} months.`).join('\n\n')+
+  `\n\nSuggested order: start with ${top[0]?.name||'the top item'}, because it frees up the most time fastest. Add the next one once the first is running smoothly.\n\nNext step: a 30-minute call to collect your price list, past quotes and procedures.`;
+}
+$('#aGo').addEventListener('click',async()=>{
+  const b=$('#aGo');b.disabled=true;$('#aStatus').textContent='Writing…';let t;
+  try{t=await askText(`Write a one-page AI automation roadmap for the owner of ${$('#aName').value} (${$('#aType').value}), a small Australian trades business. Plain Australian English, short paragraphs, no hype, no markdown symbols like # or *. Use these audit figures exactly and do not invent other numbers:
+${calc.map(c=>`${c.name}: ${c.h} hrs/week now, saves ${Math.round(c.hy)} hrs/yr worth ${money(c.val)}/yr, build ${money(c.build)} + ${money(c.mo)}/month, payback ${isFinite(c.pay)?Math.max(1,Math.ceil(c.pay))+' months':'none at these numbers'}`).join('\n')}
+Total: ${$('#kHrs').textContent} hrs/yr, ${$('#kVal').textContent}/yr.
+Structure: a 2-sentence summary, the top 3 in recommended order with one line on why each, what we need from them to start, and the next step (a 30-minute setup call). Under 250 words.`)}
+  catch(e){t=fallbackRoadmap()}
+  $('#aOut').textContent=t;b.disabled=false;$('#aStatus').textContent=sample?'':'Built-in mode';
+});
+$('#aCopy').addEventListener('click',()=>{const t=$('#aOut').textContent;navigator.clipboard.writeText(t).then(()=>$('#aStatus').textContent='Copied',()=>$('#aStatus').textContent='Copy blocked here')});
+setMode();
+}
+</script>
+</body>
+</html>

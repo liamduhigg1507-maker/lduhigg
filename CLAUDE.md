@@ -10,7 +10,21 @@ sections whenever something changes.
 - **Business name:** L Duhigg (rebranded from "LX Website Design").
 - **ABN:** 59753894010
 - **Contact on the site:** liamduhigg@gmail.com · 0483 865 270
-- **What it sells:** websites for local Sydney businesses that don't have one yet:
+- **IMPORTANT (corrected by Liam 2026-12-12): Liam sells AI automations, NOT
+  websites.** The website notes below are older; don't pitch websites.
+- **AI offer (from @zackkirk_ reel "3 AI Agents", Liam's model):** start with a paid
+  AI audit, then sell internal systems: (1) quoting agent, (2) staff knowledge base /
+  "centralised system". Lead with internal AI, not an AI receptionist; upsell
+  customer-facing AI later. Zack's US prices: $10–20k build + $1–2k/month.
+  Suggested AU starting prices (not confirmed): audit $500–1,500, build $3–8k,
+  $300–1,000/month.
+- **Jensen** cold-calls for Liam. Script in chat 2026-12-12; should be rewritten to
+  book audits. Pay, targets and niche still to confirm.
+- **Demo page:** `ai-demos/index.html`, published as artifact "AI systems for trades
+  businesses" (slug 48aaf76d-7f1d-452f-be94-a84ef4172f7c). Made-up Kestrel Plumbing;
+  quoting agent, knowledge base chat, audit calculator. Uses Claude in-page with a
+  built-in fallback.
+- **Old notes, what it sold:** websites for local Sydney businesses that don't have one yet:
   cafés, restaurants, takeaway, bakeries, trades, salons, barbers, retail, clinics.
 - **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
   an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
