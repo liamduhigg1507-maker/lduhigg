@@ -21,7 +21,7 @@ function buildCallCoverForm() {
   var form = FormApp.create('Call Cover sign-up');
   form.setDescription('Fill this in to start your AI receptionist. Takes about 5 minutes. Questions? Email liamduhigg@gmail.com');
   form.setCollectEmail(true);
-  form.setConfirmationMessage('Thanks, got it. Liam will email you within one business day to set up your receptionist. If you have not paid the $100 deposit yet, do that now using the link at the end of the form.');
+  form.setConfirmationMessage('Thanks, got it. Last step: pay the $100 setup deposit here: ' + STRIPE_LINK + ' We start setup once it is paid. Liam will email you within one business day to set up your receptionist.');
 
   // Section 1: the agreement
   form.addSectionHeaderItem()
@@ -54,12 +54,6 @@ function buildCallCoverForm() {
   form.addTextItem().setTitle('Google Calendar email for bookings').setRequired(true);
 
   // Section 3: deposit
-  form.addPageBreakItem().setTitle('Deposit');
-  var depositText = STRIPE_LINK
-    ? 'Last step: pay the $100 setup deposit here: ' + STRIPE_LINK + ' We start setup once it is paid.'
-    : 'Last step: pay the $100 setup deposit using the link Liam sends you. We start setup once it is paid.';
-  form.addSectionHeaderItem().setTitle('Pay the $100 setup deposit').setHelpText(depositText);
-
   Logger.log('Share this link with customers: ' + form.getPublishedUrl());
   Logger.log('Edit the form here: ' + form.getEditUrl());
 }
