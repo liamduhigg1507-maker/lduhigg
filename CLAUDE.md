@@ -47,11 +47,13 @@ sections whenever something changes.
   worked out in the script -> Google Doc quote + Quotes row Status "Draft" + email to tradie
   -> tradie sets Status "Approved" -> PDF emailed to customer, Status "Open", follow-ups
   chase it. Needs ANTHROPIC_API_KEY in Script Properties; run setupQuotingAgent once.
-  Mock-tested only (no live API call yet). Quoting agent price not set yet.
+  Mock-tested only (no live API call yet). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
+  included, month to month, 14 days notice.** Sign-up form script:
+  `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1m-Sy6XgTMDRltvnojMkChSe-0mpLtr62yRWLHEx371s (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"
-  1R2AIc3-AnBfdJUvdOOrRncNRo1Rc2K2PtE-lRIaxbJI ($500 + $200/month filled in). Previous
+  1vJ9B9qlxAPWu91QvZl8Z7pcFJ9enew5aEIqkD4PVfRk (both prices filled in). Previous
   versions renamed "OLD - ...". Drive connector can't edit doc text, so updates = new doc
   + rename old.
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
