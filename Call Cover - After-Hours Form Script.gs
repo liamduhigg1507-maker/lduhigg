@@ -2,7 +2,7 @@
 // Same steps as before: script.google.com > New project > paste > Save (Cmd+S) > Run.
 // Price is kept the same as Call Cover ($100 setup + $290 every four weeks). Change it in the AGREEMENT text if the after-hours plan is priced differently.
 
-var STRIPE_LINK = '';
+var STRIPE_LINK = 'https://buy.stripe.com/fZufZj7HL4OC7xQ6498IU08';
 
 var AGREEMENT =
   'Call Cover is run by Liam Duhigg, ABN 59 753 894 010, Sutherland Shire, NSW ("we"). By ticking the box and typing your name, the business named in this form ("you") agrees to the following.\n\n' +
