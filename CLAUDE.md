@@ -132,6 +132,8 @@ sections whenever something changes.
 - 2026-12-12 call log: Jeremy Macpherson Plumbing said no. Planet Plumbing Group (Campsie) went to an IVR ("press 1/2") then voicemail, no owner reached. Liam found he rarely got past the first sentence, so the opener needs to be shorter ("quick one, who looks after your phones when the guys are on jobs?").
 - 2026-12-12: forwarding from shiretradereceptionist@gmail.com to main Gmail now works (confirmed address, plus a filter forwarding everything to that address). Liam asked me NOT to send anything to Axel or Jensen yet (Axel Starter Pack stays with Liam).
 
+- 2026-12-12 check: the Robert Mann $290 correction was already SENT on 2026-12-09 (reply in the same Gmail thread to info@robertmann.com.au), so nothing to send. The only draft left in Gmail is the Endeavour Air Conditioning email (sales@endeavouraircon.com.au), not sent yet.
+
 - **/watch skill** (github.com/bradautomates/claude-video, reviewed 2026-12-11, MIT): lets Claude watch videos by URL.
   Installed only in that cloud container (it resets), so to reinstall: shallow-clone the repo, copy `skills/watch` to
   `~/.claude/skills/watch`, `pip install yt-dlp`. Instagram reels worked without login. No speech-to-text is set up, so it
