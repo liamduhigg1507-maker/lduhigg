@@ -109,6 +109,12 @@ sections whenever something changes.
   (steps + agreement in "Call Cover - Sign-up Form and Agreement.md"); when Liam sends the form link, point the buttons at it.
   Note: artifact db can't take sign-ups from the public (only signed-in claude.ai users can write).
 
+- **Sign-up forms (built 2026-12-12)**: Liam ran Apps Script (files `Call Cover - Form Script.gs` and `Call Cover - After-Hours Form Script.gs`) to make two Google Forms, email alerts on for both.
+  Call Cover sign-up (main): https://docs.google.com/forms/d/e/1FAIpQLSfbxZHD_bE85xtnMnuyCDS1X7awBHfWCMleWU2mDVlisv7PjA/viewform (edit id 1oCpZHrZnaHXytMvmq79tkQFbkTjc-c_7fHC9ROr8w1w).
+  After-hours AI receptionist sign-up: https://docs.google.com/forms/d/e/1FAIpQLSdLB5d-7U1gmxc6AnwRwRrZtc0shJPrN9t6-SbAFCRN9PWmBw/viewform (edit id 1yWvVGSZ-04VjFc3MvOzg4NKw9y7MZSHy7DCbg0CFymw). Same $100 + $290 terms, not yet on the public page.
+  Public page "Start now" buttons now open the Call Cover form (page version 1797040587-108c); setup preview reordered to agreement, business, deposit.
+  Still to do: Liam makes the Stripe $100 link and pastes it into both forms' deposit text (forms currently say "Liam sends the link"); forwarding from shiretradereceptionist@gmail.com needs confirming (confirmation email in main Gmail) and Gmail added to the reply-check task.
+
 - **Call tracker** (Google Sheet in Liam's Drive, made 2026-12-09, ~45 leads prefilled, stats at the top):
   https://docs.google.com/spreadsheets/d/1Vv3zznTUjKjTaa5ZCuRcx1AB3_VZ3aViRch_kf4DCIg/edit
   (OUTDATED: use v2, https://docs.google.com/spreadsheets/d/1Tq-874dTfh2cJDrmYyUJLCcoNMzyI1yvvaRfNP-4m4g/edit ,
