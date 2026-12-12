@@ -36,8 +36,11 @@ sections whenever something changes.
   follow-up price still blank in both. All earlier packs renamed "OLD - ...".
 - **Client sign-up form (2026-12-12):** `ai-demos/quote-followup/SignupForm.gs`
   builds "Quote follow-ups: sign-up" Google Form + responses sheet + email alert.
-  Emailed to Liam to run at script.google.com (prices to fill in at the top). Not
-  yet run. Axel sends the form link after a yes.
+  **Run successfully 2026-12-12**: form "Quote follow-ups: sign-up" + sheet "Quote
+  follow-ups: sign-ups (responses)" exist in Liam's Drive; links emailed to him.
+  Form's agreement says **$500 setup + $200 a month, month to month, 14 days
+  notice** (Liam typed these; I'd suggested $300 + $149). Axel sends the form link
+  after a yes.
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
   wasn't landing). Chases unanswered quotes day 2/7/14 by email/SMS from the
   tradie's name, stops on reply. Suggested price ~$500 setup + $150-250/month (not
