@@ -6,7 +6,7 @@ var STRIPE_LINK = '';
 
 var AGREEMENT =
   'Call Cover is run by Liam Duhigg, ABN 59 753 894 010, Sutherland Shire, NSW ("we"). By ticking the box and typing your name, the business named in this form ("you") agrees to the following.\n\n' +
-  '1. The service. We set up and run an after-hours AI receptionist. It answers the calls you forward to it outside your working hours (and any other times you choose), 24/7 if you want. It can answer questions using the information you give us, take messages, book jobs into your Google Calendar, and try to put emergencies through to your mobile. It handles phone calls only. It is an AI and tells callers so if they ask.\n\n' +
+  '1. The service. We set up and run an AI receptionist that answers the calls you miss, including after hours and weekends. After a one-time call-forwarding setup on your phone, calls you don\'t answer go to it automatically, any hour of any day. It can answer questions using the information you give us, take messages, book jobs into your Google Calendar, and try to put emergencies through to your mobile. It handles phone calls only. It is an AI and tells callers so if they ask.\n\n' +
   '2. Price. A one-off $100 setup deposit, then $290 every four weeks, paid by card through Stripe. No GST is added: the business is not registered for GST.\n\n' +
   '3. Deposit. The deposit is refunded in full if you cancel before we start setup. After setup starts, it is not refundable.\n\n' +
   '4. No lock-in. Either of us can cancel with 14 days\' written notice. Email is fine.\n\n' +
@@ -39,8 +39,8 @@ function buildAfterHoursForm() {
     .setRequired(true);
   form.addParagraphTextItem().setTitle('Your normal working hours').setRequired(true);
   form.addParagraphTextItem()
-    .setTitle('When should the receptionist answer?')
-    .setHelpText('For example: weekdays after 4pm, all weekend, and any time I do not pick up.')
+    .setTitle('When do you usually miss calls?')
+    .setHelpText('Calls you miss go to the receptionist automatically, at any hour. For example: after 4pm, on weekends, and when I am on a job.')
     .setRequired(true);
   form.addParagraphTextItem().setTitle('Services and prices').setRequired(true);
   form.addParagraphTextItem().setTitle('Service area / suburbs you cover');

@@ -8,7 +8,7 @@ var STRIPE_LINK = '';
 
 var AGREEMENT =
   'Call Cover is run by Liam Duhigg, ABN 59 753 894 010, Sutherland Shire, NSW ("we"). By ticking the box and typing your name, the business named in this form ("you") agrees to the following.\n\n' +
-  '1. The service. We set up and run an AI receptionist that answers the calls you forward to it, 24/7. It can answer questions using the information you give us, book jobs into your Google Calendar, take messages, and try to put urgent calls through to your mobile. It handles phone calls only. It is an AI and tells callers so if they ask.\n\n' +
+  '1. The service. We set up and run an AI receptionist that answers the calls you miss. After a one-time call-forwarding setup on your phone, missed calls go to it automatically, any hour of any day. It can answer questions using the information you give us, book jobs into your Google Calendar, take messages, and try to put urgent calls through to your mobile. It handles phone calls only. It is an AI and tells callers so if they ask.\n\n' +
   '2. Price. A one-off $100 setup deposit, then $290 every four weeks, paid by card through Stripe. No GST is added: the business is not registered for GST.\n\n' +
   '3. Deposit. The deposit is refunded in full if you cancel before we start setup. After setup starts, it is not refundable.\n\n' +
   '4. No lock-in. Either of us can cancel with 14 days\' written notice. Email is fine.\n\n' +
