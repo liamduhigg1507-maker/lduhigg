@@ -27,11 +27,13 @@ sections whenever something changes.
 - **Plan (2026-12-12):** lead with Call Cover (easy yes), upsell an AI audit then
   quoting agent / knowledge base to happy clients or owners who say quoting/admin
   is the pain.
-- **DECISION 2026-12-12: no AI receptionist focus.** Axel and Jensen sell quotes
-  only: quote follow-ups first, quoting agent as the upsell. Call Cover is parked.
-  Drive: "Axel's starter pack v2: booking quote follow-up meetings" (Axel books for
-  Jensen, $100/held meeting) and "Jensen's starter pack v3: quotes only" (runs
-  meetings + own calls; prices and pay blank). Older Jensen packs renamed OLD.
+- **DECISION 2026-12-12: no AI receptionist focus.** Sell quotes only: quote
+  follow-ups first, quoting agent as the upsell. Call Cover is parked.
+- **Roles (latest, 2026-12-12): Jensen cold-calls and books; Axel runs the 15-min
+  meetings and closes.** Drive packs with worked example call/meeting: "Jensen's
+  pack: cold calls (quote follow-ups)" (pay suggested $100/held meeting, unconfirmed)
+  and "Axel's pack: running meetings (quote follow-ups)" (pay blank). Quote
+  follow-up price still blank in both. All earlier packs renamed "OLD - ...".
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
   wasn't landing). Chases unanswered quotes day 2/7/14 by email/SMS from the
   tradie's name, stops on reply. Suggested price ~$500 setup + $150-250/month (not
@@ -40,7 +42,7 @@ sections whenever something changes.
   and "Quote follow-up kit: setup steps + script" doc. Upsell path: quote follow-up
   -> quoting agent/audit; Call Cover as add-on. "Jensen's starter pack v2: quote
   follow-ups first" in Drive (v1 renamed OLD). Axel's pack still pitches Call Cover.
-- **Team:** Axel books meetings ($100 per held meeting; "Axel Starter Pack" emailed
+- **Older team notes (superseded by Roles above):** Axel books meetings ($100 per held meeting; "Axel Starter Pack" emailed
   2026-12-11). Jensen runs meetings and also cold-calls. Drive docs made 2026-12-12:
   "Jensen's starter pack: Call Cover + AI audits" (pay still blank) and "AI audit
   call sheet (for Liam)".
