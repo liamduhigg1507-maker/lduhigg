@@ -27,6 +27,11 @@ sections whenever something changes.
 - **Plan (2026-12-12):** lead with Call Cover (easy yes), upsell an AI audit then
   quoting agent / knowledge base to happy clients or owners who say quoting/admin
   is the pain.
+- **DECISION 2026-12-12: no AI receptionist focus.** Axel and Jensen sell quotes
+  only: quote follow-ups first, quoting agent as the upsell. Call Cover is parked.
+  Drive: "Axel's starter pack v2: booking quote follow-up meetings" (Axel books for
+  Jensen, $100/held meeting) and "Jensen's starter pack v3: quotes only" (runs
+  meetings + own calls; prices and pay blank). Older Jensen packs renamed OLD.
 - **Lead offer from 2026-12-12: quote follow-up automation** (receptionist pitch
   wasn't landing). Chases unanswered quotes day 2/7/14 by email/SMS from the
   tradie's name, stops on reply. Suggested price ~$500 setup + $150-250/month (not
