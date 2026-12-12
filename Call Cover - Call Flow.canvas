@@ -1,1035 +1,1035 @@
 {
- "nodes": [
-  {
-   "id": "s0",
-   "type": "text",
-   "text": "# Call Cover: call flow\n**Goal:** book a free 15 minute call (exact day, time, email) when you find a real problem with missed and after-hours calls. Never mention price unless they ask twice.\n\nFollow the arrows down. Side cards (yellow) are for when they change the direction of the call. Price: **$100 setup + $290 every 4 weeks**, founding price for the first 5.",
-   "x": 0,
-   "y": 0,
-   "width": 560,
-   "height": 340,
-   "color": "5"
-  },
-  {
-   "id": "s1",
-   "type": "text",
-   "text": "## 1 \u00b7 Open\n> Hi, is that [name]? It's Liam, I'm local, in the Shire. I'll be upfront, this is a cold call. Is now a bad time? I can ring back.\n\n*Hiring lead? Add: I saw you're hiring for [role]. What's making the phones hard to cover?*",
-   "x": 0,
-   "y": 450,
-   "width": 560,
-   "height": 280,
-   "color": "5"
-  },
-  {
-   "id": "s2",
-   "type": "text",
-   "text": "## 2 \u00b7 Ask about capacity\n> Quick question. Are you looking to take on more customers, or are you pretty much at capacity?\n\n*Let them respond.*",
-   "x": 0,
-   "y": 840,
-   "width": 560,
-   "height": 220,
-   "color": "5"
-  },
-  {
-   "id": "s3",
-   "type": "text",
-   "text": "## 3 \u00b7 Ask permission\n> The reason I ask is I'm starting an AI receptionist business here in the Shire. Can I quickly explain why I've rung, and you tell me if it's relevant?",
-   "x": 0,
-   "y": 1170,
-   "width": 560,
-   "height": 190,
-   "color": "5"
-  },
-  {
-   "id": "s4",
-   "type": "text",
-   "text": "## 4 \u00b7 Why you called\n> My name's Liam, and I'm looking at how local [trade] handle calls after hours and on weekends.",
-   "x": 0,
-   "y": 1470,
-   "width": 560,
-   "height": 160,
-   "color": "5"
-  },
-  {
-   "id": "s5",
-   "type": "text",
-   "text": "## 5 \u00b7 After-hours calls\n> What happens when someone rings after hours or on a weekend? Is that you picking up, or voicemail? What would you ideally want to happen?\n\n*Let them talk. Note their goal and how they cope now.*",
-   "x": 0,
-   "y": 1740,
-   "width": 560,
-   "height": 280,
-   "color": "5"
-  },
-  {
-   "id": "s6",
-   "type": "text",
-   "text": "## 6 \u00b7 Who handles it\n> Is that something you manage yourself, or have you got someone doing it?",
-   "x": 0,
-   "y": 2130,
-   "width": 560,
-   "height": 130,
-   "color": "5"
-  },
-  {
-   "id": "s7",
-   "type": "text",
-   "text": "## 7 \u00b7 How many calls\n> How many after-hours or weekend calls would you say you miss in a week?\n\n*Vague? Roughly one a day, one a week?*",
-   "x": 0,
-   "y": 2370,
-   "width": 560,
-   "height": 190,
-   "color": "5"
-  },
-  {
-   "id": "s8",
-   "type": "text",
-   "text": "## 8 \u00b7 What's a job worth\n> When you miss those, is the customer already gone elsewhere? What's an average job worth to you?\n\n*They say every number. You never do.*",
-   "x": 0,
-   "y": 2670,
-   "width": 560,
-   "height": 220,
-   "color": "5"
-  },
-  {
-   "id": "s9",
-   "type": "text",
-   "text": "## 9 \u00b7 Lost jobs\n> How often do you reckon you actually lose a job because of that?",
-   "x": 0,
-   "y": 3000,
-   "width": 560,
-   "height": 130,
-   "color": "5"
-  },
-  {
-   "id": "s10",
-   "type": "text",
-   "text": "## 10 \u00b7 Say it back, then stop\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$ a month] going to whoever picks up first.\n\n**Then say nothing.** Let them say it.",
-   "x": 0,
-   "y": 3240,
-   "width": 560,
-   "height": 220,
-   "color": "4"
-  },
-  {
-   "id": "s11",
-   "type": "text",
-   "text": "## 11 \u00b7 Worth a look\n> From what you've told me, there's something worth looking at. There are ways of answering your missed calls, taking the details and booking the job in your calendar without you doing it by hand. The call's free, no obligation. Would you be open to 15 minutes?",
-   "x": 0,
-   "y": 3570,
-   "width": 560,
-   "height": 250,
-   "color": "4"
-  },
-  {
-   "id": "s12",
-   "type": "text",
-   "text": "## 12 \u00b7 Lock it in\n> Would Tuesday morning or Thursday afternoon suit better?\n> Best email for the invite? So that's [day, time], invite to [email]. Cheers.\n\n**A real booking = day + time + email, said back.**",
-   "x": 0,
-   "y": 3930,
-   "width": 560,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "r0",
-   "type": "text",
-   "text": "**\"I'm busy right now.\"**\nNo problem at all. When's a better time, later this arvo or tomorrow morning?\n\n*Agree a specific time and log it. If they decline, thank them and end the call.*",
-   "x": 700,
-   "y": 450,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r1",
-   "type": "text",
-   "text": "**\"It's someone else.\"**\nWho normally looks after customer enquiries and bookings? Is there a good time to catch them?\n\n*Get a name and a callback time. Log it.*",
-   "x": -700,
-   "y": 450,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r2",
-   "type": "text",
-   "text": "**\"Not interested.\"**\nNo worries. Is that because you've got something handling the calls, or it's not a priority?\n\n*Firm no = leave. Two no's = exit.*",
-   "x": 700,
-   "y": 1170,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r3",
-   "type": "text",
-   "text": "**\"What exactly do you do?\"**\nI set up an AI receptionist that picks up, takes the details and books it in. How do you handle it at the moment?",
-   "x": -700,
-   "y": 1470,
-   "width": 520,
-   "height": 160,
-   "color": "3"
-  },
-  {
-   "id": "r4",
-   "type": "text",
-   "text": "**\"We've already got someone.\"**\nFair enough. Is most of it handled, or is someone still doing it manually?\n\n*Look for real friction. Respect their staff.*",
-   "x": 700,
-   "y": 2130,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r5",
-   "type": "text",
-   "text": "**\"Why do you ask?\"**\nJust so I can see if it's even worth the call. Ballpark?",
-   "x": -700,
-   "y": 2670,
-   "width": 520,
-   "height": 130,
-   "color": "3"
-  },
-  {
-   "id": "r6",
-   "type": "text",
-   "text": "**\"Not a problem for me.\"**\nFair enough, thanks for your time. If missed calls ever start bugging you, I'm around.\n\n*Exit politely.*",
-   "x": 700,
-   "y": 3240,
-   "width": 520,
-   "height": 190,
-   "color": "3"
-  },
-  {
-   "id": "r7",
-   "type": "text",
-   "text": "**\"How much is it?\"**\nThe call's free. What it costs depends on what you need, that's what the call is for.\n\n*If they insist:* From $290 every four weeks, plus $100 setup. No lock-in, 14 days notice. If it catches one job you'd have missed, it pays for itself. Is that in the ballpark?\n\n**Then stop talking.**",
-   "x": -700,
-   "y": 3570,
-   "width": 520,
-   "height": 370,
-   "color": "3"
-  },
-  {
-   "id": "r8",
-   "type": "text",
-   "text": "**\"No budget.\"**\nIs it that you're not investing right now, or you'd need to see the return?\n\n*Return = book. Firm no money = leave.*",
-   "x": 700,
-   "y": 3570,
-   "width": 520,
-   "height": 190,
-   "color": "3"
-  },
-  {
-   "id": "r9",
-   "type": "text",
-   "text": "**\"We tried something and it was bad.\"**\n1. What specifically went wrong?\n2. So your worry is spending money on something that makes more work. Fair?\n3. If I could capture the details without extra admin or double bookings, would you be open to exploring it?\n\n*Don't defend yourself. Then book.*",
-   "x": -700,
-   "y": 3970,
-   "width": 520,
-   "height": 310,
-   "color": "3"
-  },
-  {
-   "id": "r10",
-   "type": "text",
-   "text": "**\"I don't trust AI.\"**\nWhat's the worry, wrong details or customers hating it?\n\n*It is an AI. Say so, and that it tells callers if they ask. Talk about the job: it takes the details.*",
-   "x": 700,
-   "y": 3790,
-   "width": 520,
-   "height": 250,
-   "color": "3"
-  },
-  {
-   "id": "r11",
-   "type": "text",
-   "text": "**\"Too busy for a meeting.\"**\nThat's part of why it could help. Would Monday arvo or Tuesday morning suit for 15 minutes?",
-   "x": -700,
-   "y": 4310,
-   "width": 520,
-   "height": 160,
-   "color": "3"
-  },
-  {
-   "id": "r12",
-   "type": "text",
-   "text": "**\"Just email me.\"**\nAbsolutely. Is it the missed calls side or the booking side that'd be useful?\n\n*Get the email, send a short note, then try for 10 minutes Thursday.*",
-   "x": 700,
-   "y": 4070,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r13",
-   "type": "text",
-   "text": "**\"Have you done this before?\"**\nI'm early, working closely with my first few clients. I'd rather show you how it'd work before you commit.\n\n*Never invent clients.*",
-   "x": -700,
-   "y": 4500,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "r14",
-   "type": "text",
-   "text": "**\"I need to ask my partner.\"**\nOf course. Would a quick call with both of you make sense?",
-   "x": 700,
-   "y": 4320,
-   "width": 520,
-   "height": 130,
-   "color": "3"
-  },
-  {
-   "id": "exit",
-   "type": "text",
-   "text": "## Exit politely\n> No worries, thanks for your time. If missed calls ever start bugging you, I'm around. Cheers, Liam.\n\nTwo clear no's, no pain, or happy already: leave. Never pitch again after the second no. **Log it.**",
-   "x": 1400,
-   "y": 450,
-   "width": 520,
-   "height": 280,
-   "color": "1"
-  },
-  {
-   "id": "log",
-   "type": "text",
-   "text": "## After the call: log it\nName, trade, number, time, outcome. Their numbers: missed calls a week, job value, share lost.\n\n**Value price:** (calls/week x 4 x share lost x job value) / 3, rounded to $10, never under $290. First 5 customers: $290 founding price.",
-   "x": 0,
-   "y": 4320,
-   "width": 560,
-   "height": 310,
-   "color": "6"
-  },
-  {
-   "id": "hub",
-   "type": "text",
-   "text": "## Hiring lead? Use the ad\nCheck the ad is still live before you ring. If it's gone: *\"I saw you were looking for someone for the office. Did you fill it?\"*\n\nOpen with the cold-call line, then add:\n> I saw you're hiring for [role]. What's making the phones hard to cover?\n\nThen go to step 2 and carry on. Pitch it as covering the gaps, not replacing the person. Ads can be 3-4 weeks old.\n\nBusinesses and their ads are in the column to the left.",
-   "x": -1350,
-   "y": 350,
-   "width": 520,
-   "height": 490,
-   "color": "3"
-  },
-  {
-   "id": "h0",
-   "type": "text",
-   "text": "## Xflow Plumbing\n**Kirrawee**\nRole: Office Administrator, $68-72k, scheduling (28d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-79507ecd8901c12762e3decad4aef5fd)\n\n> Did you fill it? Either way, what happens to calls after hours or when the guys are on jobs?",
-   "x": -2050,
-   "y": -500,
-   "width": 520,
-   "height": 370,
-   "color": "4"
-  },
-  {
-   "id": "h1",
-   "type": "text",
-   "text": "## Greene Fire\n**Taren Point**\nRole: Service Coordinator, part time (1d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-3d27a7705e4464adfde6a191e41dddce)\n\n> Who picks up the call-outs when that role isn't in?",
-   "x": -2050,
-   "y": -100,
-   "width": 520,
-   "height": 310,
-   "color": "4"
-  },
-  {
-   "id": "h2",
-   "type": "text",
-   "text": "## Skyco Trades\n**Kirrawee \u00b7 02 9060 0250**\nRole: Office admin, $60-70k, simPRO\nJob ad: No direct link. Search Skyco Trades on Jora or SEEK\n\n> What's the hardest part of covering the phones while the team's on jobs?",
-   "x": -2050,
-   "y": 240,
-   "width": 520,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "h3",
-   "type": "text",
-   "text": "## Lippiatt Electrical\n**Kirrawee**\nRole: Administrator, ServiceM8 + Excel (Indeed)\nJob ad: No direct link. Search Lippiatt Electrical on Indeed\n\n> Is the phone the main thing falling through?",
-   "x": -2050,
-   "y": 550,
-   "width": 520,
-   "height": 310,
-   "color": "4"
-  },
-  {
-   "id": "h4",
-   "type": "text",
-   "text": "## Jeremy Macpherson Plumbing\n**Caringbah \u00b7 02 9524 6656**\nRole: Admin/scheduler\nJob ad: No direct link. Search on Jora or Indeed\n\n> You advertise 24/7 but the office is 7 to 4. Who gets the after-hours calls?",
-   "x": -2050,
-   "y": 890,
-   "width": 520,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "h5",
-   "type": "text",
-   "text": "## MPJ Plumbing Group\n**Sans Souci**\nRole: Admin/scheduler\nJob ad: No direct link. Search MPJ Plumbing Group\n\n> Great reviews. How do you keep up with calls while the guys are out?",
-   "x": -2050,
-   "y": 1200,
-   "width": 520,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "h6",
-   "type": "text",
-   "text": "## Miranda Auto Body\n**Caringbah**\nRole: Part-time office admin\nJob ad: No direct link. Search on Jora or SEEK\n\n> Who answers when the office isn't staffed?",
-   "x": -2050,
-   "y": 1510,
-   "width": 520,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "h7",
-   "type": "text",
-   "text": "## Planet Plumbing\n**Campsie \u00b7 1300 955 083**\nRole: Service coordinator/admin, parental leave cover\nJob ad: No direct link. Search Planet Plumbing on SEEK\n\n> How are you handling the phones until someone's in?",
-   "x": -2050,
-   "y": 1820,
-   "width": 520,
-   "height": 310,
-   "color": "4"
-  },
-  {
-   "id": "h8",
-   "type": "text",
-   "text": "## Plumber To The Rescue\n**St Peters \u00b7 1300 360 335**\nRole: Admin and customer service coordinator\nJob ad: No direct link. Search on SEEK\n\n> You say 24 hours. What does the after-hours volume look like?",
-   "x": -2050,
-   "y": 2160,
-   "width": 520,
-   "height": 280,
-   "color": "4"
-  },
-  {
-   "id": "h9",
-   "type": "text",
-   "text": "## Waterworks Group\n**Kingsgrove**\nRole: Office administrator\nJob ad: No direct link. Search on SEEK\n\n> What's taking most of their time, phones or bookings?",
-   "x": -2050,
-   "y": 2470,
-   "width": 520,
-   "height": 250,
-   "color": "4"
-  },
-  {
-   "id": "h10",
-   "type": "text",
-   "text": "## ARA Building Services\n**Kingsgrove \u00b7 ARA Group 1300 233 305**\nRole: Service Coordinator (23d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-ad3713cf7fde0550f0f889b98755f4dc)\n\n> Is the coordinator mostly on the phones, or scheduling trades?",
-   "x": -2050,
-   "y": 2750,
-   "width": 520,
-   "height": 310,
-   "color": "4"
-  },
-  {
-   "id": "h11",
-   "type": "text",
-   "text": "## Lead Group\n**Sutherland**\nRole: Service Coordinator / Office admin, Simpro (21d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-1513d62373f7d555a0a10b2441895e75)\n\n> What's the call volume like after hours?",
-   "x": -2050,
-   "y": 3090,
-   "width": 520,
-   "height": 310,
-   "color": "4"
-  },
-  {
-   "id": "ob_t",
-   "type": "text",
-   "text": "## Objections you'll face from people who are hiring\nSay the answer, then ask for the 15 minutes. Two no's = exit politely.",
-   "x": 0,
-   "y": 4970,
-   "width": 560,
-   "height": 160,
-   "color": "1"
-  },
-  {
-   "id": "ob0",
-   "type": "text",
-   "text": "**\"We're already hiring someone.\"**\nGreat, that's why I rang. A person covers 9 to 5. Who gets the calls after hours, on weekends, and when they're out on a job? This covers those gaps, it doesn't replace them.",
-   "x": -540,
-   "y": 5250,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob1",
-   "type": "text",
-   "text": "**\"I want a real person answering.\"**\nFair. A person is still the best for the relationship. This is for the calls nobody gets to: it takes the details, books it in, and puts urgent ones straight through to you. Better than voicemail.",
-   "x": 20,
-   "y": 5250,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob2",
-   "type": "text",
-   "text": "**\"How much is it?\" (hiring)**\nCompared to a wage: $290 every four weeks plus $100 setup, no lock-in. A $60-70k admin is about $5,000 a month. If it saves one job a month, it's paid for itself.",
-   "x": 580,
-   "y": 5250,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob3",
-   "type": "text",
-   "text": "**\"My customers won't talk to a robot.\"**\nIt says it's an AI if they ask, and it's friendly and short. Most callers just want the job booked. The alternative is voicemail, and half of those callers ring the next plumber.",
-   "x": -540,
-   "y": 5500,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob4",
-   "type": "text",
-   "text": "**\"What if it gets a booking wrong?\"**\nIt only books times free in your Google Calendar, and anything it's unsure about becomes a message for you instead of a guess. We test it with you before it goes live.",
-   "x": 20,
-   "y": 5500,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob5",
-   "type": "text",
-   "text": "**\"I'll wait and see who applies.\"**\nMakes sense. Meanwhile, every week without cover is about [their missed calls] lost calls. Want to see it working for 15 minutes while you keep looking?",
-   "x": 580,
-   "y": 5500,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob6",
-   "type": "text",
-   "text": "**\"We use an answering service.\"**\nWhat does it cost, and does it book into your calendar or just pass on messages? This books the job and costs less than most services. Worth 15 minutes to compare?",
-   "x": -540,
-   "y": 5750,
-   "width": 520,
-   "height": 190,
-   "color": "3"
-  },
-  {
-   "id": "ob7",
-   "type": "text",
-   "text": "**\"I need to see it work first.\"**\nTotally. That's what the 15 minutes is: a live demo call to a number with your business details. No obligation.",
-   "x": 20,
-   "y": 5750,
-   "width": 520,
-   "height": 190,
-   "color": "3"
-  },
-  {
-   "id": "ob8",
-   "type": "text",
-   "text": "**\"Send me something to read.\"**\nHappy to. So I send the right thing, is it missed calls or booking that matters more? Then: can I lock in 10 minutes Thursday to go through it?",
-   "x": 580,
-   "y": 5750,
-   "width": 520,
-   "height": 190,
-   "color": "3"
-  },
-  {
-   "id": "ob9",
-   "type": "text",
-   "text": "**\"Is it going to mess with my phone line?\"**\nNo. You turn on call forwarding for missed calls only, with one code from your phone. Dial another code and it's off. Nothing changes for callers when you pick up.",
-   "x": -540,
-   "y": 5970,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob10",
-   "type": "text",
-   "text": "**\"What if I get a lot of calls?\"**\nIt handles calls at the same time, so nobody gets a busy signal. It takes the details for each one. Busy firms are a better fit.",
-   "x": 20,
-   "y": 5970,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  },
-  {
-   "id": "ob11",
-   "type": "text",
-   "text": "**\"Is it legal to record calls?\"**\nIt tells callers at the start that the call may be recorded, as in the opening line. We'll go through the privacy details in the agreement before you sign.",
-   "x": 580,
-   "y": 5970,
-   "width": 520,
-   "height": 220,
-   "color": "3"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "s0",
-   "fromSide": "bottom",
-   "toNode": "s1",
-   "toSide": "top",
-   "label": "Owner / decision-maker",
-   "color": "5"
-  },
-  {
-   "id": "e1",
-   "fromNode": "s1",
-   "fromSide": "bottom",
-   "toNode": "s2",
-   "toSide": "top",
-   "label": "Open to more customers",
-   "color": "5"
-  },
-  {
-   "id": "e2",
-   "fromNode": "s2",
-   "fromSide": "bottom",
-   "toNode": "s3",
-   "toSide": "top",
-   "label": "Says go ahead",
-   "color": "5"
-  },
-  {
-   "id": "e3",
-   "fromNode": "s3",
-   "fromSide": "bottom",
-   "toNode": "s4",
-   "toSide": "top",
-   "label": "Carry on",
-   "color": "5"
-  },
-  {
-   "id": "e4",
-   "fromNode": "s4",
-   "fromSide": "bottom",
-   "toNode": "s5",
-   "toSide": "top",
-   "label": "Gives a goal or story",
-   "color": "5"
-  },
-  {
-   "id": "e5",
-   "fromNode": "s5",
-   "fromSide": "bottom",
-   "toNode": "s6",
-   "toSide": "top",
-   "label": "Mostly them",
-   "color": "5"
-  },
-  {
-   "id": "e6",
-   "fromNode": "s6",
-   "fromSide": "bottom",
-   "toNode": "s7",
-   "toSide": "top",
-   "label": "Gives a number",
-   "color": "5"
-  },
-  {
-   "id": "e7",
-   "fromNode": "s7",
-   "fromSide": "bottom",
-   "toNode": "s8",
-   "toSide": "top",
-   "label": "Gives a job value",
-   "color": "5"
-  },
-  {
-   "id": "e8",
-   "fromNode": "s8",
-   "fromSide": "bottom",
-   "toNode": "s9",
-   "toSide": "top",
-   "label": "Gives a number",
-   "color": "5"
-  },
-  {
-   "id": "e9",
-   "fromNode": "s9",
-   "fromSide": "bottom",
-   "toNode": "s10",
-   "toSide": "top",
-   "label": "Fair point / agrees",
-   "color": "5"
-  },
-  {
-   "id": "e10",
-   "fromNode": "s10",
-   "fromSide": "bottom",
-   "toNode": "s11",
-   "toSide": "top",
-   "label": "Yeah, alright",
-   "color": "5"
-  },
-  {
-   "id": "e11",
-   "fromNode": "s11",
-   "fromSide": "bottom",
-   "toNode": "s12",
-   "toSide": "top",
-   "label": "Picks a time",
-   "color": "5"
-  },
-  {
-   "id": "e12",
-   "fromNode": "s1",
-   "fromSide": "right",
-   "toNode": "r0",
-   "toSide": "left",
-   "label": "Busy right now",
-   "color": "3"
-  },
-  {
-   "id": "e13",
-   "fromNode": "s1",
-   "fromSide": "left",
-   "toNode": "r1",
-   "toSide": "right",
-   "label": "Someone else answered",
-   "color": "3"
-  },
-  {
-   "id": "e14",
-   "fromNode": "s3",
-   "fromSide": "right",
-   "toNode": "r2",
-   "toSide": "left",
-   "label": "Not interested",
-   "color": "3"
-  },
-  {
-   "id": "e15",
-   "fromNode": "s4",
-   "fromSide": "left",
-   "toNode": "r3",
-   "toSide": "right",
-   "label": "What do you do?",
-   "color": "3"
-  },
-  {
-   "id": "e16",
-   "fromNode": "s6",
-   "fromSide": "right",
-   "toNode": "r4",
-   "toSide": "left",
-   "label": "Got someone",
-   "color": "3"
-  },
-  {
-   "id": "e17",
-   "fromNode": "s8",
-   "fromSide": "left",
-   "toNode": "r5",
-   "toSide": "right",
-   "label": "Why are you asking?",
-   "color": "3"
-  },
-  {
-   "id": "e18",
-   "fromNode": "s10",
-   "fromSide": "right",
-   "toNode": "r6",
-   "toSide": "left",
-   "label": "Not a problem for me",
-   "color": "3"
-  },
-  {
-   "id": "e19",
-   "fromNode": "s11",
-   "fromSide": "left",
-   "toNode": "r7",
-   "toSide": "right",
-   "label": "How much?",
-   "color": "3"
-  },
-  {
-   "id": "e20",
-   "fromNode": "s11",
-   "fromSide": "right",
-   "toNode": "r8",
-   "toSide": "left",
-   "label": "No budget",
-   "color": "3"
-  },
-  {
-   "id": "e21",
-   "fromNode": "s11",
-   "fromSide": "left",
-   "toNode": "r9",
-   "toSide": "right",
-   "label": "Tried something, it was bad",
-   "color": "3"
-  },
-  {
-   "id": "e22",
-   "fromNode": "s11",
-   "fromSide": "right",
-   "toNode": "r10",
-   "toSide": "left",
-   "label": "Don't trust AI",
-   "color": "3"
-  },
-  {
-   "id": "e23",
-   "fromNode": "s11",
-   "fromSide": "left",
-   "toNode": "r11",
-   "toSide": "right",
-   "label": "Too busy to meet",
-   "color": "3"
-  },
-  {
-   "id": "e24",
-   "fromNode": "s11",
-   "fromSide": "right",
-   "toNode": "r12",
-   "toSide": "left",
-   "label": "Just email me",
-   "color": "3"
-  },
-  {
-   "id": "e25",
-   "fromNode": "s11",
-   "fromSide": "left",
-   "toNode": "r13",
-   "toSide": "right",
-   "label": "Done this before?",
-   "color": "3"
-  },
-  {
-   "id": "e26",
-   "fromNode": "s11",
-   "fromSide": "right",
-   "toNode": "r14",
-   "toSide": "left",
-   "label": "Ask my partner",
-   "color": "3"
-  },
-  {
-   "id": "e27",
-   "fromNode": "r2",
-   "fromSide": "right",
-   "toNode": "exit",
-   "toSide": "left",
-   "label": "Firm no",
-   "color": "1"
-  },
-  {
-   "id": "e28",
-   "fromNode": "s12",
-   "fromSide": "bottom",
-   "toNode": "log",
-   "toSide": "top",
-   "color": "6"
-  },
-  {
-   "id": "he0",
-   "fromNode": "h0",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he1",
-   "fromNode": "h1",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he2",
-   "fromNode": "h2",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he3",
-   "fromNode": "h3",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he4",
-   "fromNode": "h4",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he5",
-   "fromNode": "h5",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he6",
-   "fromNode": "h6",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he7",
-   "fromNode": "h7",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he8",
-   "fromNode": "h8",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he9",
-   "fromNode": "h9",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he10",
-   "fromNode": "h10",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "he11",
-   "fromNode": "h11",
-   "fromSide": "right",
-   "toNode": "hub",
-   "toSide": "left",
-   "color": "4"
-  },
-  {
-   "id": "hubs1",
-   "fromNode": "hub",
-   "fromSide": "right",
-   "toNode": "s1",
-   "toSide": "left",
-   "label": "They're hiring",
-   "color": "3"
-  },
-  {
-   "id": "ob_te",
-   "fromNode": "log",
-   "fromSide": "bottom",
-   "toNode": "ob_t",
-   "toSide": "top",
-   "color": "1"
-  },
-  {
-   "id": "obe0",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob0",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe1",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob1",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe2",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob2",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe3",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob3",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe4",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob4",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe5",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob5",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe6",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob6",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe7",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob7",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe8",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob8",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe9",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob9",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe10",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob10",
-   "toSide": "top",
-   "color": "3"
-  },
-  {
-   "id": "obe11",
-   "fromNode": "ob_t",
-   "fromSide": "bottom",
-   "toNode": "ob11",
-   "toSide": "top",
-   "color": "3"
-  }
- ]
+  "nodes": [
+    {
+      "id": "s0",
+      "type": "text",
+      "text": "# Call Cover: call flow\n**Goal:** book a free 15 minute call (exact day, time, email) when you find a real problem with missed and after-hours calls. Never mention price unless they ask twice.\n\nFollow the arrows down. Side cards (yellow) are for when they change the direction of the call. Price: **$100 setup + $290 every 4 weeks**, founding price for the first 5.",
+      "x": 0,
+      "y": 0,
+      "width": 560,
+      "height": 340,
+      "color": "5"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "## 1 \u00b7 Open\n> Hi, it's Liam from the Shire, quick one. Who looks after your phones when the guys are on jobs?\n\n*Whatever they say, go to step 5. Skip steps 2 to 4 unless they ask who you are.*\n\n*Hiring lead? Say: I saw you're hiring for [role]. Who's covering the phones until then?*",
+      "x": 0,
+      "y": 450,
+      "width": 560,
+      "height": 280,
+      "color": "5"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "## 2 \u00b7 Ask about capacity\n> Quick question. Are you looking to take on more customers, or are you pretty much at capacity?\n\n*Let them respond.*",
+      "x": 0,
+      "y": 840,
+      "width": 560,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "## 3 \u00b7 Ask permission\n> The reason I ask is I'm starting an AI receptionist business here in the Shire. Can I quickly explain why I've rung, and you tell me if it's relevant?",
+      "x": 0,
+      "y": 1170,
+      "width": 560,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "## 4 \u00b7 Why you called\n> My name's Liam, and I'm looking at how local [trade] handle calls after hours and on weekends.",
+      "x": 0,
+      "y": 1470,
+      "width": 560,
+      "height": 160,
+      "color": "5"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "## 5 \u00b7 After-hours calls\n> What happens when someone rings after hours or on a weekend? Is that you picking up, or voicemail? What would you ideally want to happen?\n\n*Let them talk. Note their goal and how they cope now.*",
+      "x": 0,
+      "y": 1740,
+      "width": 560,
+      "height": 280,
+      "color": "5"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "## 6 \u00b7 Who handles it\n> Is that something you manage yourself, or have you got someone doing it?",
+      "x": 0,
+      "y": 2130,
+      "width": 560,
+      "height": 130,
+      "color": "5"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "## 7 \u00b7 How many calls\n> How many after-hours or weekend calls would you say you miss in a week?\n\n*Vague? Roughly one a day, one a week?*",
+      "x": 0,
+      "y": 2370,
+      "width": 560,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "## 8 \u00b7 What's a job worth\n> When you miss those, is the customer already gone elsewhere? What's an average job worth to you?\n\n*They say every number. You never do.*",
+      "x": 0,
+      "y": 2670,
+      "width": 560,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "## 9 \u00b7 Lost jobs\n> How often do you reckon you actually lose a job because of that?",
+      "x": 0,
+      "y": 3000,
+      "width": 560,
+      "height": 130,
+      "color": "5"
+    },
+    {
+      "id": "s10",
+      "type": "text",
+      "text": "## 10 \u00b7 Say it back, then stop\n> So if you're missing [X] a week and a job's worth [$], that's roughly [$ a month] going to whoever picks up first.\n\n**Then say nothing.** Let them say it.",
+      "x": 0,
+      "y": 3240,
+      "width": 560,
+      "height": 220,
+      "color": "4"
+    },
+    {
+      "id": "s11",
+      "type": "text",
+      "text": "## 11 \u00b7 Worth a look\n> From what you've told me, there's something worth looking at. There are ways of answering your missed calls, taking the details and booking the job in your calendar without you doing it by hand. The call's free, no obligation. Would you be open to 15 minutes?",
+      "x": 0,
+      "y": 3570,
+      "width": 560,
+      "height": 250,
+      "color": "4"
+    },
+    {
+      "id": "s12",
+      "type": "text",
+      "text": "## 12 \u00b7 Lock it in\n> Would Tuesday morning or Thursday afternoon suit better?\n> Best email for the invite? So that's [day, time], invite to [email]. Cheers.\n\n**A real booking = day + time + email, said back.**",
+      "x": 0,
+      "y": 3930,
+      "width": 560,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "r0",
+      "type": "text",
+      "text": "**\"I'm busy right now.\"**\nNo problem at all. When's a better time, later this arvo or tomorrow morning?\n\n*Agree a specific time and log it. If they decline, thank them and end the call.*",
+      "x": 700,
+      "y": 450,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r1",
+      "type": "text",
+      "text": "**\"It's someone else.\"**\nWho normally looks after customer enquiries and bookings? Is there a good time to catch them?\n\n*Get a name and a callback time. Log it.*",
+      "x": -700,
+      "y": 450,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r2",
+      "type": "text",
+      "text": "**\"Not interested.\"**\nNo worries. Is that because you've got something handling the calls, or it's not a priority?\n\n*Firm no = leave. Two no's = exit.*",
+      "x": 700,
+      "y": 1170,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r3",
+      "type": "text",
+      "text": "**\"What exactly do you do?\"**\nI set up an AI receptionist that picks up, takes the details and books it in. How do you handle it at the moment?",
+      "x": -700,
+      "y": 1470,
+      "width": 520,
+      "height": 160,
+      "color": "3"
+    },
+    {
+      "id": "r4",
+      "type": "text",
+      "text": "**\"We've already got someone.\"**\nFair enough. Is most of it handled, or is someone still doing it manually?\n\n*Look for real friction. Respect their staff.*",
+      "x": 700,
+      "y": 2130,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r5",
+      "type": "text",
+      "text": "**\"Why do you ask?\"**\nJust so I can see if it's even worth the call. Ballpark?",
+      "x": -700,
+      "y": 2670,
+      "width": 520,
+      "height": 130,
+      "color": "3"
+    },
+    {
+      "id": "r6",
+      "type": "text",
+      "text": "**\"Not a problem for me.\"**\nFair enough, thanks for your time. If missed calls ever start bugging you, I'm around.\n\n*Exit politely.*",
+      "x": 700,
+      "y": 3240,
+      "width": 520,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "r7",
+      "type": "text",
+      "text": "**\"How much is it?\"**\nThe call's free. What it costs depends on what you need, that's what the call is for.\n\n*If they insist:* From $290 every four weeks, plus $100 setup. No lock-in, 14 days notice. If it catches one job you'd have missed, it pays for itself. Is that in the ballpark?\n\n**Then stop talking.**",
+      "x": -700,
+      "y": 3570,
+      "width": 520,
+      "height": 370,
+      "color": "3"
+    },
+    {
+      "id": "r8",
+      "type": "text",
+      "text": "**\"No budget.\"**\nIs it that you're not investing right now, or you'd need to see the return?\n\n*Return = book. Firm no money = leave.*",
+      "x": 700,
+      "y": 3570,
+      "width": 520,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "r9",
+      "type": "text",
+      "text": "**\"We tried something and it was bad.\"**\n1. What specifically went wrong?\n2. So your worry is spending money on something that makes more work. Fair?\n3. If I could capture the details without extra admin or double bookings, would you be open to exploring it?\n\n*Don't defend yourself. Then book.*",
+      "x": -700,
+      "y": 3970,
+      "width": 520,
+      "height": 310,
+      "color": "3"
+    },
+    {
+      "id": "r10",
+      "type": "text",
+      "text": "**\"I don't trust AI.\"**\nWhat's the worry, wrong details or customers hating it?\n\n*It is an AI. Say so, and that it tells callers if they ask. Talk about the job: it takes the details.*",
+      "x": 700,
+      "y": 3790,
+      "width": 520,
+      "height": 250,
+      "color": "3"
+    },
+    {
+      "id": "r11",
+      "type": "text",
+      "text": "**\"Too busy for a meeting.\"**\nThat's part of why it could help. Would Monday arvo or Tuesday morning suit for 15 minutes?",
+      "x": -700,
+      "y": 4310,
+      "width": 520,
+      "height": 160,
+      "color": "3"
+    },
+    {
+      "id": "r12",
+      "type": "text",
+      "text": "**\"Just email me.\"**\nAbsolutely. Is it the missed calls side or the booking side that'd be useful?\n\n*Get the email, send a short note, then try for 10 minutes Thursday.*",
+      "x": 700,
+      "y": 4070,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r13",
+      "type": "text",
+      "text": "**\"Have you done this before?\"**\nI'm early, working closely with my first few clients. I'd rather show you how it'd work before you commit.\n\n*Never invent clients.*",
+      "x": -700,
+      "y": 4500,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "r14",
+      "type": "text",
+      "text": "**\"I need to ask my partner.\"**\nOf course. Would a quick call with both of you make sense?",
+      "x": 700,
+      "y": 4320,
+      "width": 520,
+      "height": 130,
+      "color": "3"
+    },
+    {
+      "id": "exit",
+      "type": "text",
+      "text": "## Exit politely\n> No worries, thanks for your time. If missed calls ever start bugging you, I'm around. Cheers, Liam.\n\nTwo clear no's, no pain, or happy already: leave. Never pitch again after the second no. **Log it.**",
+      "x": 1400,
+      "y": 450,
+      "width": 520,
+      "height": 280,
+      "color": "1"
+    },
+    {
+      "id": "log",
+      "type": "text",
+      "text": "## After the call: log it\nName, trade, number, time, outcome. Their numbers: missed calls a week, job value, share lost.\n\n**Value price:** (calls/week x 4 x share lost x job value) / 3, rounded to $10, never under $290. First 5 customers: $290 founding price.",
+      "x": 0,
+      "y": 4320,
+      "width": 560,
+      "height": 310,
+      "color": "6"
+    },
+    {
+      "id": "hub",
+      "type": "text",
+      "text": "## Hiring lead? Use the ad\nCheck the ad is still live before you ring. If it's gone: *\"I saw you were looking for someone for the office. Did you fill it?\"*\n\nOpen with the cold-call line, then add:\n> I saw you're hiring for [role]. What's making the phones hard to cover?\n\nThen go to step 2 and carry on. Pitch it as covering the gaps, not replacing the person. Ads can be 3-4 weeks old.\n\nBusinesses and their ads are in the column to the left.",
+      "x": -1350,
+      "y": 350,
+      "width": 520,
+      "height": 490,
+      "color": "3"
+    },
+    {
+      "id": "h0",
+      "type": "text",
+      "text": "## Xflow Plumbing\n**Kirrawee**\nRole: Office Administrator, $68-72k, scheduling (28d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-79507ecd8901c12762e3decad4aef5fd)\n\n> Did you fill it? Either way, what happens to calls after hours or when the guys are on jobs?",
+      "x": -2050,
+      "y": -500,
+      "width": 520,
+      "height": 370,
+      "color": "4"
+    },
+    {
+      "id": "h1",
+      "type": "text",
+      "text": "## Greene Fire\n**Taren Point**\nRole: Service Coordinator, part time (1d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-3d27a7705e4464adfde6a191e41dddce)\n\n> Who picks up the call-outs when that role isn't in?",
+      "x": -2050,
+      "y": -100,
+      "width": 520,
+      "height": 310,
+      "color": "4"
+    },
+    {
+      "id": "h2",
+      "type": "text",
+      "text": "## Skyco Trades\n**Kirrawee \u00b7 02 9060 0250**\nRole: Office admin, $60-70k, simPRO\nJob ad: No direct link. Search Skyco Trades on Jora or SEEK\n\n> What's the hardest part of covering the phones while the team's on jobs?",
+      "x": -2050,
+      "y": 240,
+      "width": 520,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "h3",
+      "type": "text",
+      "text": "## Lippiatt Electrical\n**Kirrawee**\nRole: Administrator, ServiceM8 + Excel (Indeed)\nJob ad: No direct link. Search Lippiatt Electrical on Indeed\n\n> Is the phone the main thing falling through?",
+      "x": -2050,
+      "y": 550,
+      "width": 520,
+      "height": 310,
+      "color": "4"
+    },
+    {
+      "id": "h4",
+      "type": "text",
+      "text": "## Jeremy Macpherson Plumbing\n**Caringbah \u00b7 02 9524 6656**\nRole: Admin/scheduler\nJob ad: No direct link. Search on Jora or Indeed\n\n> You advertise 24/7 but the office is 7 to 4. Who gets the after-hours calls?",
+      "x": -2050,
+      "y": 890,
+      "width": 520,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "h5",
+      "type": "text",
+      "text": "## MPJ Plumbing Group\n**Sans Souci**\nRole: Admin/scheduler\nJob ad: No direct link. Search MPJ Plumbing Group\n\n> Great reviews. How do you keep up with calls while the guys are out?",
+      "x": -2050,
+      "y": 1200,
+      "width": 520,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "h6",
+      "type": "text",
+      "text": "## Miranda Auto Body\n**Caringbah**\nRole: Part-time office admin\nJob ad: No direct link. Search on Jora or SEEK\n\n> Who answers when the office isn't staffed?",
+      "x": -2050,
+      "y": 1510,
+      "width": 520,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "h7",
+      "type": "text",
+      "text": "## Planet Plumbing\n**Campsie \u00b7 1300 955 083**\nRole: Service coordinator/admin, parental leave cover\nJob ad: No direct link. Search Planet Plumbing on SEEK\n\n> How are you handling the phones until someone's in?",
+      "x": -2050,
+      "y": 1820,
+      "width": 520,
+      "height": 310,
+      "color": "4"
+    },
+    {
+      "id": "h8",
+      "type": "text",
+      "text": "## Plumber To The Rescue\n**St Peters \u00b7 1300 360 335**\nRole: Admin and customer service coordinator\nJob ad: No direct link. Search on SEEK\n\n> You say 24 hours. What does the after-hours volume look like?",
+      "x": -2050,
+      "y": 2160,
+      "width": 520,
+      "height": 280,
+      "color": "4"
+    },
+    {
+      "id": "h9",
+      "type": "text",
+      "text": "## Waterworks Group\n**Kingsgrove**\nRole: Office administrator\nJob ad: No direct link. Search on SEEK\n\n> What's taking most of their time, phones or bookings?",
+      "x": -2050,
+      "y": 2470,
+      "width": 520,
+      "height": 250,
+      "color": "4"
+    },
+    {
+      "id": "h10",
+      "type": "text",
+      "text": "## ARA Building Services\n**Kingsgrove \u00b7 ARA Group 1300 233 305**\nRole: Service Coordinator (23d)\nJob ad: [Ad](https://au.jora.com/job/Service-Coordinator-ad3713cf7fde0550f0f889b98755f4dc)\n\n> Is the coordinator mostly on the phones, or scheduling trades?",
+      "x": -2050,
+      "y": 2750,
+      "width": 520,
+      "height": 310,
+      "color": "4"
+    },
+    {
+      "id": "h11",
+      "type": "text",
+      "text": "## Lead Group\n**Sutherland**\nRole: Service Coordinator / Office admin, Simpro (21d)\nJob ad: [Ad](https://au.jora.com/job/Office-Administrator-1513d62373f7d555a0a10b2441895e75)\n\n> What's the call volume like after hours?",
+      "x": -2050,
+      "y": 3090,
+      "width": 520,
+      "height": 310,
+      "color": "4"
+    },
+    {
+      "id": "ob_t",
+      "type": "text",
+      "text": "## Objections you'll face from people who are hiring\nSay the answer, then ask for the 15 minutes. Two no's = exit politely.",
+      "x": 0,
+      "y": 4970,
+      "width": 560,
+      "height": 160,
+      "color": "1"
+    },
+    {
+      "id": "ob0",
+      "type": "text",
+      "text": "**\"We're already hiring someone.\"**\nGreat, that's why I rang. A person covers 9 to 5. Who gets the calls after hours, on weekends, and when they're out on a job? This covers those gaps, it doesn't replace them.",
+      "x": -540,
+      "y": 5250,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob1",
+      "type": "text",
+      "text": "**\"I want a real person answering.\"**\nFair. A person is still the best for the relationship. This is for the calls nobody gets to: it takes the details, books it in, and puts urgent ones straight through to you. Better than voicemail.",
+      "x": 20,
+      "y": 5250,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob2",
+      "type": "text",
+      "text": "**\"How much is it?\" (hiring)**\nCompared to a wage: $290 every four weeks plus $100 setup, no lock-in. A $60-70k admin is about $5,000 a month. If it saves one job a month, it's paid for itself.",
+      "x": 580,
+      "y": 5250,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob3",
+      "type": "text",
+      "text": "**\"My customers won't talk to a robot.\"**\nIt says it's an AI if they ask, and it's friendly and short. Most callers just want the job booked. The alternative is voicemail, and half of those callers ring the next plumber.",
+      "x": -540,
+      "y": 5500,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob4",
+      "type": "text",
+      "text": "**\"What if it gets a booking wrong?\"**\nIt only books times free in your Google Calendar, and anything it's unsure about becomes a message for you instead of a guess. We test it with you before it goes live.",
+      "x": 20,
+      "y": 5500,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob5",
+      "type": "text",
+      "text": "**\"I'll wait and see who applies.\"**\nMakes sense. Meanwhile, every week without cover is about [their missed calls] lost calls. Want to see it working for 15 minutes while you keep looking?",
+      "x": 580,
+      "y": 5500,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob6",
+      "type": "text",
+      "text": "**\"We use an answering service.\"**\nWhat does it cost, and does it book into your calendar or just pass on messages? This books the job and costs less than most services. Worth 15 minutes to compare?",
+      "x": -540,
+      "y": 5750,
+      "width": 520,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "ob7",
+      "type": "text",
+      "text": "**\"I need to see it work first.\"**\nTotally. That's what the 15 minutes is: a live demo call to a number with your business details. No obligation.",
+      "x": 20,
+      "y": 5750,
+      "width": 520,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "ob8",
+      "type": "text",
+      "text": "**\"Send me something to read.\"**\nHappy to. So I send the right thing, is it missed calls or booking that matters more? Then: can I lock in 10 minutes Thursday to go through it?",
+      "x": 580,
+      "y": 5750,
+      "width": 520,
+      "height": 190,
+      "color": "3"
+    },
+    {
+      "id": "ob9",
+      "type": "text",
+      "text": "**\"Is it going to mess with my phone line?\"**\nNo. You turn on call forwarding for missed calls only, with one code from your phone. Dial another code and it's off. Nothing changes for callers when you pick up.",
+      "x": -540,
+      "y": 5970,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob10",
+      "type": "text",
+      "text": "**\"What if I get a lot of calls?\"**\nIt handles calls at the same time, so nobody gets a busy signal. It takes the details for each one. Busy firms are a better fit.",
+      "x": 20,
+      "y": 5970,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    },
+    {
+      "id": "ob11",
+      "type": "text",
+      "text": "**\"Is it legal to record calls?\"**\nIt tells callers at the start that the call may be recorded, as in the opening line. We'll go through the privacy details in the agreement before you sign.",
+      "x": 580,
+      "y": 5970,
+      "width": 520,
+      "height": 220,
+      "color": "3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "s0",
+      "fromSide": "bottom",
+      "toNode": "s1",
+      "toSide": "top",
+      "label": "Owner / decision-maker",
+      "color": "5"
+    },
+    {
+      "id": "e1",
+      "fromNode": "s1",
+      "fromSide": "bottom",
+      "toNode": "s2",
+      "toSide": "top",
+      "label": "Open to more customers",
+      "color": "5"
+    },
+    {
+      "id": "e2",
+      "fromNode": "s2",
+      "fromSide": "bottom",
+      "toNode": "s3",
+      "toSide": "top",
+      "label": "Says go ahead",
+      "color": "5"
+    },
+    {
+      "id": "e3",
+      "fromNode": "s3",
+      "fromSide": "bottom",
+      "toNode": "s4",
+      "toSide": "top",
+      "label": "Carry on",
+      "color": "5"
+    },
+    {
+      "id": "e4",
+      "fromNode": "s4",
+      "fromSide": "bottom",
+      "toNode": "s5",
+      "toSide": "top",
+      "label": "Gives a goal or story",
+      "color": "5"
+    },
+    {
+      "id": "e5",
+      "fromNode": "s5",
+      "fromSide": "bottom",
+      "toNode": "s6",
+      "toSide": "top",
+      "label": "Mostly them",
+      "color": "5"
+    },
+    {
+      "id": "e6",
+      "fromNode": "s6",
+      "fromSide": "bottom",
+      "toNode": "s7",
+      "toSide": "top",
+      "label": "Gives a number",
+      "color": "5"
+    },
+    {
+      "id": "e7",
+      "fromNode": "s7",
+      "fromSide": "bottom",
+      "toNode": "s8",
+      "toSide": "top",
+      "label": "Gives a job value",
+      "color": "5"
+    },
+    {
+      "id": "e8",
+      "fromNode": "s8",
+      "fromSide": "bottom",
+      "toNode": "s9",
+      "toSide": "top",
+      "label": "Gives a number",
+      "color": "5"
+    },
+    {
+      "id": "e9",
+      "fromNode": "s9",
+      "fromSide": "bottom",
+      "toNode": "s10",
+      "toSide": "top",
+      "label": "Fair point / agrees",
+      "color": "5"
+    },
+    {
+      "id": "e10",
+      "fromNode": "s10",
+      "fromSide": "bottom",
+      "toNode": "s11",
+      "toSide": "top",
+      "label": "Yeah, alright",
+      "color": "5"
+    },
+    {
+      "id": "e11",
+      "fromNode": "s11",
+      "fromSide": "bottom",
+      "toNode": "s12",
+      "toSide": "top",
+      "label": "Picks a time",
+      "color": "5"
+    },
+    {
+      "id": "e12",
+      "fromNode": "s1",
+      "fromSide": "right",
+      "toNode": "r0",
+      "toSide": "left",
+      "label": "Busy right now",
+      "color": "3"
+    },
+    {
+      "id": "e13",
+      "fromNode": "s1",
+      "fromSide": "left",
+      "toNode": "r1",
+      "toSide": "right",
+      "label": "Someone else answered",
+      "color": "3"
+    },
+    {
+      "id": "e14",
+      "fromNode": "s3",
+      "fromSide": "right",
+      "toNode": "r2",
+      "toSide": "left",
+      "label": "Not interested",
+      "color": "3"
+    },
+    {
+      "id": "e15",
+      "fromNode": "s4",
+      "fromSide": "left",
+      "toNode": "r3",
+      "toSide": "right",
+      "label": "What do you do?",
+      "color": "3"
+    },
+    {
+      "id": "e16",
+      "fromNode": "s6",
+      "fromSide": "right",
+      "toNode": "r4",
+      "toSide": "left",
+      "label": "Got someone",
+      "color": "3"
+    },
+    {
+      "id": "e17",
+      "fromNode": "s8",
+      "fromSide": "left",
+      "toNode": "r5",
+      "toSide": "right",
+      "label": "Why are you asking?",
+      "color": "3"
+    },
+    {
+      "id": "e18",
+      "fromNode": "s10",
+      "fromSide": "right",
+      "toNode": "r6",
+      "toSide": "left",
+      "label": "Not a problem for me",
+      "color": "3"
+    },
+    {
+      "id": "e19",
+      "fromNode": "s11",
+      "fromSide": "left",
+      "toNode": "r7",
+      "toSide": "right",
+      "label": "How much?",
+      "color": "3"
+    },
+    {
+      "id": "e20",
+      "fromNode": "s11",
+      "fromSide": "right",
+      "toNode": "r8",
+      "toSide": "left",
+      "label": "No budget",
+      "color": "3"
+    },
+    {
+      "id": "e21",
+      "fromNode": "s11",
+      "fromSide": "left",
+      "toNode": "r9",
+      "toSide": "right",
+      "label": "Tried something, it was bad",
+      "color": "3"
+    },
+    {
+      "id": "e22",
+      "fromNode": "s11",
+      "fromSide": "right",
+      "toNode": "r10",
+      "toSide": "left",
+      "label": "Don't trust AI",
+      "color": "3"
+    },
+    {
+      "id": "e23",
+      "fromNode": "s11",
+      "fromSide": "left",
+      "toNode": "r11",
+      "toSide": "right",
+      "label": "Too busy to meet",
+      "color": "3"
+    },
+    {
+      "id": "e24",
+      "fromNode": "s11",
+      "fromSide": "right",
+      "toNode": "r12",
+      "toSide": "left",
+      "label": "Just email me",
+      "color": "3"
+    },
+    {
+      "id": "e25",
+      "fromNode": "s11",
+      "fromSide": "left",
+      "toNode": "r13",
+      "toSide": "right",
+      "label": "Done this before?",
+      "color": "3"
+    },
+    {
+      "id": "e26",
+      "fromNode": "s11",
+      "fromSide": "right",
+      "toNode": "r14",
+      "toSide": "left",
+      "label": "Ask my partner",
+      "color": "3"
+    },
+    {
+      "id": "e27",
+      "fromNode": "r2",
+      "fromSide": "right",
+      "toNode": "exit",
+      "toSide": "left",
+      "label": "Firm no",
+      "color": "1"
+    },
+    {
+      "id": "e28",
+      "fromNode": "s12",
+      "fromSide": "bottom",
+      "toNode": "log",
+      "toSide": "top",
+      "color": "6"
+    },
+    {
+      "id": "he0",
+      "fromNode": "h0",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he1",
+      "fromNode": "h1",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he2",
+      "fromNode": "h2",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he3",
+      "fromNode": "h3",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he4",
+      "fromNode": "h4",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he5",
+      "fromNode": "h5",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he6",
+      "fromNode": "h6",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he7",
+      "fromNode": "h7",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he8",
+      "fromNode": "h8",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he9",
+      "fromNode": "h9",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he10",
+      "fromNode": "h10",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "he11",
+      "fromNode": "h11",
+      "fromSide": "right",
+      "toNode": "hub",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "hubs1",
+      "fromNode": "hub",
+      "fromSide": "right",
+      "toNode": "s1",
+      "toSide": "left",
+      "label": "They're hiring",
+      "color": "3"
+    },
+    {
+      "id": "ob_te",
+      "fromNode": "log",
+      "fromSide": "bottom",
+      "toNode": "ob_t",
+      "toSide": "top",
+      "color": "1"
+    },
+    {
+      "id": "obe0",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob0",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe1",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob1",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe2",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob2",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe3",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob3",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe4",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob4",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe5",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob5",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe6",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob6",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe7",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob7",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe8",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob8",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe9",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob9",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe10",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob10",
+      "toSide": "top",
+      "color": "3"
+    },
+    {
+      "id": "obe11",
+      "fromNode": "ob_t",
+      "fromSide": "bottom",
+      "toNode": "ob11",
+      "toSide": "top",
+      "color": "3"
+    }
+  ]
 }
