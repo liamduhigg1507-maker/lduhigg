@@ -29,6 +29,8 @@ sections whenever something changes.
   is the pain.
 - **DECISION 2026-12-12: no AI receptionist focus.** Sell quotes only: quote
   follow-ups first, quoting agent as the upsell. Call Cover is parked.
+- **Jensen is Liam's CO-FOUNDER (Liam, 2026-12-12), not a contractor: no per-meeting
+  pay. Split/ownership still to be agreed in writing.**
 - **Roles (latest, 2026-12-12): Jensen cold-calls and books; Axel runs the 15-min
   meetings and closes.** Drive packs with worked example call/meeting: "Jensen's
   pack: cold calls (quote follow-ups)" (pay suggested $100/held meeting, unconfirmed)
@@ -56,7 +58,7 @@ sections whenever something changes.
   Both forms' confirmation messages now show their Stripe link (Liam did it). Scripts updated
   with the links for future runs. Delete the test response in the quoting sign-ups sheet.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
-  (quotes)" 1m-Sy6XgTMDRltvnojMkChSe-0mpLtr62yRWLHEx371s (keeps Liam's own edits: own
+  (quotes)" 1ffP14V2nIhpz8RYUIL4BTflCGoWf12IwfHnOpscpdu4 (co-founder version) (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"
   1vJ9B9qlxAPWu91QvZl8Z7pcFJ9enew5aEIqkD4PVfRk (both prices filled in). Previous
   versions renamed "OLD - ...". Drive connector can't edit doc text, so updates = new doc
