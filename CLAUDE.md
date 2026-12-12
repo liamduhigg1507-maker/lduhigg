@@ -18,8 +18,19 @@ sections whenever something changes.
   customer-facing AI later. Zack's US prices: $10–20k build + $1–2k/month.
   Suggested AU starting prices (not confirmed): audit $500–1,500, build $3–8k,
   $300–1,000/month.
-- **Jensen** cold-calls for Liam. Script in chat 2026-12-12; should be rewritten to
-  book audits. Pay, targets and niche still to confirm.
+- **Call Cover** (Liam's live product): AI receptionist for trades. Answers missed
+  calls 24/7, books into Google Calendar, takes messages, puts urgent calls through.
+  **$100 setup + $290 every four weeks, no lock-in, 14 days notice, no GST.** Demo
+  artifact: claude.ai/artifact/DtUPQ38tB5TN8YQaEP1Mch. Drive has "Call Cover - Call
+  Tracker v2" (the tracker to use, ~45 Shire leads), sign-up Google Forms, Stripe
+  steps (emailed 2026-12-11). Two ElevenLabs "Dave" practice agents for callers.
+- **Plan (2026-12-12):** lead with Call Cover (easy yes), upsell an AI audit then
+  quoting agent / knowledge base to happy clients or owners who say quoting/admin
+  is the pain.
+- **Team:** Axel books meetings ($100 per held meeting; "Axel Starter Pack" emailed
+  2026-12-11). Jensen runs meetings and also cold-calls. Drive docs made 2026-12-12:
+  "Jensen's starter pack: Call Cover + AI audits" (pay still blank) and "AI audit
+  call sheet (for Liam)".
 - **Demo page:** `ai-demos/index.html`, published as artifact "AI systems for trades
   businesses" (slug 48aaf76d-7f1d-452f-be94-a84ef4172f7c). Made-up Kestrel Plumbing;
   quoting agent, knowledge base chat, audit calculator. Uses Claude in-page with a
