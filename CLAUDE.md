@@ -67,7 +67,7 @@ sections whenever something changes.
   1BSd-81iVL03S3J3nfUxzFBYxFqXlHiSs7HRbHGhbxH8. Live sign-up forms: quote follow-ups
   1MqB8K5mWz-eFSLyB0TN-UVm1lJvEr_ajxnxEnCFl0Jo, quoting agent
   1bFTaQGTQnhqkpQvhv3uU5Iop0fbj_YK5xVmRk6Bz068 (older duplicates 1qcKthol... and 19AuPyil...
-  can be deleted).
+  can be deleted). "L Duhigg prices" doc 1Y5tAAM35_RLo2HZT7VBfmEntfHigDqFT21a8w5DqVGU.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1ffP14V2nIhpz8RYUIL4BTflCGoWf12IwfHnOpscpdu4 (co-founder version) (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"
