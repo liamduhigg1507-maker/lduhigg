@@ -1,0 +1,137 @@
+/**
+ * Quote follow-up automation (Google Sheets + Apps Script).
+ * Chases unanswered quotes by email (and optionally SMS via ClickSend)
+ * on day 2, 7 and 14, from the tradie's own name. Stops when the customer
+ * replies by email or the status is changed from "Open".
+ *
+ * Sheet columns (row 1 = headers, exactly in this order):
+ * A Customer | B Phone | C Email | D Job | E Amount | F Quote sent (date)
+ * G Status (Open / Won / Lost / Replied / Stop) | H Follow-up 1 | I Follow-up 2
+ * J Follow-up 3 | K Notes
+ */
+
+// ---- Edit these for each client ----
+const CONFIG = {
+  tradieName: 'Dave',
+  businessName: 'Kestrel Plumbing',
+  sheetName: 'Quotes',
+  runHour: 9,                 // daily run, in the spreadsheet's time zone
+  steps: [
+    { day: 2,  subject: 'Your quote from {business}',
+      text: "Hi {first}, it's {name} from {business}. Just checking you got the quote for the {job}. Happy to answer any questions." },
+    { day: 7,  subject: 'Still keen on the {job}?',
+      text: "Hi {first}, {name} here. Still keen to get the {job} sorted? We can usually fit you in within the week. Just reply YES and I'll lock in a time." },
+    { day: 14, subject: 'Last check-in about your quote',
+      text: "Hi {first}, last one from me about the {job} quote. If now's not the right time, no worries at all. Just reply if you'd like to go ahead." }
+  ],
+  // SMS is optional. To turn it on, set useSms to true and add two Script
+  // Properties (Project Settings > Script Properties): CLICKSEND_USER and
+  // CLICKSEND_KEY. Never paste the key into this file.
+  useSms: false,
+  smsFrom: ''                 // optional sender name/number allowed by ClickSend
+};
+// ------------------------------------
+
+const COL = { customer: 0, phone: 1, email: 2, job: 3, amount: 4, sent: 5, status: 6, fu1: 7, notes: 10 };
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Quote follow-ups')
+    .addItem('Run now', 'runFollowUps')
+    .addItem('Turn on daily run', 'turnOnDaily')
+    .addItem('Turn off daily run', 'turnOffDaily')
+    .addToUi();
+}
+
+function turnOnDaily() {
+  turnOffDaily();
+  ScriptApp.newTrigger('runFollowUps').timeBased().everyDays(1).atHour(CONFIG.runHour).create();
+  SpreadsheetApp.getActive().toast('Daily follow-ups are on (around ' + CONFIG.runHour + ':00).');
+}
+
+function turnOffDaily() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'runFollowUps')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+}
+
+function runFollowUps() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.sheetName);
+  if (!sheet) throw new Error('No sheet called "' + CONFIG.sheetName + '".');
+  const last = sheet.getLastRow();
+  if (last < 2) return;
+  const range = sheet.getRange(2, 1, last - 1, 11);
+  const rows = range.getValues();
+  const today = startOfDay(new Date());
+  let sent = 0;
+
+  rows.forEach((r, i) => {
+    const rowNum = i + 2;
+    const status = String(r[COL.status] || '').trim().toLowerCase();
+    if (status !== 'open') return;
+    const sentDate = r[COL.sent] instanceof Date ? startOfDay(r[COL.sent]) : null;
+    if (!sentDate) return;
+
+    const email = String(r[COL.email] || '').trim();
+    if (email && customerReplied(email, sentDate)) {
+      sheet.getRange(rowNum, COL.status + 1).setValue('Replied');
+      appendNote(sheet, rowNum, r[COL.notes], 'Customer replied by email ' + fmt(today) + '. Follow-ups stopped.');
+      return;
+    }
+
+    const age = Math.round((today - sentDate) / 86400000);
+    // Send only the next unsent step that is due (one message per run per customer).
+    for (let s = 0; s < CONFIG.steps.length; s++) {
+      const doneCell = r[COL.fu1 + s];
+      if (doneCell) continue;
+      const step = CONFIG.steps[s];
+      if (age < step.day) break;
+      const msg = fill(step.text, r);
+      const channels = [];
+      if (email) { GmailApp.sendEmail(email, fill(step.subject, r), msg, { name: CONFIG.tradieName + ' at ' + CONFIG.businessName }); channels.push('email'); }
+      if (CONFIG.useSms && r[COL.phone]) { if (sendSms(String(r[COL.phone]), msg)) channels.push('SMS'); }
+      if (channels.length) {
+        sheet.getRange(rowNum, COL.fu1 + s + 1).setValue(fmt(today) + ' (' + channels.join(' + ') + ')');
+        sent++;
+      } else {
+        appendNote(sheet, rowNum, r[COL.notes], 'No email or phone to follow up.');
+      }
+      break;
+    }
+  });
+  SpreadsheetApp.getActive().toast(sent + ' follow-up' + (sent === 1 ? '' : 's') + ' sent.');
+}
+
+function customerReplied(email, sinceDate) {
+  const q = 'from:' + email + ' after:' + Utilities.formatDate(sinceDate, Session.getScriptTimeZone(), 'yyyy/MM/dd');
+  return GmailApp.search(q, 0, 1).length > 0;
+}
+
+function sendSms(phone, body) {
+  const props = PropertiesService.getScriptProperties();
+  const user = props.getProperty('CLICKSEND_USER'), key = props.getProperty('CLICKSEND_KEY');
+  if (!user || !key) return false;
+  let to = phone.replace(/[^\d+]/g, '');
+  if (to.startsWith('0')) to = '+61' + to.slice(1);   // Australian numbers
+  const msg = { to: to, body: body, source: 'sheets' };
+  if (CONFIG.smsFrom) msg.from = CONFIG.smsFrom;
+  const res = UrlFetchApp.fetch('https://rest.clicksend.com/v3/sms/send', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Basic ' + Utilities.base64Encode(user + ':' + key) },
+    payload: JSON.stringify({ messages: [msg] })
+  });
+  return res.getResponseCode() === 200;
+}
+
+function fill(t, r) {
+  const first = String(r[COL.customer] || '').trim().split(/\s+/)[0] || 'there';
+  return t.replace(/\{first\}/g, first)
+          .replace(/\{name\}/g, CONFIG.tradieName)
+          .replace(/\{business\}/g, CONFIG.businessName)
+          .replace(/\{job\}/g, String(r[COL.job] || 'job').trim().toLowerCase());
+}
+
+function appendNote(sheet, rowNum, old, add) {
+  sheet.getRange(rowNum, COL.notes + 1).setValue(old ? old + ' | ' + add : add);
+}
+function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+function fmt(d) { return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
