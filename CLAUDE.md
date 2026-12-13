@@ -121,6 +121,15 @@ sections whenever something changes.
   `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
 
+## Liam's to-do (as of 2026-12-13)
+
+- [ ] Share Call Tracker v2 with Jensen + Axel (editor, by email) and the demo artifact with Axel
+- [ ] Agree co-founder split with Jensen in writing; decide Axel's pay
+- [ ] Delete duplicate forms (1qcKthol..., 19AuPyil...) + test responses; test both form links
+- [ ] Laptop: install meeting reminders (updated script, add Calendar API service, teamEmails)
+- [ ] Laptop: quoting agent demo sheet (needs API key credit; or ask for free Gemini version)
+- [ ] Before first client: ClickSend for SMS (optional), accountant/lawyer look at terms
+
 ## Status (update this)
 
 - [x] One-page business site built and merged to `main`
