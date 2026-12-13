@@ -18,13 +18,17 @@
  *
  * One-time setup (laptop, about 5 minutes):
  *  - Paste this file into the sheet's Apps Script project next to Code.gs.
- *  - Project Settings > Script Properties > add ANTHROPIC_API_KEY (from
- *    console.anthropic.com). Never paste the key into this file.
+ *  - Project Settings > Script Properties > add the key for your provider:
+ *      GEMINI_API_KEY    (FREE, from aistudio.google.com/api-keys) when provider is 'gemini'
+ *      ANTHROPIC_API_KEY (paid, from console.anthropic.com) when provider is 'claude'
+ *    Never paste a key into this file.
  *  - Run setupQuotingAgent once and allow the permissions.
  *  - Fill in the "Price list" and "Quote settings" tabs.
  */
 
 const QA = {
+  provider: 'gemini',          // 'gemini' = FREE (testing/demo). 'claude' = paid, best quality, use for paying clients
+  geminiModels: ['gemini-3.8-flash', 'gemini-3.5-flash-lite'],  // tries the second if the first fails
   model: 'claude-opus-5-5',
   effort: 'low',               // 'medium' = more careful, but slower
   priceSheet: 'Price list',
@@ -126,7 +130,7 @@ function setupQuotingAgent() {
 
   const msg = 'Quoting agent is set up.\n\nForm for your phone (bookmark it):\n' + form.getPublishedUrl() +
     '\n\nEdit the form:\n' + form.getEditUrl() + '\n\nSheet:\n' + ss.getUrl() +
-    '\n\nNext: fill in the Price list and Quote settings tabs, and add ANTHROPIC_API_KEY in Script Properties.';
+    '\n\nNext: fill in the Price list and Quote settings tabs, and add GEMINI_API_KEY (free) or ANTHROPIC_API_KEY in Script Properties.';
   Logger.log(msg);
   MailApp.sendEmail(setting_('Owner email (gets the drafts)') || Session.getActiveUser().getEmail(),
     'Quoting agent links', msg);
@@ -211,9 +215,6 @@ function draftQuote_(req) {
 }
 
 function askClaudeForQuote_(req, prices) {
-  const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
-  if (!key) throw new Error('Add ANTHROPIC_API_KEY in Project Settings > Script Properties.');
-
   const itemNames = prices.map(p => p.item);
   const schema = {
     type: 'object',
@@ -258,6 +259,18 @@ function askClaudeForQuote_(req, prices) {
     (req.address ? '\nAddress/suburb: ' + req.address : '') +
     (req.urgency ? '\nUrgency: ' + req.urgency : '');
 
+  const text = QA.provider === 'gemini' ? callGemini_(system, user, schema) : callClaude_(system, user, schema);
+  let out;
+  try { out = JSON.parse(text); } catch (e) { throw new Error('Could not read the AI answer.'); }
+  if (!out || typeof out !== 'object') throw new Error('Could not read the AI answer.');
+  out.lines = (out.lines || []).filter(l => itemNames.indexOf(l.item) !== -1 && Number(l.qty) > 0);
+  out.extras = out.extras || []; out.assumptions = out.assumptions || []; out.questions = out.questions || [];
+  return out;
+}
+
+function callClaude_(system, user, schema) {
+  const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
+  if (!key) throw new Error('Add ANTHROPIC_API_KEY in Project Settings > Script Properties.');
   const body = {
     model: QA.model,
     max_tokens: 8000,
@@ -266,7 +279,6 @@ function askClaudeForQuote_(req, prices) {
     output_config: { effort: QA.effort, format: { type: 'json_schema', schema: schema } },
     messages: [{ role: 'user', content: user }]
   };
-
   const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post',
     contentType: 'application/json',
@@ -278,19 +290,53 @@ function askClaudeForQuote_(req, prices) {
     payload: JSON.stringify(body),
     muteHttpExceptions: true
   });
-
   const code = res.getResponseCode();
   const data = JSON.parse(res.getContentText() || '{}');
   if (code !== 200) throw new Error('Claude API error ' + code + ': ' + ((data.error && data.error.message) || res.getContentText()));
   if (data.stop_reason === 'refusal') throw new Error('Claude declined this request.');
   if (data.stop_reason === 'max_tokens') throw new Error('The answer was cut off. Try a shorter job description.');
+  return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+}
 
-  const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-  let out;
-  try { out = JSON.parse(text); } catch (e) { throw new Error('Could not read the AI answer.'); }
-  out.lines = (out.lines || []).filter(l => itemNames.indexOf(l.item) !== -1 && Number(l.qty) > 0);
-  out.extras = out.extras || []; out.assumptions = out.assumptions || []; out.questions = out.questions || [];
-  return out;
+// FREE option. Google Gemini free tier: fine for testing and demos. Google may use free-tier
+// prompts to improve its products, so use Claude (paid) for real customer jobs.
+// Not yet tested against the live Gemini API: if it errors, the error email says why.
+function callGemini_(system, user, schema) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!key) throw new Error('Add GEMINI_API_KEY in Project Settings > Script Properties (free key: aistudio.google.com/api-keys).');
+  // Keep the schema in the prompt so the shape is right even if the API ignores a schema field.
+  const prompt = system + '\n\nReply with ONLY a JSON object (no markdown) matching this JSON schema:\n' +
+    JSON.stringify(schema) + '\n\n' + user;
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8000 }
+  };
+  const errors = [];
+  for (let i = 0; i < QA.geminiModels.length; i++) {
+    const model = QA.geminiModels[i];
+    const res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-goog-api-key': key },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+    const code = res.getResponseCode();
+    let data = {};
+    try { data = JSON.parse(res.getContentText() || '{}'); } catch (e) { /* keep {} */ }
+    if (code === 200) {
+      const cand = (data.candidates || [])[0];
+      const parts = (cand && cand.content && cand.content.parts) || [];
+      const text = parts.map(p => p.text || '').join('').trim()
+        .replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+      if (text) return text;
+      errors.push(model + ': empty answer' + (cand && cand.finishReason ? ' (' + cand.finishReason + ')' : ''));
+    } else {
+      errors.push(model + ' ' + code + ': ' + ((data.error && data.error.message) || res.getContentText()).slice(0, 200));
+      if (code === 400 || code === 401 || code === 403) break;  // bad request or key: backup model won't help
+    }
+  }
+  throw new Error('Gemini failed. ' + errors.join(' | '));
 }
 
 // Prices and totals are worked out here, from the sheet, not by the AI.

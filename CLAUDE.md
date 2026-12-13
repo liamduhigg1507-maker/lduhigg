@@ -54,6 +54,7 @@ sections whenever something changes.
   emailed to Liam (he still has to get an API key, paste scripts, run setupQuotingAgent). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
   included, month to month, 14 days notice.** Sign-up form script:
   `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
+- **Free Gemini version (2026-12-13):** `QuotingAgent.gs` now has `QA.provider` = 'gemini' (free, key `GEMINI_API_KEY` from aistudio.google.com/api-keys, tries gemini-3.8-flash then gemini-3.5-flash-lite) or 'claude' (paid). Mock-tested only; Gemini API shape NOT verified live. Free tier: Google may use prompts to improve products, so use Claude for paying clients.
 - **Stripe payment links DONE 2026-12-12 (live, no GST):**
   Quoting agent $2,500 setup + $400/month: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09
   Quote follow-ups $500 setup + $200/month: https://buy.stripe.com/28E28t2nrch4cSa3W18IU0a
