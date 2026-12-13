@@ -56,6 +56,15 @@ function turnOffDaily() {
 }
 
 function runFollowUps() {
+  try {
+    return runFollowUps_();
+  } catch (err) {
+    alertOwner_('Quote follow-ups (daily run)', err);
+    throw err;
+  }
+}
+
+function runFollowUps_() {
   const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.sheetName);
   if (!sheet) throw new Error('No sheet called "' + CONFIG.sheetName + '".');
   const last = sheet.getLastRow();
@@ -136,3 +145,22 @@ function appendNote(sheet, rowNum, old, add) {
 }
 function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
 function fmt(d) { return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+
+// ---------- error alerts ----------
+// If something fails, email the owner of this script (at most once an hour per problem).
+function alertOwner_(where, err) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const key = 'lastAlert_' + where;
+    const last = Number(props.getProperty(key) || 0);
+    if (Date.now() - last < 3600 * 1000) return;
+    props.setProperty(key, String(Date.now()));
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+      'PROBLEM: ' + where + ' failed',
+      'Something went wrong in "' + where + '".\n\nError: ' + (err && err.message ? err.message : err) +
+      '\n\nWhat to try:\n- Open the Apps Script project > Executions to see the details.\n' +
+      '- If it says authorization, run the function once by hand and click Allow.\n' +
+      '- If it mentions the API key or credit, check console.anthropic.com.\n' +
+      '- Otherwise screenshot this email and send it to Claude.');
+  } catch (e) { /* never let the alert itself crash */ }
+}

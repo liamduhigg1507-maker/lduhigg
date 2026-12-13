@@ -63,6 +63,15 @@ function turnOffReminders() {
 // ---------- main ----------
 
 function sendMeetingReminders() {
+  try {
+    return sendMeetingReminders_();
+  } catch (err) {
+    alertOwner_('Meeting reminders', err);
+    throw err;
+  }
+}
+
+function sendMeetingReminders_() {
   const cal = RCONFIG.calendarId === 'primary'
     ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(RCONFIG.calendarId);
   if (!cal) throw new Error('Calendar not found: ' + RCONFIG.calendarId);
@@ -159,4 +168,23 @@ function sendReminderSms_(phone, body) {
     headers: { Authorization: 'Basic ' + Utilities.base64Encode(user + ':' + key) },
     payload: JSON.stringify({ messages: [msg] }), muteHttpExceptions: true
   });
+}
+
+// ---------- error alerts ----------
+// If something fails, email the owner of this script (at most once an hour per problem).
+function alertOwner_(where, err) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const key = 'lastAlert_' + where;
+    const last = Number(props.getProperty(key) || 0);
+    if (Date.now() - last < 3600 * 1000) return;
+    props.setProperty(key, String(Date.now()));
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+      'PROBLEM: ' + where + ' failed',
+      'Something went wrong in "' + where + '".\n\nError: ' + (err && err.message ? err.message : err) +
+      '\n\nWhat to try:\n- Open the Apps Script project > Executions to see the details.\n' +
+      '- If it says authorization, run the function once by hand and click Allow.\n' +
+      '- If it mentions the API key or credit, check console.anthropic.com.\n' +
+      '- Otherwise screenshot this email and send it to Claude.');
+  } catch (e) { /* never let the alert itself crash */ }
 }

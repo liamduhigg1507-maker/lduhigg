@@ -73,6 +73,8 @@ sections whenever something changes.
   3h, 1h and 10 min before (email; SMS optional via ClickSend). Client = first guest not in
   teamEmails; description lines "Name:" and "Phone:". Mock-tested. Emailed to Liam; he must
   paste it, add Jensen/Axel emails to teamEmails, run turnOnReminders.
+- **Error alerts added 2026-12-13** to Code.gs, QuotingAgent.gs, MeetingReminders.gs: any
+  failure emails the script owner 'PROBLEM: ...' (max once an hour). Updated scripts emailed.
 - **Current staff docs (2026-12-12, v with quoting agent):** "Jensen's pack: cold calls
   (quotes)" 1ffP14V2nIhpz8RYUIL4BTflCGoWf12IwfHnOpscpdu4 (co-founder version) (keeps Liam's own edits: own
   script, price note) and "Axel's pack: running meetings (quotes)"

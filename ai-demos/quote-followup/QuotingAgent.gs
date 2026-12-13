@@ -360,6 +360,17 @@ function buildQuoteDoc_(req, ai, q) {
 // ---------- sending ----------
 
 function sendQuote_(sheet, row) {
+  try {
+    return sendQuoteInner_(sheet, row);
+  } catch (err) {
+    alertOwner_('Sending an approved quote', err);
+    sheet.getRange(row, 7).setValue('Approved');
+    sheet.getRange(row, 11).setValue(String(sheet.getRange(row, 11).getValue()) + ' | SEND FAILED: ' + err.message);
+    throw err;
+  }
+}
+
+function sendQuoteInner_(sheet, row) {
   const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
   const name = String(r[0]), email = String(r[2]).trim(), job = String(r[3]), notes = String(r[10] || '');
   const m = notes.match(/document\/d\/([a-zA-Z0-9_-]+)/);
@@ -406,3 +417,22 @@ function folder_() {
 
 function round2_(n) { return Math.round(n * 100) / 100; }
 function money_(n) { return Number(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+// ---------- error alerts ----------
+// If something fails, email the owner of this script (at most once an hour per problem).
+function alertOwner_(where, err) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const key = 'lastAlert_' + where;
+    const last = Number(props.getProperty(key) || 0);
+    if (Date.now() - last < 3600 * 1000) return;
+    props.setProperty(key, String(Date.now()));
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+      'PROBLEM: ' + where + ' failed',
+      'Something went wrong in "' + where + '".\n\nError: ' + (err && err.message ? err.message : err) +
+      '\n\nWhat to try:\n- Open the Apps Script project > Executions to see the details.\n' +
+      '- If it says authorization, run the function once by hand and click Allow.\n' +
+      '- If it mentions the API key or credit, check console.anthropic.com.\n' +
+      '- Otherwise screenshot this email and send it to Claude.');
+  } catch (e) { /* never let the alert itself crash */ }
+}
