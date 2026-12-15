@@ -28,7 +28,9 @@ sections whenever something changes.
   Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
   network error before the network change; check again in a new session.
 - 2026-12-15: **Apollo.io connected** (200 lead credits, 160 direct-dial credits,
-  0 export credits; cycle resets on the 15th). Also live that day: ElevenLabs,
+  0 export credits; cycle resets on the 15th). It's the **Free plan**: people
+  search and the Apollo AI agent are blocked (need a paid plan), so it can't
+  find new leads yet. Also live that day: ElevenLabs,
   QuickBooks, Fathom, Wispr Flow. HubSpot, DocuSign and Zoom fail ("does not
   support dynamic client registration"). Canva, Notion, Square, Wix, Xero, MYOB,
   Slack, etc. need signing in via claude.ai connector settings.
@@ -52,6 +54,9 @@ sections whenever something changes.
 - [ ] Contact form on the site
 - [ ] Stripe payment link for deposits
 - [ ] Prospect list of local businesses with no website + walk-in pitch
+- [ ] Phone leads for the quoting agent (Sydney trades owners). Apollo Free can't
+  search; needs a paid Apollo plan, or build the list from Google Maps instead.
+  Quoting agent docs/forms live in Google Drive ("Quoting agent: ...").
 
 ## Decisions and ideas so far
 
