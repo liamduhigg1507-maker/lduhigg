@@ -54,6 +54,7 @@ sections whenever something changes.
   emailed to Liam (he still has to get an API key, paste scripts, run setupQuotingAgent). **Quoting agent price (Liam, 2026-12-12): $2,500 setup + $400/month, follow-ups
   included, month to month, 14 days notice.** Sign-up form script:
   `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
+- **2026-12-15: no-show step added.** New docs (old renamed OLD): "Axel's pack ... v2 - with no-show steps" 1sFe90UUwPgCaRxa2YklNXlsls2uyYTYe1wMoAzWYF_U and "Sales kit: START HERE v2" 1IzGLmyRgvaNVlNckgrDSQ3JJ-m3C_bjiFzpP4_WvUhU (both view-by-link). Liam already emailed Jensen/Axel the earlier links, so they need these two new links.
 - **Free Gemini version (2026-12-13):** `QuotingAgent.gs` now has `QA.provider` = 'gemini' (free, key `GEMINI_API_KEY` from aistudio.google.com/api-keys, tries gemini-3.8-flash then gemini-3.5-flash-lite) or 'claude' (paid). Mock-tested only; Gemini API shape NOT verified live. Free tier: Google may use prompts to improve products, so use Claude for paying clients.
 - **Stripe payment links DONE 2026-12-12 (live, no GST):**
   Quoting agent $2,500 setup + $400/month: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09
@@ -126,6 +127,7 @@ sections whenever something changes.
 
 ## Liam's to-do (as of 2026-12-13)
 
+- [x] Jensen + Axel already emailed their docs (Liam, 2026-12-15); send them the two v2 links
 - [ ] Share Call Tracker v2 with Jensen + Axel (editor, by email) and the demo artifact with Axel
 - [ ] Agree co-founder split with Jensen in writing; decide Axel's pay
 - [ ] Delete duplicate forms (1qcKthol..., 19AuPyil...) + test responses; test both form links
