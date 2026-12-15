@@ -34,6 +34,12 @@ sections whenever something changes.
 - `index.html`: the L Duhigg one-page site. Single file, no build step.
   Fonts: Bricolage Grotesque (display) + Figtree (body). Colours: harbour teal
   `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
+- `prospector/`: **Fieldline**, a B2B people-search / prospecting app (Next.js 15 + Prisma + Postgres),
+  built 2026-12-15 from a brief modelled on Apollo's People Search workflow (original design, synthetic
+  demo data only). See `prospector/README.md` to run it. Demo login demo@fieldline.example / demo1234.
+  Apollo API provider is wired in but untested (needs APOLLO_API_KEY in `prospector/.env`).
+- `.claude/skills/reverse-engineer-anything/`: the REA skill from github.com/morluto/rea (MIT). It is
+  instructions only; its tools need the `rea-agents` MCP server, which isn't set up.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
 
 ## Status (update this)
@@ -47,6 +53,7 @@ sections whenever something changes.
 - [ ] Contact form on the site
 - [ ] Stripe payment link for deposits
 - [ ] Prospect list of local businesses with no website + walk-in pitch
+- [x] Fieldline prospecting app built on branch `claude/inspiring-galileo-8ee0rs` (not merged yet)
 
 ## Decisions and ideas so far
 
