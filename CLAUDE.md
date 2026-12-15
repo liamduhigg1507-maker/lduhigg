@@ -10,10 +10,7 @@ sections whenever something changes.
 - **Business name:** L Duhigg (rebranded from "LX Website Design").
 - **ABN:** 59753894010
 - **Contact on the site:** liamduhigg@gmail.com · 0483 865 270
-- **What it sells:** websites for local Sydney businesses that don't have one yet:
-  cafés, restaurants, takeaway, bakeries, trades, salons, barbers, retail, clinics.
-- **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
-  an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
+- **What it sells:** not confirmed. Don't assume. Ask Liam before targeting leads or writing quotes.
 
 ## How Liam works
 
