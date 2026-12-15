@@ -1,64 +1,67 @@
 # CLAUDE.md
 
-Read this first. It's the running memory for Liam's website business, so a new
-session doesn't have to start from zero. Update the "Status" and "Decisions"
-sections whenever something changes.
+Read this first. It's the running memory for Liam's business, so a new session
+doesn't have to start from zero. Update the "Status" and "Decisions" sections
+whenever something changes.
 
 ## Who and what
 
 - **Owner:** Liam Duhigg, sole trader, based in Sydney's south (NSW, Australia).
-- **Business name:** L Duhigg (rebranded from "LX Website Design").
+- **Business name:** L Duhigg
 - **ABN:** 59753894010
-- **Contact on the site:** liamduhigg@gmail.com · 0483 865 270
-- **What it sells:** not confirmed. Don't assume. Ask Liam before targeting leads or writing quotes.
+- **Contact:** liamduhigg@gmail.com · 0483 865 270
+- **What it sells:** AI systems for trades businesses (not websites). Per the
+  "Mute tab" session (session_019HFtFZX99hnsHjbuAmjf8Q, 2026-12-15):
+  - Quote follow-ups: $500 setup + $200/month. This is the lead offer.
+  - Quoting agent: $2,500 setup + $400/month.
+- **Who it targets:** owner-run trades with big, slow quotes ($3k–$50k) that go
+  quiet and need chasing. Best-fit niches, in order: bathroom/kitchen renovators,
+  landscapers and landscape designers, pool builders, fencing/decking/pergola
+  builders, concreters/pavers. Skip plumbers, electricians and HVAC (ServiceM8 and
+  Sophiie AI already target them). Area: the Sutherland Shire / Sydney south.
+- **Competitors:** Sophiie AI (from $99/month) and ServiceM8 (from $29/month,
+  AI quoting included). Liam is dearer, so he wins on "done for you", not price.
+- **Calling:** Jensen and Axel dial the leads, tracked in "Call Tracker v2".
+  Their emails aren't recorded here yet. Don't share lead lists by open link.
 
 ## How Liam works
 
 - Usually on his phone (iOS app), sometimes on a laptop. Messages are short. Ask
   at most one clear question, and otherwise just get on with it.
-- Writes in plain Australian English. Site copy uses en-AU spelling.
+- Writes in plain Australian English.
 - Cloud sessions have no memory between chats. This file is the memory.
+- Never assume what he sells or who to target. Check this file or the session above.
 - Cloud network: the Default environment was switched to **unrestricted** on
-  2026-11-07, so Instagram and 21st.dev are reachable. Instagram reels still often
-  hit a login wall, so ask for screenshots or the caption when a fetch fails.
-- Connectors that worked on 2026-11-07: GitHub, Stripe, Gmail, Google Calendar,
-  Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
-  network error before the network change; check again in a new session.
+  2026-11-07. Instagram reels often hit a login wall, so ask for screenshots or
+  the caption when a fetch fails.
+- Connectors seen working: GitHub, Stripe, Gmail, Google Calendar, Google Drive,
+  Shopify, Apollo.io. The Apollo account is on the Free plan (200 credits, no
+  natural-language search), so Apollo can't build lead lists yet.
 - No laptop folders shared via Remote Control yet.
 
 ## The repo
 
-- `index.html`: the L Duhigg one-page site. Single file, no build step.
-  Fonts: Bricolage Grotesque (display) + Figtree (body). Colours: harbour teal
-  `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
-- `prospector/`: **Fieldline**, a B2B people-search / prospecting app (Next.js 15 + Prisma + Postgres),
-  built 2026-12-15 from a brief modelled on Apollo's People Search workflow (original design, synthetic
-  demo data only). See `prospector/README.md` to run it. Demo login demo@fieldline.example / demo1234.
-  Apollo API provider is wired in but untested (needs APOLLO_API_KEY in `prospector/.env`).
-- `.claude/skills/reverse-engineer-anything/`: the REA skill from github.com/morluto/rea (MIT). It is
-  instructions only; its tools need the `rea-agents` MCP server, which isn't set up.
+- `index.html`: an old one-page site for the business (written for a website
+  offer that no longer applies). Single file, no build step.
+- `prospector/`: **Fieldline**, a B2B people-search / prospecting app (Next.js 15 +
+  Prisma + Postgres), built 2026-12-15 with synthetic demo data only. See
+  `prospector/README.md`. Demo login demo@fieldline.example / demo1234. The
+  Apollo provider is wired in but untested (needs APOLLO_API_KEY).
+- `leads/`: lead CSVs scraped from the public In The Suburbs directory. Names,
+  addresses and phone numbers come from the directory and are unchecked.
+- `.claude/skills/reverse-engineer-anything/`: the REA skill (MIT). Instructions
+  only; its tools need the `rea-agents` MCP server, which isn't set up.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
 
 ## Status (update this)
 
-- [x] One-page business site built and merged to `main`
-- [ ] Site live online (GitHub Pages: Settings → Pages → deploy from `main`)
-- [ ] Domain bought (e.g. lduhigg.com.au; .com.au needs the ABN)
-- [ ] Google Business Profile for L Duhigg ("Website designer")
-- [ ] Real prices on the site ("starting from")
-- [ ] 2–3 demo sites for made-up businesses (café, tradie, barber) to show prospects
-- [ ] Contact form on the site
-- [ ] Stripe payment link for deposits
-- [ ] Prospect list of local businesses with no website + walk-in pitch
 - [x] Fieldline prospecting app built on branch `claude/inspiring-galileo-8ee0rs` (not merged yet)
+- [ ] Lead list for the target niches (renovators, landscapers, pool, fencing, concreters)
+- [ ] Get Jensen's and Axel's emails, then send them the list in Call Tracker v2 format
+- [ ] Apollo paid plan, only if Liam wants Apollo searches
 
 ## Decisions and ideas so far
 
-- Liam likes design inspiration from Instagram (e.g. @buildingwiththane). Tools
-  it pointed to: **21st.dev** (component library, free to browse), **SiteReel.ai**
-  (website prompts, "Copy prompt" and paste into chat). Manus.im is paid and
-  isn't needed because Claude Code already covers tasks, skills, plugins, schedules, and projects.
-- Suggested design plugins to install: `frontend-design` (Anthropic), Website
-  Design (UXKIN), audit-suite. Check with ListPlugins whether they're installed.
-- Suggested starting price range (not yet confirmed by Liam): about $800–1,500
-  per build, $30–60/month hosting and updates.
+- Don't pitch the quoting agent first; lead with quote follow-ups.
+- Earlier in this session the leads were wrongly built as "businesses with no
+  website" because of an outdated version of this file. Those are not the target.
