@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Call tracker for Sydney south trades leads: tick each business once called">
+<title>Call tracker – Sydney south trades</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c1c1a;--mut:#6b6a64;--line:#e4e2da;--acc:#1f6f4a;--accbg:#e3f1e9}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--card:#21211e;--ink:#eeede8;--mut:#9a988f;--line:#33322d;--acc:#5fcf94;--accbg:#1d3328}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--line);z-index:2}
+h1{font-size:18px;margin:0 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.count{font-weight:600;color:var(--acc)}.bar{height:6px;background:var(--line);border-radius:3px;flex:1;min-width:80px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+input[type=search],select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+input[type=search]{flex:1}
+.tabs{display:flex;gap:6px;margin-top:8px}.tabs button{flex:1;font:inherit;padding:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+ul{list-style:none;margin:0;padding:10px 14px 60px;display:grid;gap:8px}
+li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li.done{background:var(--accbg);border-color:var(--acc)}li.done .nm{text-decoration:line-through;opacity:.7}
+label.tk{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-6px 0 -6px -8px;cursor:pointer}
+label.tk input{width:26px;height:26px;accent-color:var(--acc)}
+.nm{font-weight:600}.meta{color:var(--mut);font-size:13px;margin-top:2px}
+a.ph{display:inline-block;margin-top:4px;color:var(--acc);font-weight:600;text-decoration:none}
+.when{font-size:12px;color:var(--mut)}
+#st{font-size:12px;color:var(--mut);padding:0 14px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+</style></head><body>
+<header>
+<h1>Call tracker</h1>
+<div class="row"><span class="count" id="cnt"></span><div class="bar"><i id="bar"></i></div></div>
+<div class="row" style="margin-top:8px"><input type="search" id="q" placeholder="Search name, suburb, phone"><select id="nf"><option value="">All types</option></select></div>
+<div class="tabs"><button data-t="all" class="on">All</button><button data-t="todo">To call</button><button data-t="done">Called</button></div>
+</header>
+<div id="st"></div>
+<ul id="list"></ul>
+<script>
+const LEADS=__LEADS__;
+const $=s=>document.querySelector(s);
+let called={},tab='all',saved=false,coll=null;
+const LS='calltracker-v1';
+try{called=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const nf=$('#nf');[...new Set(LEADS.map(l=>l.k))].forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k;nf.appendChild(o)});
+function fmt(t){const d=new Date(t);return d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),k=nf.value,ul=$('#list');
+  const n=LEADS.filter(l=>called[l.id]).length;
+  $('#cnt').textContent=n+' of '+LEADS.length+' called';$('#bar').style.width=(n/LEADS.length*100)+'%';
+  const rows=LEADS.filter(l=>(!k||l.k===k)&&(tab==='all'||(tab==='done')===!!called[l.id])&&(!q||(l.n+' '+l.s+' '+l.p+' '+l.k).toLowerCase().includes(q)));
+  ul.textContent='';
+  if(!rows.length){const e=document.createElement('div');e.className='empty';e.textContent=tab==='todo'?'Nothing left to call here.':'Nothing here yet.';ul.appendChild(e);return}
+  for(const l of rows){
+    const li=document.createElement('li');if(called[l.id])li.className='done';
+    const lb=document.createElement('label');lb.className='tk';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!called[l.id];
+    cb.addEventListener('change',()=>toggle(l.id,cb.checked));lb.appendChild(cb);
+    const d=document.createElement('div');
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=l.n;
+    const m=document.createElement('div');m.className='meta';m.textContent=l.k+' · '+l.s;
+    const a=document.createElement('a');a.className='ph';a.href='tel:'+l.p.replace(/[^\d+]/g,'');a.textContent=l.p;
+    d.append(nm,m,a);
+    if(called[l.id]){const w=document.createElement('div');w.className='when';w.textContent='Called '+fmt(called[l.id]);d.appendChild(w)}
+    li.append(lb,d);ul.appendChild(li);
+  }
+}
+async function toggle(id,on){
+  if(on)called[id]=Date.now();else delete called[id];
+  try{localStorage.setItem(LS,JSON.stringify(called))}catch(e){}
+  render();
+  if(coll){try{const ref=coll.doc(id);if(on)await ref.set({at:called[id]});else await ref.delete();}catch(e){$('#st').textContent='Could not save that tick to the cloud. It is kept on this device.'}}
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()}));
+$('#q').addEventListener('input',render);nf.addEventListener('change',render);
+render();
+(async()=>{
+  let db=null;try{db=await claude.use('db')}catch(e){}
+  if(!db){$('#st').textContent='Saved on this device only.';return}
+  coll=db.collection('called');
+  const timer=setTimeout(()=>{$('#st').textContent='Cloud save not reachable yet. Ticks are kept on this device.'},10000);
+  coll.onSnapshot(s=>{
+    if(s.metadata.fromCache&&!s.docs.length)return;
+    clearTimeout(timer);$('#st').textContent='';
+    const next={};s.docs.forEach(d=>{next[d.id]=d.data().at||Date.now()});
+    called=next;try{localStorage.setItem(LS,JSON.stringify(called))}catch(e){}
+    render();
+  },e=>{clearTimeout(timer);$('#st').textContent='Cloud save unavailable. Ticks are kept on this device.'});
+})();
+</script></body></html>

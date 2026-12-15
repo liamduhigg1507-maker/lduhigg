@@ -49,6 +49,7 @@ whenever something changes.
   Apollo provider is wired in but untested (needs APOLLO_API_KEY).
 - `leads/`: lead CSVs scraped from the public In The Suburbs directory. Names,
   addresses and phone numbers come from the directory and are unchecked.
+- `tracker/`: the call tracker page (tickbox per lead, built from the leads CSV by `build.py`). Published as a private artifact: https://claude.ai/artifact/BwNmwkoSve9rWSYZAGkX6q (ticks save to the artifact's database).
 - `.claude/skills/reverse-engineer-anything/`: the REA skill (MIT). Instructions
   only; its tools need the `rea-agents` MCP server, which isn't set up.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
