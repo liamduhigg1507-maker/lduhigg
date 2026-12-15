@@ -27,6 +27,11 @@ sections whenever something changes.
 - Connectors that worked on 2026-11-07: GitHub, Stripe, Gmail, Google Calendar,
   Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
   network error before the network change; check again in a new session.
+- 2026-12-15: **Apollo.io connected** (200 lead credits, 160 direct-dial credits,
+  0 export credits; cycle resets on the 15th). Also live that day: ElevenLabs,
+  QuickBooks, Fathom, Wispr Flow. HubSpot, DocuSign and Zoom fail ("does not
+  support dynamic client registration"). Canva, Notion, Square, Wix, Xero, MYOB,
+  Slack, etc. need signing in via claude.ai connector settings.
 - No laptop folders shared via Remote Control yet.
 
 ## The repo
