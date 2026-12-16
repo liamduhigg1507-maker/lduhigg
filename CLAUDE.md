@@ -55,6 +55,8 @@ sections whenever something changes.
   included, month to month, 14 days notice.** Sign-up form script:
   `ai-demos/quote-followup/QuotingSignupForm.gs` (run createQuotingSignupForm; emailed to Liam).
 - **2026-12-15: no-show step added.** New docs (old renamed OLD): "Axel's pack ... v2 - with no-show steps" 1sFe90UUwPgCaRxa2YklNXlsls2uyYTYe1wMoAzWYF_U and "Sales kit: START HERE v2" 1IzGLmyRgvaNVlNckgrDSQ3JJ-m3C_bjiFzpP4_WvUhU (both view-by-link). Liam already emailed Jensen/Axel the earlier links, so they need these two new links.
+- **Style (Liam, 2026-12-16): reply in SHORT sentences. Liam listens by voice and long answers are painful.**
+- **Niche + leads (2026-12-16):** target bathroom/kitchen renovators then landscapers in the Shire (plumbers/electricians crowded by ServiceM8/Sophiie). Apollo connected but Free plan blocks searching (paid ~US$49-65/mo). Starter lead list from public sources: Drive sheet 1Ht00RO9OSCjPmzOcjpPr9ea1YfvnLwUlL_BYgSuj9ro (23 businesses, most phones still blank). Name ideas (Toolwise, Benchly, Shireforge, Quietworks) parked; nothing checked on ASIC.
 - **Free Gemini version (2026-12-13):** `QuotingAgent.gs` now has `QA.provider` = 'gemini' (free, key `GEMINI_API_KEY` from aistudio.google.com/api-keys, tries gemini-3.8-flash then gemini-3.5-flash-lite) or 'claude' (paid). Mock-tested only; Gemini API shape NOT verified live. Free tier: Google may use prompts to improve products, so use Claude for paying clients.
 - **Stripe payment links DONE 2026-12-12 (live, no GST):**
   Quoting agent $2,500 setup + $400/month: https://buy.stripe.com/28EcN7fadgxkg4mbot8IU09
