@@ -13,8 +13,8 @@ the memory. Keep it up to date when something changes.
 
 - **Owner:** Liam Duhigg, sole trader, based in Sydney's south (NSW, Australia).
 - **ABN:** 59753894010
-- **Business (as of 2026-12-16):** has started an AI agency. Details (name,
-  services, target clients, pricing) not yet given; ask and record them here.
+- **Business (as of 2026-12-16):** has started an AI agency selling AI automations. Details (name,
+  target clients, pricing) not yet given; ask and record them here.
 
 ## How Liam works
 
