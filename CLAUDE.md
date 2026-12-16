@@ -28,6 +28,12 @@ sections whenever something changes.
   Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
   network error before the network change; check again in a new session.
 - No laptop folders shared via Remote Control yet.
+- **treg** (treg.to, a pay-per-call catalog of 4,400+ data/AI tools) set up on
+  2026-12-16 for team `liamduhigg-s-team`, $1.00 free credit. Cloud containers
+  are wiped between sessions, so reinstall each time with
+  `curl -fsSL https://treg.to/install.sh | sh -s -- --token <token>` (ask Liam for
+  the team token; never commit it). First test: AU search volume for
+  "web design sydney" is ~880/mo, "cafe website design" ~30/mo.
 
 ## The repo
 
