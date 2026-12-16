@@ -58,3 +58,15 @@ sections whenever something changes.
   Design (UXKIN), audit-suite. Check with ListPlugins whether they're installed.
 - Suggested starting price range (not yet confirmed by Liam): about $800–1,500
   per build, $30–60/month hosting and updates.
+
+## Future direction (talked through 2026-12-16)
+
+- Liam asked about the "next big rush". Claude's prediction: the **robot rush**
+  (AI with a body), with energy as runner-up. Lesson from past rushes: sell the shovels.
+- Long-term path: be the trusted local tech guy now (websites), then add AI
+  services (automations, AI receptionists, review texts), then become a local
+  **robot installer and maintenance business** (serving robots, cleaning robots,
+  robot baristas) with monthly service contracts and a fleet dashboard.
+- Ideas Liam liked the sound of: Phone Army (AI voice receptionists, ElevenLabs
+  connector available), Ghost Customer (AI mystery shopper), free Google health check.
+- He decided against building API-key automation software (crowded: Zapier, n8n, Composio, etc.).
