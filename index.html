@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L Duhigg · Websites for Sydney businesses</title>
-  <meta name="description" content="Websites for Sydney's local businesses. Design, build, hosting and updates, with a fixed quote up front.">
-  <meta property="og:title" content="L Duhigg · Websites for Sydney businesses">
-  <meta property="og:description" content="Websites for Sydney's local businesses. Design, build, hosting and updates, with a fixed quote up front.">
+  <title>L Duhigg · Quote follow-ups and quoting for trades</title>
+  <meta name="description" content="Automatic quote follow-ups and AI quoting for Sydney trades businesses. Chase every unanswered quote from your own name. Month to month.">
+  <meta property="og:title" content="L Duhigg · Quote follow-ups and quoting for trades">
+  <meta property="og:description" content="Automatic quote follow-ups and AI quoting for Sydney trades businesses. Month to month.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d5c63'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ELD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,13 +131,21 @@
       .steps, .price { grid-template-columns: 1fr; }
       .header-cta { display: none; }
     }
-  </style>
+  
+    /* quote card */
+    .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px -30px rgba(16,32,39,.35); padding: 22px; display: grid; gap: 14px; }
+    .qcard h3 { font-size: 18px; }
+    .q-row { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 15px; align-items: baseline; }
+    .q-row b { color: var(--harbour); font-variant-numeric: tabular-nums; }
+    .q-msg { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; color: var(--muted); }
+    .q-stop { font-size: 13px; color: var(--muted); }
+</style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <a class="brand" href="#top" aria-label="L Duhigg, home"><span class="mark" aria-hidden="true">LD</span>L Duhigg</a>
-      <a class="header-cta" href="#contact">Get a quote</a>
+      <a class="header-cta" href="#contact">Book a 15-minute chat</a>
     </div>
   </header>
 
@@ -145,28 +153,22 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div>
-          <p class="eyebrow">Websites for Sydney's local businesses</p>
-          <h1 id="hero-title">Your shop already has regulars. <em>Let the internet find it too.</em></h1>
-          <p class="lede">We design, build and look after websites for cafés, restaurants, trades and shops that don't have one yet. You get a fixed quote up front, a site that works on every phone, and someone to call when your hours or menu change.</p>
+          <p class="eyebrow">AI systems for Sydney trades</p>
+          <h1 id="hero-title">You quoted the job. <em>Then nobody followed up.</em></h1>
+          <p class="lede">Most quotes go quiet because you're busy on the tools. We chase every unanswered quote for you, by email and text, from your name. It stops the moment the customer replies.</p>
           <div class="actions">
-            <a class="btn" href="mailto:liamduhigg@gmail.com?subject=Website%20quote">Email for a quote</a>
-            <span class="note">or call <a href="tel:+61483865270">0483 865 270</a>. Free first chat, no obligation.</span>
+            <a class="btn" href="mailto:liamduhigg@gmail.com?subject=Quote%20follow-ups">Email us</a>
+            <span class="note">or call <a href="tel:+61483865270">0483 865 270</a>. 15 minutes, no obligation.</span>
           </div>
         </div>
 
-        <div class="shop" role="img" aria-label="Illustration of a simple small-business website showing a name, opening hours and buttons to call or get directions">
-          <div class="shop-bar"><i></i><i></i><i></i><span class="url">yourbusiness.com.au</span></div>
-          <div class="awning"></div>
-          <div class="shop-body">
-            <div class="shop-title">Your Business</div>
-            <div class="shop-row"><span class="chip on">Call now</span><span class="chip">Directions</span><span class="chip">Menu</span><span class="chip">Book</span></div>
-            <div class="hours">
-              <b>Mon–Fri</b><span>7:00 am – 3:00 pm</span>
-              <b>Sat</b><span>8:00 am – 2:00 pm</span>
-              <b>Sun</b><span>Closed</span>
-            </div>
-          </div>
-          <p class="shop-foot">Example layout. Yours is designed around your business.</p>
+        <div class="qcard" role="img" aria-label="Example of a quote follow-up schedule: a message on day 2, day 7 and day 14, stopping when the customer replies">
+          <h3>Quote follow-up, example</h3>
+          <div class="q-row"><b>Day 2</b><span>Quick check-in on your quote</span>
+            <b>Day 7</b><span>Still keen? Happy to adjust it</span>
+            <b>Day 14</b><span>Last nudge, then we close it off</span></div>
+          <p class="q-msg">"Hi Sam, just checking you got the quote for the bathroom. Any questions, give me a shout."</p>
+          <p class="q-stop">Sent from your name. Stops when they reply. Example only.</p>
         </div>
       </div>
     </section>
@@ -174,24 +176,24 @@
     <section class="band" aria-labelledby="what-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">What you get</p>
-          <h2 id="what-title">Everything a local customer looks for, on one tidy site</h2>
+          <p class="eyebrow">What we do</p>
+          <h2 id="what-title">Two systems that win back time and jobs</h2>
         </div>
         <div class="grid3">
           <div class="item">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></span>
-            <h3>Design and build</h3>
-            <p>A site made for your business, not a stock template. Your hours, menu or services, photos, and a one-tap button to call or get directions.</p>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+            <h3>Quote follow-ups</h3>
+            <p>Every open quote gets a friendly nudge on day 2, 7 and 14. You see who's replied and who's gone cold.</p>
           </div>
           <div class="item">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-            <h3>Set up to be found</h3>
-            <p>Clear page titles, your address and a map link, and fast loading on mobile, so people searching nearby can find you and see you're open.</p>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+            <h3>Quoting agent</h3>
+            <p>Fill in a quick form on your phone. A draft quote is ready from your own price list. You approve it and it goes to the customer.</p>
           </div>
           <div class="item">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-            <h3>Hosting and updates</h3>
-            <p>We keep the site online and secure. When your prices, hours or specials change, send us a message and we update it for you.</p>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+            <h3>Set up for you</h3>
+            <p>We do the setup and stay on hand. You keep running jobs. No new software to learn.</p>
           </div>
         </div>
       </div>
@@ -201,13 +203,13 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">How it works</p>
-          <h2 id="how-title">From first chat to live site</h2>
+          <h2 id="how-title">From first chat to quotes being chased</h2>
         </div>
         <ol class="steps">
-          <li><h3>Chat</h3><p>We talk through your business, what customers ask you most, and what the site needs to do.</p></li>
-          <li><h3>Quote</h3><p>You get one fixed price for the build and an optional monthly fee for hosting and updates.</p></li>
-          <li><h3>Preview</h3><p>We build a draft you can open on your phone, and adjust it until it feels right.</p></li>
-          <li><h3>Launch</h3><p>The site goes live on your own web address, and we stay on hand for changes.</p></li>
+          <li><h3>Chat</h3><p>A 15-minute call about how you quote and where jobs go quiet.</p></li>
+          <li><h3>Sign up</h3><p>A short form and your payment link. Month to month, no lock-in.</p></li>
+          <li><h3>Set up</h3><p>We connect it to your quotes and write the messages in your voice.</p></li>
+          <li><h3>Running</h3><p>Open quotes get chased. You get the replies.</p></li>
         </ol>
       </div>
     </section>
@@ -216,12 +218,11 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Who it's for</p>
-          <h2 id="who-title">Local businesses that customers can't find online yet</h2>
-          <p>If people ask "do you have a website?" and the answer is no, or the only page about you is a directory listing you didn't write, we can help.</p>
+          <h2 id="who-title">Trades and home businesses that send a lot of quotes</h2>
         </div>
         <div class="for">
-          <span>Cafés and restaurants</span><span>Takeaway and bakeries</span><span>Trades and repairs</span>
-          <span>Salons and barbers</span><span>Retail shops</span><span>Clinics and studios</span>
+          <span>Bathroom and kitchen renovators</span><span>Landscapers</span><span>Builders</span>
+          <span>Decks and pergolas</span><span>Pool builders</span><span>Painters and tilers</span>
         </div>
       </div>
     </section>
@@ -230,37 +231,32 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Pricing</p>
-          <h2 id="price-title">Two simple parts, quoted before we start</h2>
+          <h2 id="price-title">Simple, month to month</h2>
+          <p>No lock-in. 14 days notice to cancel. No GST charged.</p>
         </div>
         <div class="price">
-          <div>
-            <span class="tag">The build</span>
-            <p>A one-off fixed price for designing and building your site, agreed up front. Usually half to start and half at launch.</p>
-          </div>
-          <div>
-            <span class="tag">Hosting and updates</span>
-            <p>An optional monthly fee that keeps your site online and covers your everyday changes. Cancel any time.</p>
-          </div>
+          <div><span class="tag">Quote follow-ups</span><p><strong>$500</strong> setup, then <strong>$200</strong> a month.</p><p>Chases every open quote on day 2, 7 and 14.</p></div>
+          <div><span class="tag">Quoting agent</span><p><strong>$2,500</strong> setup, then <strong>$400</strong> a month.</p><p>Quotes from your price list, with follow-ups included.</p></div>
         </div>
       </div>
     </section>
 
     <section class="band contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="eyebrow">Get a quote</p>
-        <h2 id="contact-title">Tell us about your business and we'll come back with a price.</h2>
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title">Let's look at your quotes</h2>
         <div class="contact-lines">
-          <a href="mailto:liamduhigg@gmail.com?subject=Website%20quote">liamduhigg@gmail.com</a>
+          <a href="mailto:liamduhigg@gmail.com">liamduhigg@gmail.com</a>
           <a href="tel:+61483865270">0483 865 270</a>
         </div>
-        <p class="note">Based in Sydney's south. Happy to meet in person.</p>
+        <p class="note">Based in Sydney's south. Working with trades across Sydney.</p>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>L Duhigg · ABN 59753894010</span>
+      <span>L Duhigg · ABN 59 753 894 010</span>
       <span>Sydney, NSW</span>
     </div>
   </footer>
