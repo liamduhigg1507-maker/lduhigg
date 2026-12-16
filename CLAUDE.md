@@ -122,7 +122,7 @@ sections whenever something changes.
 
 ## The repo
 
-- `index.html`: the L Duhigg one-page site. **Rewritten 2026-12-16 to pitch quote follow-ups + quoting agent to trades (no longer websites); prices shown: $500+$200/mo and $2,500+$400/mo. Not live yet (needs GitHub Pages or a host).** Single file, no build step.
+- `index.html`: the L Duhigg one-page site. **Rewritten 2026-12-16 as an AI automation agency for trades (Liam wants to sell many automations, not just quoting): quote follow-ups, quoting agent, staff knowledge base, enquiry replies, reminders/admin, custom; prices shown: $500+$200/mo and $2,500+$400/mo. Not live yet (needs GitHub Pages or a host).** Single file, no build step.
   Fonts: Bricolage Grotesque (display) + Figtree (body). Colours: harbour teal
   `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
 - Work goes on a `claude/...` branch, then gets merged to `main`.
