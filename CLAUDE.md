@@ -36,3 +36,8 @@ the memory. Keep it up to date when something changes.
   left). Cloud containers are wiped between sessions, so reinstall each time with
   `curl -fsSL https://treg.to/install.sh | sh -s -- --token <token>`. Ask Liam
   for the team token; never commit it.
+- Liam mainly wants treg for **content**: reverse-engineering viral TikTok/Reels
+  (pull top videos in a niche, extract hooks and scripts, make new versions).
+  Useful treg skills: `make-ugc`, `doomscroll` (reinstall with
+  `treg skill bootstrap --skills make-ugc,doomscroll`). Video generation costs
+  real money: agree a total with Liam before generating.
