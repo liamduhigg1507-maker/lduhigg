@@ -67,6 +67,6 @@ sections whenever something changes.
   services (automations, AI receptionists, review texts), then become a local
   **robot installer and maintenance business** (serving robots, cleaning robots,
   robot baristas) with monthly service contracts and a fleet dashboard.
-- Ideas Liam liked the sound of: Phone Army (AI voice receptionists, ElevenLabs
+- Ideas Claude suggested (Liam hasn't picked one yet): Phone Army (AI voice receptionists, ElevenLabs
   connector available), Ghost Customer (AI mystery shopper), free Google health check.
-- He decided against building API-key automation software (crowded: Zapier, n8n, Composio, etc.).
+- Claude advised against building API-key automation software (crowded: Zapier, n8n, Composio, etc.).
