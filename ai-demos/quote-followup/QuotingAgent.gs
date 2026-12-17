@@ -460,8 +460,13 @@ function sendQuoteInner_(sheet, row) {
 // Each link has its own random code and works once.
 
 function approveLink_(docId) {
-  let base = '';
-  try { base = ScriptApp.getService().getUrl() || ''; } catch (e) { base = ''; }
+  // WEBAPP_URL (Script Properties) wins if set: Deploy > Manage deployments > copy the Web app URL.
+  let base = PropertiesService.getScriptProperties().getProperty('WEBAPP_URL') || '';
+  if (!base) {
+    try { base = ScriptApp.getService().getUrl() || ''; } catch (e) { base = ''; }
+  }
+  // getUrl() can hand back the editor-only "/dev" link, which gives "unable to open the file".
+  base = base.trim().replace(/\/dev$/, '/exec');
   if (!base) return '';  // not deployed yet: the email falls back to "change Status to Approved"
   const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
   PropertiesService.getScriptProperties().setProperty('approve_' + token, docId);
