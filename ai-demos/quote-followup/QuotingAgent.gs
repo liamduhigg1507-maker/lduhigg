@@ -434,10 +434,11 @@ function sendQuote_(sheet, row) {
 function sendQuoteInner_(sheet, row) {
   const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
   const name = String(r[0]), email = String(r[2]).trim(), job = String(r[3]), notes = String(r[10] || '');
-  const m = notes.match(/document\/d\/([a-zA-Z0-9_-]+)/);
+  // Google gives doc links as .../document/d/ID/... or .../open?id=ID
+  const m = notes.match(/(?:document\/d\/|[?&]id=)([a-zA-Z0-9_-]{20,})/);
   if (!email || !m) {
     sheet.getRange(row, 11).setValue(notes + ' | Not sent: missing customer email or quote doc link.');
-    return;
+    throw new Error('Not sent: missing customer email or quote doc link in the Quotes tab.');
   }
   const pdf = DriveApp.getFileById(m[1]).getAs('application/pdf').setName('Quote - ' + name + '.pdf');
   const first = name.split(' ')[0];
@@ -525,8 +526,8 @@ function approveQuote(token) {
     const q = quoteForToken_(String(token || ''));
     if (q.error) return q.error;
     if (q.status !== 'draft' && q.status !== 'approved') return 'Already sent to ' + q.name + '.';
+    sendQuote_(q.sheet, q.row);   // throws if it can't send, so the link still works for a retry
     PropertiesService.getScriptProperties().deleteProperty('approve_' + token);
-    sendQuote_(q.sheet, q.row);
     return '<b>Sent.</b> The quote is on its way to ' + q.name + '. Follow-ups start automatically.';
   } finally {
     lock.releaseLock();
