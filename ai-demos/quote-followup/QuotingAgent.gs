@@ -199,13 +199,28 @@ function draftQuote_(req) {
 
     const lines = q.lines.map(l => '- ' + l.qty + ' x ' + l.item + ' = $' + money_(l.amount)).join('\n');
     const extras = q.extras.map(x => '- ' + x.description + ' (AI estimate $' + money_(x.estimate) + ', please check)').join('\n');
-    MailApp.sendEmail(owner, 'Draft quote ready: ' + req.name + ' - $' + money_(q.total),
-      'New draft quote for ' + req.name + ' (' + ai.title + ').\n\n' + lines +
+    const approveUrl = approveLink_(doc.getId());
+    const how = approveUrl
+      ? 'Happy with it? Tap "Approve and send" and it goes to the customer as a PDF:\n' + approveUrl
+      : 'Happy with it? In the Quotes tab change Status to Approved and it goes to the customer as a PDF.';
+    const text = 'New draft quote for ' + req.name + ' (' + ai.title + ').\n\n' + lines +
       (extras ? '\n\nNot on your price list:\n' + extras : '') +
       '\n\nTotal: $' + money_(q.total) + ' inc GST\nConfidence: ' + ai.confidence +
       (ai.questions.length ? '\n\nWorth checking with the customer:\n- ' + ai.questions.join('\n- ') : '') +
-      '\n\nCheck or edit the quote here:\n' + doc.getUrl() +
-      '\n\nHappy with it? In the Quotes tab change Status to Approved and it goes to the customer as a PDF.');
+      '\n\nCheck or edit the quote here:\n' + doc.getUrl() + '\n\n' + how;
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const btn = (href, label, bg) => '<a href="' + href + '" style="display:inline-block;padding:14px 22px;margin:6px 8px 6px 0;' +
+      'background:' + bg + ';color:#fff;text-decoration:none;border-radius:8px;font:600 16px Arial,sans-serif">' + label + '</a>';
+    const html = '<div style="font:15px/1.5 Arial,sans-serif;color:#102027">' +
+      '<p>New draft quote for <b>' + esc(req.name) + '</b> (' + esc(ai.title) + ').</p>' +
+      '<p>' + esc(lines).replace(/\n/g, '<br>') + '</p>' +
+      (extras ? '<p><b>Not on your price list:</b><br>' + esc(extras).replace(/\n/g, '<br>') + '</p>' : '') +
+      '<p style="font-size:18px"><b>Total: $' + money_(q.total) + ' inc GST</b></p>' +
+      (ai.questions.length ? '<p><b>Worth checking with the customer:</b><br>- ' + ai.questions.map(esc).join('<br>- ') + '</p>' : '') +
+      '<p>' + (approveUrl ? btn(approveUrl, 'Approve and send', '#0d5c63') : '') + btn(doc.getUrl(), 'Check or edit the quote', '#52646b') + '</p>' +
+      (approveUrl ? '' : '<p>Happy with it? In the Quotes tab change Status to Approved and it goes to the customer as a PDF.</p>') +
+      '</div>';
+    MailApp.sendEmail(owner, 'Draft quote ready: ' + req.name + ' - $' + money_(q.total), text, { htmlBody: html });
   } catch (err) {
     MailApp.sendEmail(owner, 'Quote could not be drafted: ' + (req.name || 'new request'),
       'The quoting agent hit a problem: ' + err.message + '\n\nJob: ' + req.job +
@@ -436,6 +451,81 @@ function sendQuoteInner_(sheet, row) {
   sheet.getRange(row, 6).setValue(new Date());
   sheet.getRange(row, 7).setValue('Open');   // Code.gs now chases it on day 2, 7 and 14
   sheet.getRange(row, 11).setValue(notes + ' | Sent ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'));
+}
+
+// ---------- "Approve and send" button ----------
+// The draft email has a button. It opens a small page (this script, deployed as a web app)
+// with one more tap to confirm, so email link-checkers can't send a quote by accident.
+// One-time setup: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
+// Each link has its own random code and works once.
+
+function approveLink_(docId) {
+  let base = '';
+  try { base = ScriptApp.getService().getUrl() || ''; } catch (e) { base = ''; }
+  if (!base) return '';  // not deployed yet: the email falls back to "change Status to Approved"
+  const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+  PropertiesService.getScriptProperties().setProperty('approve_' + token, docId);
+  return base + '?t=' + token;
+}
+
+function findQuoteRowByDoc_(sheet, docId) {
+  const last = sheet.getLastRow();
+  if (last < 2) return 0;
+  const notes = sheet.getRange(2, 11, last - 1, 1).getValues();
+  for (let i = 0; i < notes.length; i++) if (String(notes[i][0]).indexOf(docId) !== -1) return i + 2;
+  return 0;
+}
+
+function approvePage_(title, body, token) {
+  const confirm = token
+    ? '<button id="go" onclick="send()" style="padding:16px 26px;font:600 18px Arial;background:#0d5c63;color:#fff;border:0;border-radius:10px">Yes, send it</button>' +
+      '<p id="msg"></p><script>function send(){var b=document.getElementById("go");b.disabled=true;b.textContent="Sending...";' +
+      'google.script.run.withSuccessHandler(function(m){b.style.display="none";document.getElementById("msg").innerHTML=m;})' +
+      '.withFailureHandler(function(err){b.disabled=false;b.textContent="Yes, send it";document.getElementById("msg").textContent="Not sent: "+err.message;})' +
+      '.approveQuote(' + JSON.stringify(token) + ');}</script>'
+    : '';
+  return HtmlService.createHtmlOutput(
+    '<div style="font:17px/1.5 Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 20px;color:#102027">' +
+    '<h2>' + title + '</h2><p>' + body + '</p>' + confirm + '</div>')
+    .setTitle('Quote')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function quoteForToken_(token) {
+  const docId = token ? PropertiesService.getScriptProperties().getProperty('approve_' + token) : null;
+  if (!docId) return { error: 'This link has already been used, or it is not valid.' };
+  const sheet = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+  const row = findQuoteRowByDoc_(sheet, docId);
+  if (!row) return { error: 'Could not find this quote in the Quotes tab.' };
+  const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
+  return { sheet: sheet, row: row, name: String(r[0]), email: String(r[2]), job: String(r[3]),
+    total: r[4], status: String(r[6]).trim().toLowerCase() };
+}
+
+// Opening the link only shows the quote and a confirm button. Nothing is sent yet.
+function doGet(e) {
+  const token = String((e && e.parameter && e.parameter.t) || '');
+  const q = quoteForToken_(token);
+  if (q.error) return approvePage_('Link not valid', q.error);
+  if (q.status !== 'draft' && q.status !== 'approved') return approvePage_('Already sent', 'This quote has already gone to ' + q.name + '.');
+  return approvePage_('Send this quote?',
+    '<b>' + q.name + '</b><br>' + q.job + '<br>$' + money_(q.total) + ' inc GST<br>To: ' + q.email, token);
+}
+
+// The "Yes, send it" button on that page calls this.
+function approveQuote(token) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const q = quoteForToken_(String(token || ''));
+    if (q.error) return q.error;
+    if (q.status !== 'draft' && q.status !== 'approved') return 'Already sent to ' + q.name + '.';
+    PropertiesService.getScriptProperties().deleteProperty('approve_' + token);
+    sendQuote_(q.sheet, q.row);
+    return '<b>Sent.</b> The quote is on its way to ' + q.name + '. Follow-ups start automatically.';
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 // ---------- helpers ----------
