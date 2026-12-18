@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { attachStream } from "@/lib/attach-stream";
-import { getStream } from "@/lib/catalog";
+import { previewSource } from "@/lib/catalog";
+import { useActiveProfile } from "@/lib/store";
 import { cx } from "@/lib/format";
 import type { Title } from "@/lib/types";
 
@@ -29,6 +30,8 @@ function previewsAllowed(): boolean {
  */
 export function AutoPreview({ title, delayMs, maxSeconds = 45, muted, className, onPlayingChange }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const enabled = useActiveProfile()?.prefs.autoplayPreviews ?? true;
+  const source = title.availability === "playable" ? previewSource(title) : undefined;
   const [visible, setVisible] = useState(false);
   const onChange = useRef(onPlayingChange);
   useEffect(() => {
@@ -37,8 +40,8 @@ export function AutoPreview({ title, delayMs, maxSeconds = 45, muted, className,
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !previewsAllowed()) return;
-    let detach: (() => void) | null = null;
+    if (!video || !source || !enabled || !previewsAllowed()) return;
+    let engine: { destroy(): void } | null = null;
     let stopTimer: ReturnType<typeof setTimeout> | undefined;
 
     const show = (on: boolean) => {
@@ -61,7 +64,7 @@ export function AutoPreview({ title, delayMs, maxSeconds = 45, muted, className,
       // Muted autoplay starts as soon as the source is ready; if the browser
       // blocks it, the still simply stays on screen.
       video.autoplay = true;
-      detach = attachStream(video, getStream(title.streamId), { startPosition: title.previewStart, preview: true });
+      engine = attachStream(video, source, { startPosition: title.previewStart, preview: true, onFatalError: stop });
     }, delayMs);
 
     return () => {
@@ -69,15 +72,16 @@ export function AutoPreview({ title, delayMs, maxSeconds = 45, muted, className,
       clearTimeout(stopTimer);
       video.removeEventListener("playing", onPlaying);
       video.removeEventListener("ended", stop);
-      detach?.();
+      engine?.destroy();
       onChange.current?.(false);
     };
-  }, [title.streamId, title.previewStart, delayMs, maxSeconds]);
+  }, [source, enabled, title.previewStart, delayMs, maxSeconds]);
 
   useEffect(() => {
     if (videoRef.current) videoRef.current.muted = muted;
   }, [muted]);
 
+  if (!source || !enabled) return null;
   return (
     <video
       ref={videoRef}

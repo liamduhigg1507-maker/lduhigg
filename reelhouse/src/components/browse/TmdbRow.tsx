@@ -1,12 +1,16 @@
-import { getTmdbTrending, tmdbEnabled } from "@/lib/tmdb";
+import { getTmdbPopular, tmdbEnabled } from "@/server/providers/tmdb";
 import { FilteredRow } from "./FilteredRow";
 
-/** "Popular on TMDB" row. Renders nothing unless a TMDB key is configured. */
+/**
+ * Current popular films and shows from TMDB. Reelhouse can't stream these, so
+ * they open a details view with the trailer and where to watch them legally.
+ * Renders nothing unless a TMDB key is configured.
+ */
 export async function TmdbRow() {
   if (!tmdbEnabled()) return null;
-  const titles = await getTmdbTrending();
+  const titles = await getTmdbPopular().catch(() => []);
   if (titles.length === 0) return null;
-  return <FilteredRow label="Popular on TMDB This Week" titles={titles} />;
+  return <FilteredRow label="Popular Right Now · Trailers & Where to Watch" titles={titles} />;
 }
 
 export function RowSkeleton() {

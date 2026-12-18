@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { getTitle } from "@/lib/catalog";
-import { useHydrated, useMyList } from "@/lib/store";
+import { useLibraryLoaded, useMyList } from "@/lib/store";
 import type { Title } from "@/lib/types";
+import { useCatalog } from "../CatalogProvider";
 import { useBrowse } from "./BrowseProvider";
 import { TitleGrid } from "./TitleGrid";
 
 export function MyListView() {
   const { profile, canSee, query } = useBrowse();
-  const hydrated = useHydrated();
+  const { getTitle } = useCatalog();
+  const hydrated = useLibraryLoaded(profile?.id);
   const { list } = useMyList(profile?.id);
   const titles = list.map((id) => getTitle(id)).filter((t): t is Title => !!t && canSee(t));
   const q = query.trim().toLowerCase();

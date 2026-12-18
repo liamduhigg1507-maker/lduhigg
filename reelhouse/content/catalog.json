@@ -1,0 +1,2040 @@
+{
+  "collection": "Reelhouse launch catalogue",
+  "featured": [
+    "charade",
+    "night-of-the-living-dead",
+    "sintel",
+    "his-girl-friday"
+  ],
+  "titles": [
+    {
+      "id": "charade",
+      "name": "Charade",
+      "type": "film",
+      "year": 1963,
+      "runtimeMin": 113,
+      "genres": [
+        "Thriller",
+        "Comedy",
+        "Romance",
+        "Mystery",
+        "Classics"
+      ],
+      "moods": [
+        "Witty",
+        "Suspenseful",
+        "Romantic"
+      ],
+      "synopsis": "Back in Paris after a ski holiday, Regina Lampert finds her husband murdered and his fortune missing. Three of his old wartime partners want the money, and the charming stranger helping her keeps changing his name.",
+      "cast": [
+        "Cary Grant",
+        "Audrey Hepburn",
+        "Walter Matthau",
+        "James Coburn",
+        "George Kennedy"
+      ],
+      "directors": [
+        "Stanley Donen"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Violence"
+      },
+      "backdrop": "/stills/charade.jpg",
+      "poster": "/posters/charade.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Charade_(1963_poster).jpg"
+      },
+      "previewStart": 4206,
+      "externalIds": {
+        "wikidata": "Q496266",
+        "imdb": "tt0056923",
+        "tmdb": "movie/4808"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+          "file": "Charade_READY.mp4",
+          "durationSec": 6785
+        }
+      ],
+      "popularity": {
+        "value": 3881,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "night-of-the-living-dead",
+      "name": "Night of the Living Dead",
+      "type": "film",
+      "year": 1968,
+      "runtimeMin": 96,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Classics"
+      ],
+      "moods": [
+        "Scary",
+        "Tense",
+        "Dark"
+      ],
+      "synopsis": "As the dead rise across rural Pennsylvania, seven strangers barricade themselves inside an isolated farmhouse and turn on each other while the night closes in.",
+      "cast": [
+        "Duane Jones",
+        "Judith O'Dea",
+        "Karl Hardman",
+        "Marilyn Eastman",
+        "Keith Wayne"
+      ],
+      "directors": [
+        "George A. Romero"
+      ],
+      "rating": {
+        "label": "MA15+",
+        "source": "Reelhouse advisory",
+        "note": "Strong horror violence"
+      },
+      "backdrop": "/stills/night-of-the-living-dead.jpg",
+      "previewStart": 1725,
+      "externalIds": {
+        "wikidata": "Q623051",
+        "imdb": "tt0063350",
+        "tmdb": "movie/10331"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "NightOfTheLivingDead1968-Restored",
+          "file": "Notld1968Restoration-desktop.mp4",
+          "durationSec": 5750,
+          "subtitles": [
+            {
+              "file": "Notld1968Restoration-desktop.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 73138,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "his-girl-friday",
+      "name": "His Girl Friday",
+      "type": "film",
+      "year": 1940,
+      "runtimeMin": 92,
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Classics"
+      ],
+      "moods": [
+        "Witty",
+        "Fast-Paced",
+        "Feel-Good"
+      ],
+      "synopsis": "A star reporter is about to quit and remarry, until her scheming editor and ex-husband lures her onto one last story: a death-row case that could be a scoop.",
+      "cast": [
+        "Cary Grant",
+        "Rosalind Russell",
+        "Ralph Bellamy",
+        "Gene Lockhart"
+      ],
+      "directors": [
+        "Howard Hawks"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Mild themes"
+      },
+      "backdrop": "/stills/his-girl-friday.jpg",
+      "poster": "/posters/his-girl-friday.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_(1940_poster).jpg"
+      },
+      "previewStart": 2477,
+      "externalIds": {
+        "wikidata": "Q1066714",
+        "imdb": "tt0032599",
+        "tmdb": "movie/3085"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "his_girl_friday",
+          "file": "his_girl_friday.mp4",
+          "durationSec": 5505,
+          "subtitles": [
+            {
+              "file": "his_girl_friday.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 1339523,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "the-general",
+      "name": "The General",
+      "type": "film",
+      "year": 1926,
+      "runtimeMin": 67,
+      "genres": [
+        "Comedy",
+        "Action",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Silly",
+        "Thrilling",
+        "Feel-Good"
+      ],
+      "synopsis": "When Union spies steal his beloved locomotive, with his sweetheart aboard, a Southern train engineer gives chase in a string of breathtaking, real stunts.",
+      "cast": [
+        "Buster Keaton",
+        "Marion Mack",
+        "Glen Cavender",
+        "Jim Farley"
+      ],
+      "directors": [
+        "Buster Keaton",
+        "Clyde Bruckman"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Slapstick"
+      },
+      "backdrop": "/stills/the-general.jpg",
+      "poster": "/posters/the-general.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:The_General_(1926)_-_Movie_Poster_2.png"
+      },
+      "previewStart": 2504,
+      "externalIds": {
+        "wikidata": "Q850159",
+        "imdb": "tt0017925",
+        "tmdb": "movie/961"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "TheGeneral",
+          "file": "The_General_512kb.mp4",
+          "durationSec": 4039
+        }
+      ],
+      "popularity": {
+        "value": 253070,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "sherlock-jr",
+      "name": "Sherlock Jr.",
+      "type": "film",
+      "year": 1924,
+      "runtimeMin": 44,
+      "genres": [
+        "Comedy",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Silly",
+        "Inventive",
+        "Feel-Good"
+      ],
+      "synopsis": "A projectionist who dreams of being a detective is framed for theft, then falls asleep at work and walks straight into the film on screen.",
+      "cast": [
+        "Buster Keaton",
+        "Kathryn McGuire",
+        "Joe Keaton",
+        "Ward Crane"
+      ],
+      "directors": [
+        "Buster Keaton",
+        "Roscoe Arbuckle"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Slapstick"
+      },
+      "backdrop": "/stills/sherlock-jr.jpg",
+      "poster": "/posters/sherlock-jr.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sherlock_jr_poster.jpg"
+      },
+      "previewStart": 476,
+      "externalIds": {
+        "wikidata": "Q1569918",
+        "imdb": "tt0015324",
+        "tmdb": "movie/992"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "MyMovie_20190318",
+          "file": "My Movie.mp4",
+          "durationSec": 2648
+        }
+      ],
+      "popularity": {
+        "value": 31234,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "nosferatu",
+      "name": "Nosferatu",
+      "type": "film",
+      "year": 1922,
+      "runtimeMin": 79,
+      "genres": [
+        "Horror",
+        "Fantasy",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Eerie",
+        "Dark",
+        "Atmospheric"
+      ],
+      "synopsis": "An estate agent travels to the Carpathians to sell a house to the mysterious Count Orlok, and unknowingly brings a plague-carrying vampire home with him.",
+      "cast": [
+        "Max Schreck",
+        "Gustav von Wangenheim",
+        "Greta Schröder",
+        "Alexander Granach"
+      ],
+      "directors": [
+        "F. W. Murnau"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Supernatural themes"
+      },
+      "backdrop": "/stills/nosferatu.jpg",
+      "previewStart": 1425,
+      "externalIds": {
+        "wikidata": "Q151895",
+        "imdb": "tt0013442",
+        "tmdb": "movie/653"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "nosferatu-1922_202504",
+          "file": "Nosferatu (1922).mp4",
+          "durationSec": 4752
+        }
+      ],
+      "popularity": {
+        "value": 9364,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "phantom-of-the-opera",
+      "name": "The Phantom of the Opera",
+      "type": "film",
+      "year": 1925,
+      "runtimeMin": 106,
+      "genres": [
+        "Horror",
+        "Drama",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Eerie",
+        "Romantic",
+        "Dark"
+      ],
+      "synopsis": "A masked figure haunting the Paris Opera House coaches a young singer to stardom, then demands her love in return.",
+      "cast": [
+        "Lon Chaney",
+        "Mary Philbin",
+        "Norman Kerry",
+        "Arthur Edmund Carewe"
+      ],
+      "directors": [
+        "Rupert Julian"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Supernatural themes"
+      },
+      "backdrop": "/stills/phantom-of-the-opera.jpg",
+      "poster": "/posters/phantom-of-the-opera.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925_film).jpg"
+      },
+      "previewStart": 1149,
+      "externalIds": {
+        "wikidata": "Q927919",
+        "imdb": "tt0016220",
+        "tmdb": "movie/964"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "ThePhantomoftheOpera",
+          "file": "Phantom_of_the_Opera_512kb.mp4",
+          "durationSec": 6389
+        }
+      ],
+      "popularity": {
+        "value": 641886,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "cabinet-of-dr-caligari",
+      "name": "The Cabinet of Dr. Caligari",
+      "type": "film",
+      "year": 1920,
+      "runtimeMin": 51,
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Eerie",
+        "Mind-Bending",
+        "Dark"
+      ],
+      "synopsis": "In a crooked, painted town, a fairground hypnotist shows off a sleepwalker who can predict the future, and a series of murders follows.",
+      "cast": [
+        "Werner Krauss",
+        "Conrad Veidt",
+        "Friedrich Feher",
+        "Lil Dagover"
+      ],
+      "directors": [
+        "Robert Wiene"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Supernatural themes"
+      },
+      "backdrop": "/stills/cabinet-of-dr-caligari.jpg",
+      "previewStart": 918,
+      "externalIds": {
+        "wikidata": "Q153886",
+        "imdb": "tt0010323",
+        "tmdb": "movie/234"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+          "file": "The_Cabinet_of_Dr._Caligari_512kb.mp4",
+          "durationSec": 3061
+        }
+      ],
+      "popularity": {
+        "value": 546881,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "little-shop-of-horrors",
+      "name": "The Little Shop of Horrors",
+      "type": "film",
+      "year": 1960,
+      "runtimeMin": 71,
+      "genres": [
+        "Comedy",
+        "Horror",
+        "Classics"
+      ],
+      "moods": [
+        "Silly",
+        "Dark",
+        "Quirky"
+      ],
+      "synopsis": "A clumsy florist's assistant breeds a strange plant that makes the shop famous. There is one problem: it only eats people.",
+      "cast": [
+        "Jonathan Haze",
+        "Jackie Joseph",
+        "Mel Welles",
+        "Dick Miller",
+        "Jack Nicholson"
+      ],
+      "directors": [
+        "Roger Corman"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Mild horror"
+      },
+      "backdrop": "/stills/little-shop-of-horrors.jpg",
+      "previewStart": 2658,
+      "externalIds": {
+        "wikidata": "Q500296",
+        "imdb": "tt0054033",
+        "tmdb": "movie/24452"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "TheLittleShopOfHorrors1960_765",
+          "file": "TheLittleShopOfHorrors1960.mp4",
+          "durationSec": 4288
+        }
+      ],
+      "popularity": {
+        "value": 86981,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "house-on-haunted-hill",
+      "name": "House on Haunted Hill",
+      "type": "film",
+      "year": 1959,
+      "runtimeMin": 75,
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Classics"
+      ],
+      "moods": [
+        "Scary",
+        "Suspenseful",
+        "Campy"
+      ],
+      "synopsis": "An eccentric millionaire offers five guests $10,000 each to survive one night locked inside a house said to be haunted.",
+      "cast": [
+        "Vincent Price",
+        "Carol Ohmart",
+        "Richard Long",
+        "Alan Marshal",
+        "Elisha Cook Jr."
+      ],
+      "directors": [
+        "William Castle"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Horror themes"
+      },
+      "backdrop": "/stills/house-on-haunted-hill.jpg",
+      "poster": "/posters/house-on-haunted-hill.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:House_on_Haunted_Hill.jpg"
+      },
+      "previewStart": 2779,
+      "externalIds": {
+        "wikidata": "Q263583",
+        "imdb": "tt0051744",
+        "tmdb": "movie/15856"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "house_on_haunted_hill_ipod",
+          "file": "house_on_haunted_hill.mp4",
+          "durationSec": 4483,
+          "subtitles": [
+            {
+              "file": "house_on_haunted_hill.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 1061905,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "the-hitch-hiker",
+      "name": "The Hitch-Hiker",
+      "type": "film",
+      "year": 1953,
+      "runtimeMin": 71,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Classics"
+      ],
+      "moods": [
+        "Tense",
+        "Gritty",
+        "Suspenseful"
+      ],
+      "synopsis": "Two friends on a fishing trip pick up a hitch-hiker who turns out to be a killer on the run, and he forces them to drive him across Mexico.",
+      "cast": [
+        "Edmond O'Brien",
+        "Frank Lovejoy",
+        "William Talman"
+      ],
+      "directors": [
+        "Ida Lupino"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Violence and menace"
+      },
+      "backdrop": "/stills/the-hitch-hiker.jpg",
+      "poster": "/posters/the-hitch-hiker.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Hitch-Hiker_(1953_poster).jpeg"
+      },
+      "previewStart": 764,
+      "externalIds": {
+        "wikidata": "Q2625053",
+        "imdb": "tt0045877",
+        "tmdb": "movie/41462"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "IdaLupinostheHitch-hiker1953",
+          "file": "Hitch-hikervo.mp4",
+          "durationSec": 4248
+        }
+      ],
+      "popularity": {
+        "value": 41678,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "last-man-on-earth",
+      "name": "The Last Man on Earth",
+      "type": "film",
+      "year": 1964,
+      "runtimeMin": 87,
+      "genres": [
+        "Sci-Fi",
+        "Horror",
+        "Classics"
+      ],
+      "moods": [
+        "Dark",
+        "Lonely",
+        "Eerie"
+      ],
+      "synopsis": "After a plague turns humanity into vampire-like creatures, one immune scientist hunts them by day and survives their attacks every night.",
+      "cast": [
+        "Vincent Price",
+        "Franca Bettoia",
+        "Emma Danieli",
+        "Giacomo Rossi-Stuart"
+      ],
+      "directors": [
+        "Sidney Salkow",
+        "Ubaldo Ragona"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Horror violence"
+      },
+      "backdrop": "/stills/last-man-on-earth.jpg",
+      "previewStart": 2342,
+      "externalIds": {
+        "wikidata": "Q1242772",
+        "imdb": "tt0058700",
+        "tmdb": "movie/21159"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "the-last-man-on-earth-1964_20251031",
+          "file": "The Last Man on Earth - 1964/The Last Man on Earth - 1964.mp4",
+          "durationSec": 5206
+        }
+      ],
+      "popularity": {
+        "value": 8660,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "carnival-of-souls",
+      "name": "Carnival of Souls",
+      "type": "film",
+      "year": 1962,
+      "runtimeMin": 83,
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Classics"
+      ],
+      "moods": [
+        "Eerie",
+        "Haunting",
+        "Atmospheric"
+      ],
+      "synopsis": "After surviving a car crash, a church organist moves to a new town and finds herself drawn to an abandoned pavilion, and haunted by a pale man only she can see.",
+      "cast": [
+        "Candace Hilligoss",
+        "Frances Feist",
+        "Sidney Berger",
+        "Art Ellison"
+      ],
+      "directors": [
+        "Herk Harvey"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Horror themes"
+      },
+      "backdrop": "/stills/carnival-of-souls.jpg",
+      "poster": "/posters/carnival-of-souls.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_(1962_pressbook_cover).jpg"
+      },
+      "previewStart": 2240,
+      "externalIds": {
+        "wikidata": "Q1852671",
+        "imdb": "tt0055830",
+        "tmdb": "movie/16093"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "CarnivalofSouls",
+          "file": "CarnivalOfSouls.mp4",
+          "durationSec": 4980,
+          "subtitles": [
+            {
+              "file": "CarnivalOfSouls.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 496308,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "a-trip-to-the-moon",
+      "name": "A Trip to the Moon",
+      "type": "film",
+      "year": 1902,
+      "runtimeMin": 13,
+      "genres": [
+        "Sci-Fi",
+        "Fantasy",
+        "Silent Films",
+        "Short Films",
+        "Classics"
+      ],
+      "moods": [
+        "Imaginative",
+        "Whimsical"
+      ],
+      "synopsis": "A team of astronomers fires a capsule out of a giant cannon, lands in the Man in the Moon's eye and meets the Selenites. Hand-coloured and full of trick effects.",
+      "cast": [
+        "Georges Méliès",
+        "Jehanne d'Alcy",
+        "Bleuette Bernon"
+      ],
+      "directors": [
+        "Georges Méliès"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Very mild fantasy violence"
+      },
+      "backdrop": "/stills/a-trip-to-the-moon.jpg",
+      "poster": "/posters/a-trip-to-the-moon.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Voyage_dans_la_Lune_affiche.jpg"
+      },
+      "previewStart": 478,
+      "externalIds": {
+        "wikidata": "Q244971",
+        "imdb": "tt0000417",
+        "tmdb": "movie/775"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "ATripToTheMoonGeorgeMelies",
+          "file": "A Trip to the Moon-George Méliès.mp4",
+          "durationSec": 772
+        }
+      ],
+      "popularity": {
+        "value": 40216,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "great-train-robbery",
+      "name": "The Great Train Robbery",
+      "type": "film",
+      "year": 1903,
+      "runtimeMin": 12,
+      "genres": [
+        "Western",
+        "Action",
+        "Silent Films",
+        "Short Films",
+        "Classics"
+      ],
+      "moods": [
+        "Thrilling",
+        "Gritty"
+      ],
+      "synopsis": "Bandits hold up a steam train, rob its passengers and flee on horseback, with a posse in pursuit. A landmark of early filmmaking.",
+      "cast": [
+        "Justus D. Barnes",
+        "Broncho Billy Anderson",
+        "George Barnes"
+      ],
+      "directors": [
+        "Edwin Stanton Porter"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Gun violence"
+      },
+      "backdrop": "/stills/great-train-robbery.jpg",
+      "poster": "/posters/great-train-robbery.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery,_Edwin_S._Porter,_Edison_Films,_1903_Poster.jpg"
+      },
+      "previewStart": 207,
+      "externalIds": {
+        "wikidata": "Q470329",
+        "imdb": "tt0000439",
+        "tmdb": "movie/5698"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "TheGreatTrainRobbery1903_201307",
+          "file": "The Great Train Robbery (1903).mp4",
+          "durationSec": 690
+        }
+      ],
+      "popularity": {
+        "value": 80259,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "nanook-of-the-north",
+      "name": "Nanook of the North",
+      "type": "film",
+      "year": 1922,
+      "runtimeMin": 78,
+      "genres": [
+        "Documentaries",
+        "Nature",
+        "Silent Films",
+        "Classics"
+      ],
+      "moods": [
+        "Fascinating",
+        "Raw"
+      ],
+      "synopsis": "A year in the life of an Inuk hunter and his family in the Canadian Arctic: building an igloo, fishing through the ice and hunting walrus. One of the first feature-length documentaries.",
+      "cast": [
+        "Allakariallak",
+        "Nyla"
+      ],
+      "directors": [
+        "Robert J. Flaherty"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Animal hunting"
+      },
+      "backdrop": "/stills/nanook-of-the-north.jpg",
+      "poster": "/posters/nanook-of-the-north.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Nanook_of_the_north.jpg"
+      },
+      "previewStart": 2104,
+      "externalIds": {
+        "wikidata": "Q918401",
+        "imdb": "tt0013427",
+        "tmdb": "movie/669"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: first published before 1931."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "nanookOfTheNorth1922",
+          "file": "NanookOfTheNorth1922.mp4",
+          "durationSec": 4677,
+          "subtitles": [
+            {
+              "file": "NanookOfTheNorth1922.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 61220,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "prelude-to-war",
+      "name": "Why We Fight: Prelude to War",
+      "type": "film",
+      "year": 1942,
+      "runtimeMin": 52,
+      "genres": [
+        "Documentaries",
+        "History",
+        "War"
+      ],
+      "moods": [
+        "Gritty",
+        "Informative"
+      ],
+      "synopsis": "The first film in Frank Capra's Why We Fight series, made to explain to American soldiers how the Axis powers rose and why the US went to war.",
+      "cast": [
+        "Walter Huston"
+      ],
+      "directors": [
+        "Frank Capra",
+        "Anatole Litvak"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "War footage"
+      },
+      "backdrop": "/stills/prelude-to-war.jpg",
+      "previewStart": 565,
+      "externalIds": {
+        "wikidata": "Q1144659",
+        "imdb": "tt0035209",
+        "tmdb": "movie/23336"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Made by the United States government, so it is not protected by US copyright."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "PreludeToWar",
+          "file": "PreludeToWar_512kb.mp4",
+          "durationSec": 3142
+        }
+      ],
+      "popularity": {
+        "value": 124060,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "the-river",
+      "name": "The River",
+      "type": "film",
+      "year": 1938,
+      "runtimeMin": 31,
+      "genres": [
+        "Documentaries",
+        "History",
+        "Nature"
+      ],
+      "moods": [
+        "Poetic",
+        "Informative"
+      ],
+      "synopsis": "A poetic portrait of the Mississippi River, from the logging and cotton that built America to the floods and erosion that followed.",
+      "cast": [
+        "Thomas Chalmers"
+      ],
+      "directors": [
+        "Pare Lorentz"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "No content concerns"
+      },
+      "backdrop": "/stills/the-river.jpg",
+      "poster": "/posters/the-river.jpg",
+      "posterCredit": {
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Film_Poster_for_%22The_River%22_-_NARA_-_95115895.jpg"
+      },
+      "previewStart": 561,
+      "externalIds": {
+        "wikidata": "Q2067313",
+        "imdb": "tt0029490",
+        "tmdb": "movie/119767"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Made by the United States government, so it is not protected by US copyright."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "the-river-1938",
+          "file": "The River 1938.mp4",
+          "durationSec": 1873,
+          "subtitles": [
+            {
+              "file": "The_River_audio.asr.srt",
+              "lang": "en",
+              "label": "English (auto-generated)"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 1704,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "plow-that-broke-the-plains",
+      "name": "The Plow That Broke the Plains",
+      "type": "film",
+      "year": 1936,
+      "runtimeMin": 25,
+      "genres": [
+        "Documentaries",
+        "History",
+        "Nature"
+      ],
+      "moods": [
+        "Poetic",
+        "Informative"
+      ],
+      "synopsis": "How decades of overgrazing and wheat farming stripped the Great Plains and helped cause the Dust Bowl.",
+      "cast": [
+        "Thomas Chalmers"
+      ],
+      "directors": [
+        "Pare Lorentz"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "No content concerns"
+      },
+      "backdrop": "/stills/plow-that-broke-the-plains.jpg",
+      "previewStart": 457,
+      "externalIds": {
+        "wikidata": "Q2480639",
+        "imdb": "tt0122662",
+        "tmdb": "movie/145053"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Made by the United States government, so it is not protected by US copyright."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "gov.archives.arc.13595",
+          "file": "gov.archives.arc.13595_512kb.mp4",
+          "durationSec": 1524
+        }
+      ],
+      "popularity": {
+        "value": 6002,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "battle-of-san-pietro",
+      "name": "The Battle of San Pietro",
+      "type": "film",
+      "year": 1945,
+      "runtimeMin": 32,
+      "genres": [
+        "Documentaries",
+        "History",
+        "War"
+      ],
+      "moods": [
+        "Gritty",
+        "Harrowing"
+      ],
+      "synopsis": "John Huston's US Army film of the costly fight for a small Italian village in late 1943, shot close to the front line.",
+      "cast": [
+        "John Huston"
+      ],
+      "directors": [
+        "John Huston"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Realistic war violence"
+      },
+      "backdrop": "/stills/battle-of-san-pietro.jpg",
+      "previewStart": 1196,
+      "externalIds": {
+        "wikidata": "Q1216011",
+        "imdb": "tt0036630",
+        "tmdb": "movie/84701"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Made by the United States government, so it is not protected by US copyright."
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "battle_of_san_pietro",
+          "file": "battle_of_san_pietro_512kb.mp4",
+          "durationSec": 1930
+        }
+      ],
+      "popularity": {
+        "value": 58663,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "type": "film",
+      "year": 2010,
+      "runtimeMin": 15,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Adventure",
+        "Short Films"
+      ],
+      "moods": [
+        "Emotional",
+        "Epic"
+      ],
+      "synopsis": "A lone young woman searches a harsh fantasy world for the baby dragon she rescued and lost.",
+      "cast": [
+        "Halina Reijn",
+        "Thom Hoffman"
+      ],
+      "directors": [
+        "Colin Levy"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Fantasy violence"
+      },
+      "backdrop": "/stills/sintel.jpg",
+      "poster": "/posters/sintel.jpg",
+      "posterCredit": {
+        "licence": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sintel_poster.jpg"
+      },
+      "previewStart": 266,
+      "externalIds": {
+        "wikidata": "Q925587",
+        "imdb": "tt1727587",
+        "tmdb": "movie/45745"
+      },
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | www.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "Sintel",
+          "file": "sintel-2048-surround.mp4",
+          "durationSec": 888
+        }
+      ],
+      "popularity": {
+        "value": 1015317,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "elephants-dream",
+      "name": "Elephants Dream",
+      "type": "film",
+      "year": 2006,
+      "runtimeMin": 11,
+      "genres": [
+        "Animation",
+        "Sci-Fi",
+        "Short Films"
+      ],
+      "moods": [
+        "Surreal",
+        "Mind-Bending"
+      ],
+      "synopsis": "Two men explore a vast, shifting machine. The older one, Proog, insists it is real; the younger one, Emo, is not so sure. The first Blender open movie.",
+      "cast": [
+        "Tygo Gernandt",
+        "Cas Jansen"
+      ],
+      "directors": [
+        "Bassam Kurdali"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Mild menace"
+      },
+      "backdrop": "/stills/elephants-dream.jpg",
+      "previewStart": 405,
+      "externalIds": {
+        "wikidata": "Q825197",
+        "imdb": "tt0807840",
+        "tmdb": "movie/9761"
+      },
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | www.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "ElephantsDream",
+          "file": "ed_1024.mp4",
+          "durationSec": 654
+        }
+      ],
+      "popularity": {
+        "value": 3900763,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "cosmos-laundromat",
+      "name": "Cosmos Laundromat",
+      "type": "film",
+      "year": 2015,
+      "runtimeMin": 12,
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Comedy",
+        "Short Films"
+      ],
+      "moods": [
+        "Quirky",
+        "Surreal"
+      ],
+      "synopsis": "On a desolate island, a suicidal sheep named Franck meets a strange salesman who offers him the gift of a lifetime: as many lives as he wants.",
+      "cast": [
+        "Pierre Bokma",
+        "Reinout Scholten van Aschat"
+      ],
+      "directors": [
+        "Mathieu Auvray"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Themes of suicide"
+      },
+      "backdrop": "/stills/cosmos-laundromat.jpg",
+      "poster": "/posters/cosmos-laundromat.jpg",
+      "posterCredit": {
+        "licence": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:CosmosLaundromatPoster.jpg"
+      },
+      "previewStart": 219,
+      "externalIds": {
+        "wikidata": "Q20968125",
+        "imdb": "tt4957236",
+        "tmdb": "movie/358332"
+      },
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | cloud.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "internet-archive",
+          "identifier": "CosmosLaundromatFirstCycle",
+          "file": "Cosmos Laundromat - First Cycle (1080p).mp4",
+          "durationSec": 731,
+          "subtitles": [
+            {
+              "file": "CosmosLaundromat-FirstCycle1080p.en.srt",
+              "lang": "en",
+              "label": "English"
+            },
+            {
+              "file": "CosmosLaundromat-FirstCycle1080p.es.srt",
+              "lang": "es",
+              "label": "Spanish"
+            },
+            {
+              "file": "CosmosLaundromat-FirstCycle1080p.fr.srt",
+              "lang": "fr",
+              "label": "French"
+            },
+            {
+              "file": "CosmosLaundromat-FirstCycle1080p.it.srt",
+              "lang": "it",
+              "label": "Italian"
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 355535,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "big-buck-bunny",
+      "name": "Big Buck Bunny",
+      "type": "film",
+      "year": 2008,
+      "runtimeMin": 11,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Kids & Family",
+        "Short Films"
+      ],
+      "moods": [
+        "Silly",
+        "Feel-Good"
+      ],
+      "synopsis": "A gentle giant of a rabbit just wants a quiet morning with the butterflies, until three bullying rodents push him a little too far.",
+      "cast": [],
+      "directors": [
+        "Sacha Goedegebure"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Very mild slapstick"
+      },
+      "backdrop": "/stills/bbb-meadow.jpg",
+      "poster": "/posters/big-buck-bunny.jpg",
+      "posterCredit": {
+        "licence": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Big_buck_bunny_poster_big.jpg"
+      },
+      "previewStart": 115,
+      "externalIds": {
+        "wikidata": "Q282456",
+        "imdb": "tt1254207",
+        "tmdb": "movie/10378"
+      },
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | www.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "direct",
+          "kind": "dash",
+          "url": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+          "host": "Akamai (DASH reference stream)",
+          "durationSec": 635
+        },
+        {
+          "provider": "direct",
+          "kind": "hls",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "host": "Mux (HLS test stream)",
+          "durationSec": 635
+        }
+      ]
+    },
+    {
+      "id": "tears-of-steel",
+      "name": "Tears of Steel",
+      "type": "film",
+      "year": 2012,
+      "runtimeMin": 12,
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Short Films"
+      ],
+      "moods": [
+        "Thrilling",
+        "Futuristic"
+      ],
+      "synopsis": "In a future Amsterdam overrun by robots, a group of scientists tries to save the world by re-staging a painful breakup from the past.",
+      "cast": [
+        "Derek de Lint",
+        "Sergio Hasselbaink",
+        "Rogier Schippers",
+        "Vanja Rukavina"
+      ],
+      "directors": [
+        "Ian Hubert"
+      ],
+      "rating": {
+        "label": "M",
+        "source": "Reelhouse advisory",
+        "note": "Sci-fi violence"
+      },
+      "backdrop": "/stills/tos-trio.jpg",
+      "poster": "/posters/tears-of-steel.jpg",
+      "posterCredit": {
+        "licence": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tos-poster.png"
+      },
+      "previewStart": 232,
+      "externalIds": {
+        "wikidata": "Q1173161",
+        "imdb": "tt2285752",
+        "tmdb": "movie/133701"
+      },
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | www.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "sources": [
+        {
+          "provider": "direct",
+          "kind": "hls",
+          "url": "https://test-streams.mux.dev/tos_ismc/main.m3u8",
+          "host": "Mux (HLS test stream, with subtitles)",
+          "durationSec": 734
+        }
+      ]
+    },
+    {
+      "id": "superman-fleischer",
+      "name": "Superman: The Fleischer Cartoons",
+      "type": "series",
+      "year": 1941,
+      "genres": [
+        "Animation",
+        "Action",
+        "Sci-Fi",
+        "Classics",
+        "TV Series"
+      ],
+      "moods": [
+        "Thrilling",
+        "Retro"
+      ],
+      "synopsis": "The Man of Steel's first animated adventures: lush, art-deco shorts from Fleischer Studios in which Superman takes on mad scientists, robots and runaway monsters to save Lois Lane and Metropolis.",
+      "cast": [
+        "Bud Collyer",
+        "Joan Alexander",
+        "Jackson Beck"
+      ],
+      "directors": [
+        "Dave Fleischer"
+      ],
+      "rating": {
+        "label": "PG",
+        "source": "Reelhouse advisory",
+        "note": "Animated action violence"
+      },
+      "backdrop": "/stills/superman-fleischer.jpg",
+      "previewStart": 384,
+      "externalIds": {},
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "episodes": [
+        {
+          "number": 1,
+          "name": "The Mad Scientist",
+          "runtimeMin": 10,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_1941",
+              "file": "superman_1941_512kb.mp4",
+              "durationSec": 621
+            }
+          ],
+          "synopsis": "A scientist threatens to wreck Metropolis with his electrothanasia ray, and Lois Lane goes after the story."
+        },
+        {
+          "number": 2,
+          "name": "The Mechanical Monsters",
+          "runtimeMin": 10,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_the_mechanical_monsters",
+              "file": "superman_the_mechanical_monsters_512kb.mp4",
+              "durationSec": 615
+            }
+          ],
+          "synopsis": "Giant flying robots rob banks across the city, and one of them carries Lois away."
+        },
+        {
+          "number": 3,
+          "name": "Billion Dollar Limited",
+          "runtimeMin": 8,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_billion_dollar_limited",
+              "file": "billion_dollar_limited.mp4",
+              "durationSec": 505
+            }
+          ],
+          "synopsis": "Bandits attack a train carrying gold bullion to the mint, with Lois on board."
+        },
+        {
+          "number": 4,
+          "name": "The Arctic Giant",
+          "runtimeMin": 9,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_arctic_giant",
+              "file": "arctic_giant.mp4",
+              "durationSec": 513
+            }
+          ],
+          "synopsis": "A dinosaur frozen in Siberian ice thaws out in a Metropolis museum and goes on the rampage."
+        },
+        {
+          "number": 5,
+          "name": "The Bulleteers",
+          "runtimeMin": 8,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_bulleteers",
+              "file": "bulleteers.mp4",
+              "durationSec": 477
+            }
+          ],
+          "synopsis": "A gang in a rocket-powered car blasts through the city and demands the treasury's money."
+        },
+        {
+          "number": 6,
+          "name": "The Magnetic Telescope",
+          "runtimeMin": 8,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Superman_The_Magnetic_Telescope",
+              "file": "Superman_The_Magnetic_Telescope_512kb.mp4",
+              "durationSec": 460
+            }
+          ],
+          "synopsis": "A scientist's giant magnet pulls a comet towards the Earth."
+        },
+        {
+          "number": 7,
+          "name": "Electric Earthquake",
+          "runtimeMin": 9,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "superman_electric_earthquake",
+              "file": "superman_electric_earthquake_512kb.mp4",
+              "durationSec": 523
+            }
+          ],
+          "synopsis": "A scientist threatens to sink Manhattan with man-made earthquakes unless the island is handed over."
+        }
+      ],
+      "popularity": {
+        "value": 529104,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "caminandes",
+      "name": "Caminandes",
+      "type": "series",
+      "year": 2013,
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Kids & Family",
+        "Short Films",
+        "TV Series"
+      ],
+      "moods": [
+        "Silly",
+        "Feel-Good"
+      ],
+      "synopsis": "Koro the llama lives in Patagonia and will do anything to get to the greener grass, or the berries, on the other side.",
+      "cast": [],
+      "directors": [
+        "Pablo Vazquez"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "Slapstick"
+      },
+      "backdrop": "/stills/caminandes.jpg",
+      "previewStart": 27,
+      "externalIds": {
+        "wikidata": "Q19481039"
+      },
+      "licence": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "basis": "Released under a Creative Commons Attribution licence.",
+        "attribution": "© Blender Foundation | www.blender.org"
+      },
+      "addedAt": "2026-12-18",
+      "episodes": [
+        {
+          "number": 1,
+          "name": "Llama Drama",
+          "runtimeMin": 2,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Caminandes1LlamaDrama",
+              "file": "01_llama_drama_1080p.mp4",
+              "durationSec": 90
+            }
+          ],
+          "synopsis": "Koro tries to cross a road, but a fence stands in his way."
+        },
+        {
+          "number": 2,
+          "name": "Gran Dillama",
+          "runtimeMin": 2,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Caminandes2GranDillama",
+              "file": "02_gran_dillama_1080p.mp4",
+              "durationSec": 146
+            }
+          ],
+          "synopsis": "Koro wants the grass on the other side of an electric fence."
+        },
+        {
+          "number": 3,
+          "name": "Llamigos",
+          "runtimeMin": 3,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "CaminandesLlamigos",
+              "file": "Caminandes_ Llamigos-1080p.mp4",
+              "durationSec": 150
+            }
+          ],
+          "synopsis": "Winter is coming, and Koro meets Oti, a pesky penguin after the same berries."
+        }
+      ],
+      "popularity": {
+        "value": 33136,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    },
+    {
+      "id": "beverly-hillbillies",
+      "name": "The Beverly Hillbillies",
+      "type": "series",
+      "year": 1962,
+      "genres": [
+        "Comedy",
+        "Classics",
+        "TV Series"
+      ],
+      "moods": [
+        "Silly",
+        "Feel-Good",
+        "Retro"
+      ],
+      "synopsis": "After striking oil on his land in the Ozarks, Jed Clampett moves his family into a Beverly Hills mansion, next door to the banker who looks after their millions. Season 1.",
+      "cast": [
+        "Buddy Ebsen",
+        "Irene Ryan",
+        "Donna Douglas",
+        "Max Baer Jr.",
+        "Raymond Bailey"
+      ],
+      "directors": [
+        "Richard Whorf"
+      ],
+      "creators": [
+        "Paul Henning"
+      ],
+      "rating": {
+        "label": "G",
+        "source": "Reelhouse advisory",
+        "note": "No content concerns"
+      },
+      "backdrop": "/stills/beverly-hillbillies.jpg",
+      "previewStart": 671,
+      "externalIds": {
+        "wikidata": "Q941737",
+        "imdb": "tt0055662",
+        "tmdb": "tv/1930"
+      },
+      "licence": {
+        "name": "Public domain",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "basis": "Public domain in the United States: its copyright was not renewed or it was published without a valid notice."
+      },
+      "addedAt": "2026-12-18",
+      "episodes": [
+        {
+          "number": 1,
+          "name": "The Clampetts Strike Oil",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+              "file": "BH01_The_Clampetts_Strike_Oil.mp4",
+              "durationSec": 1492,
+              "subtitles": [
+                {
+                  "file": "BH01_The_Clampetts_Strike_Oil.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ],
+          "synopsis": "Jed Clampett strikes oil while hunting and the family heads for California."
+        },
+        {
+          "number": 2,
+          "name": "Beverly Hillbillies Ep02 Getting Settled",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep02_Getting_Settled",
+              "file": "BH02_Getting_Settled.mp4",
+              "durationSec": 1494,
+              "subtitles": [
+                {
+                  "file": "BH02_Getting_Settled.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Meanwhile, Back at the Cabin",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep03_Meanwhile_Back_At_The_Cabin",
+              "file": "BH03_Meanwhile_Back_At_The_Cabin.mp4",
+              "durationSec": 1504,
+              "subtitles": [
+                {
+                  "file": "BH03_Meanwhile_Back_At_The_Cabin.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "The Clampetts Meet Mrs. Drysdale",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep04_The_Clampetts_Meet_Mrs_Drysdale",
+              "file": "BH04_The_Clampetts_Meet_Mrs_Drysdale.mp4",
+              "durationSec": 1522,
+              "subtitles": [
+                {
+                  "file": "BH04_The_Clampetts_Meet_Mrs_Drysdale.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "name": "Jed Buys Stock",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep05_Jed_Buys_Stock",
+              "file": "BH05_Jed_Buys_Stock.mp4",
+              "durationSec": 1509,
+              "subtitles": [
+                {
+                  "file": "BH05_Jed_Buys_Stock.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "name": "Trick or Treat",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+              "file": "BH06_Trick_Or_Treat.mp4",
+              "durationSec": 1513,
+              "subtitles": [
+                {
+                  "file": "BH06_Trick_Or_Treat.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "name": "The Servants",
+          "runtimeMin": 25,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep07_The_Servants",
+              "file": "BH07_The_Servants.mp4",
+              "durationSec": 1500,
+              "subtitles": [
+                {
+                  "file": "BH07_The_Servants.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "name": "Jethro Goes to School",
+          "runtimeMin": 26,
+          "sources": [
+            {
+              "provider": "internet-archive",
+              "identifier": "Beverly_Hillbillies_Ep08_Jethro_Goes_To_School",
+              "file": "BH08_Jethro_Goes_To_School.mp4",
+              "durationSec": 1532,
+              "subtitles": [
+                {
+                  "file": "BH08_Jethro_Goes_To_School.autogenerated.vtt",
+                  "lang": "en",
+                  "label": "English (auto-generated)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "popularity": {
+        "value": 193049,
+        "source": "Internet Archive views",
+        "asOf": "2026-12-18"
+      }
+    }
+  ]
+}

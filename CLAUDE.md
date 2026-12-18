@@ -137,10 +137,13 @@ sections whenever something changes.
 - `index.html`: the L Duhigg one-page site. **Rewritten 2026-12-16 as an AI automation agency for trades (Liam wants to sell many automations, not just quoting): quote follow-ups, quoting agent, staff knowledge base, enquiry replies, reminders/admin, custom; prices shown: $500+$200/mo and $2,500+$400/mo. Not live yet (needs GitHub Pages or a host).** Single file, no build step.
   Fonts: Bricolage Grotesque (display) + Figtree (body). Colours: harbour teal
   `#0d5c63`, sun yellow `#f2b84b`, paper `#f4f6f5`. Has a dark mode.
-- `reelhouse/` (2026-12-18): a Netflix-style streaming demo app Liam asked for
-  (Next.js 16 + Tailwind + TypeScript). Original name "Reelhouse", open-licence
-  sample films only, no Netflix assets. `cd reelhouse && npm install && npm run dev`.
-  Not a web-design pitch. See `reelhouse/README.md`.
+- `reelhouse/` (2026-12-18): Netflix-style streaming app Liam asked for (Next.js 16 +
+  Tailwind + TypeScript + SQLite). **Rebuilt same day as a real platform:** accounts,
+  profiles, 28 real legal titles (US public domain or Creative Commons, from the
+  Internet Archive, plus Blender DASH/HLS streams), all 44 sources checked playing.
+  Current popular movies only via TMDB (trailer + where to watch; needs a free
+  TMDB key, not tested live). Movie Nova / pirate sites refused. Not a web-design
+  pitch. See `reelhouse/README.md`.
 - `.claude/skills/reverse-engineer-anything` (2026-12-18): the REA skill from
   morluto/rea. Its MCP tools are not installed (`npx rea-agents setup`).
 - Work goes on a `claude/...` branch, then gets merged to `main`.

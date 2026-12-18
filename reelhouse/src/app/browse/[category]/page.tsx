@@ -5,6 +5,7 @@ import { BrowseView } from "@/components/browse/BrowseView";
 import { RowSkeleton } from "@/components/browse/TmdbRow";
 import { MyListView } from "@/components/browse/MyListView";
 import { CATEGORY_LABELS, getFeatured, getRows, type Category } from "@/lib/catalog";
+import { getCatalog } from "@/server/catalog";
 
 const CATEGORIES = ["series", "films", "new", "my-list"] as const;
 type Slug = (typeof CATEGORIES)[number];
@@ -47,5 +48,6 @@ async function Category({ params }: PageProps<"/browse/[category]">) {
   const { category } = await params;
   if (!isSlug(category)) notFound();
   if (category === "my-list") return <MyListView />;
-  return <BrowseView featured={getFeatured(category)} rows={getRows(category)} />;
+  const catalog = await getCatalog();
+  return <BrowseView featured={getFeatured(catalog, category)} rows={getRows(catalog, category)} />;
 }

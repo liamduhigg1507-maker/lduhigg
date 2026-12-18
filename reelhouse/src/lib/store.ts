@@ -1,57 +1,140 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Profile, WatchProgress } from "./types";
+import type { Account, Profile, Rating, Recommendation, WatchProgress } from "./types";
 
 /**
- * Tiny localStorage-backed store. Everything is per browser; there is no
- * account system. Hooks use useSyncExternalStore so server HTML and the first
- * client render agree (the server snapshot is always the empty value).
+ * Client state backed by the API. The account, profiles and each profile's
+ * library (watchlist, ratings, progress, history) live in the database; this
+ * module keeps a copy in memory, updates it optimistically and syncs writes.
+ * The chosen profile is remembered per device, like a TV app.
  */
 
-const PREFIX = "reelhouse:";
-const EVENT = "reelhouse-store";
+export type { Rating };
 
-const cache = new Map<string, { raw: string | null; value: unknown }>();
-
-function read<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(PREFIX + key);
-  } catch {
-    return fallback;
-  }
-  const hit = cache.get(key);
-  if (hit && hit.raw === raw) return hit.value as T;
-  let value: T = fallback;
-  if (raw !== null) {
-    try {
-      value = JSON.parse(raw) as T;
-    } catch {
-      value = fallback;
-    }
-  }
-  cache.set(key, { raw, value });
-  return value;
+interface Library {
+  watchlist: string[];
+  ratings: Record<string, Rating>;
+  progress: Record<string, WatchProgress>;
+  history: { titleId: string; episode: number | null; watchedAt: number; finished: boolean }[];
 }
 
-function write<T>(key: string, value: T): void {
-  try {
-    window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
-  } catch {
-    // Private mode or quota: keep going without persistence.
-  }
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: key }));
+interface Recs {
+  items: Recommendation[];
+  because?: { titleId: string; items: string[] };
+}
+
+interface State {
+  status: "loading" | "signed-out" | "ready" | "error";
+  account: Account | null;
+  profiles: Profile[];
+  activeProfileId: string | null;
+  libraries: Record<string, Library>;
+  recs: Record<string, Recs>;
+}
+
+let state: State = { status: "loading", account: null, profiles: [], activeProfileId: null, libraries: {}, recs: {} };
+const listeners = new Set<() => void>();
+let started = false;
+
+function set(patch: Partial<State> | ((s: State) => Partial<State>)): void {
+  state = { ...state, ...(typeof patch === "function" ? patch(state) : patch) };
+  for (const l of listeners) l();
 }
 
 function subscribe(onChange: () => void): () => void {
-  window.addEventListener(EVENT, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(EVENT, onChange);
-    window.removeEventListener("storage", onChange);
-  };
+  listeners.add(onChange);
+  if (!started) {
+    started = true;
+    void refreshSession();
+  }
+  return () => listeners.delete(onChange);
+}
+
+const SERVER_STATE: State = { status: "loading", account: null, profiles: [], activeProfileId: null, libraries: {}, recs: {} };
+
+function useStore<T>(select: (s: State) => T): T {
+  return useSyncExternalStore(
+    subscribe,
+    () => select(state),
+    () => select(SERVER_STATE),
+  );
+}
+
+/* ---------- API ---------- */
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
+async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(path, {
+    ...init,
+    headers: { "Content-Type": "application/json", ...(init.headers ?? {}) },
+    credentials: "same-origin",
+  });
+  const body = (await res.json().catch(() => ({}))) as T & { error?: string };
+  if (!res.ok) {
+    if (res.status === 401 && state.account) set({ status: "signed-out", account: null, profiles: [], libraries: {}, recs: {} });
+    throw new ApiError(body.error ?? `Request failed (${res.status})`, res.status);
+  }
+  return body;
+}
+
+const activeKey = (accountId: string) => `reelhouse:active-profile:${accountId}`;
+
+function rememberedProfile(account: Account, profiles: Profile[]): string | null {
+  try {
+    const id = window.localStorage.getItem(activeKey(account.id));
+    return profiles.some((p) => p.id === id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+async function refreshSession(): Promise<void> {
+  try {
+    const { account, profiles } = await api<{ account: Account | null; profiles: Profile[] }>("/api/auth/me");
+    if (!account) return set({ status: "signed-out", account: null, profiles: [] });
+    const activeProfileId = rememberedProfile(account, profiles);
+    set({ status: "ready", account, profiles, activeProfileId });
+    if (activeProfileId) void loadLibrary(activeProfileId);
+  } catch {
+    set({ status: "error" });
+  }
+}
+
+/* ---------- Account ---------- */
+
+export function useAuth() {
+  const status = useStore((s) => s.status);
+  const account = useStore((s) => s.account);
+  return { status, account };
+}
+
+export async function signUp(email: string, password: string): Promise<void> {
+  const { account, profiles } = await api<{ account: Account; profiles: Profile[] }>("/api/auth/signup", { method: "POST", body: JSON.stringify({ email, password }) });
+  set({ status: "ready", account, profiles, activeProfileId: null, libraries: {}, recs: {} });
+}
+
+export async function signIn(email: string, password: string): Promise<void> {
+  const { account, profiles } = await api<{ account: Account; profiles: Profile[] }>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+  set({ status: "ready", account, profiles, activeProfileId: null, libraries: {}, recs: {} });
+}
+
+export async function signOut(): Promise<void> {
+  await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+  set({ status: "signed-out", account: null, profiles: [], activeProfileId: null, libraries: {}, recs: {} });
+}
+
+export function retrySession(): void {
+  set({ status: "loading" });
+  void refreshSession();
 }
 
 /** True once the component has hydrated; false during SSR and the hydration render. */
@@ -64,123 +147,171 @@ export function useHydrated(): boolean {
 }
 const noopSubscribe = () => () => {};
 
-function useStored<T>(key: string | null, fallback: T): T {
-  return useSyncExternalStore(
-    subscribe,
-    () => (key ? read(key, fallback) : fallback),
-    () => fallback,
-  );
-}
-
 /* ---------- Profiles ---------- */
 
-export const DEFAULT_PROFILES: Profile[] = [
-  { id: "p1", name: "Alex", avatar: 0, kids: false },
-  { id: "p2", name: "Sam", avatar: 1, kids: false },
-  { id: "p3", name: "Jordan", avatar: 2, kids: false },
-  { id: "kids", name: "Kids", avatar: 3, kids: true },
-];
-
-const EMPTY_PROFILES: Profile[] = [];
-
-export function getProfiles(): Profile[] {
-  return read<Profile[] | null>("profiles", null) ?? DEFAULT_PROFILES;
-}
-
 export function useProfiles(): Profile[] {
-  const stored = useStored<Profile[] | null>("profiles", null);
-  const hydrated = useHydrated();
-  if (!hydrated) return EMPTY_PROFILES;
-  return stored ?? DEFAULT_PROFILES;
+  return useStore((s) => s.profiles);
 }
 
-export function saveProfiles(profiles: Profile[]): void {
-  write("profiles", profiles);
+/** Save the whole profile list (add, edit, delete). Resolves with the saved list. */
+export async function saveProfiles(profiles: Profile[]): Promise<Profile[]> {
+  const previous = state.profiles;
+  set({ profiles });
+  try {
+    const res = await api<{ profiles: Profile[] }>("/api/profiles", { method: "PUT", body: JSON.stringify({ profiles }) });
+    set((s) => ({ profiles: res.profiles, activeProfileId: res.profiles.some((p) => p.id === s.activeProfileId) ? s.activeProfileId : null }));
+    return res.profiles;
+  } catch (err) {
+    set({ profiles: previous });
+    throw err;
+  }
 }
 
 export function useActiveProfile(): Profile | null {
-  const id = useStored<string | null>("active-profile", null);
-  const profiles = useProfiles();
-  return profiles.find((p) => p.id === id) ?? null;
+  return useStore((s) => s.profiles.find((p) => p.id === s.activeProfileId) ?? null);
 }
 
 export function setActiveProfile(id: string | null): void {
-  if (id) seedDemoProgress(id);
-  write("active-profile", id);
+  if (state.account) {
+    try {
+      if (id) window.localStorage.setItem(activeKey(state.account.id), id);
+      else window.localStorage.removeItem(activeKey(state.account.id));
+    } catch {}
+  }
+  set({ activeProfileId: id });
+  if (id) void loadLibrary(id);
 }
 
-/* ---------- My List ---------- */
+/* ---------- Library ---------- */
+
+const EMPTY_LIBRARY: Library = { watchlist: [], ratings: {}, progress: {}, history: [] };
+const loading = new Map<string, Promise<Library>>();
+
+/** Load a profile's library once (shared promise). The player awaits this to resume. */
+export function loadLibrary(profileId: string, force = false): Promise<Library> {
+  if (!force && state.libraries[profileId]) return Promise.resolve(state.libraries[profileId]);
+  const pending = loading.get(profileId);
+  if (pending && !force) return pending;
+  const p = api<Library>(`/api/profiles/${profileId}/library`)
+    .then((lib) => {
+      set((s) => ({ libraries: { ...s.libraries, [profileId]: lib } }));
+      void loadRecommendations(profileId);
+      return lib;
+    })
+    .catch(() => EMPTY_LIBRARY)
+    .finally(() => loading.delete(profileId));
+  loading.set(profileId, p);
+  return p;
+}
+
+function patchLibrary(profileId: string, fn: (lib: Library) => Library): void {
+  set((s) => ({ libraries: { ...s.libraries, [profileId]: fn(s.libraries[profileId] ?? EMPTY_LIBRARY) } }));
+}
+
+export function useLibraryLoaded(profileId: string | undefined): boolean {
+  return useStore((s) => (profileId ? Boolean(s.libraries[profileId]) : false));
+}
 
 const EMPTY_LIST: string[] = [];
 
 export function useMyList(profileId: string | undefined) {
-  const list = useStored<string[]>(profileId ? `list:${profileId}` : null, EMPTY_LIST);
+  const list = useStore((s) => (profileId ? (s.libraries[profileId]?.watchlist ?? EMPTY_LIST) : EMPTY_LIST));
   const toggle = useCallback(
     (titleId: string) => {
       if (!profileId) return;
-      const current = read<string[]>(`list:${profileId}`, []);
-      write(
-        `list:${profileId}`,
-        current.includes(titleId) ? current.filter((x) => x !== titleId) : [titleId, ...current],
-      );
+      const had = (state.libraries[profileId]?.watchlist ?? []).includes(titleId);
+      const apply = (add: boolean) =>
+        patchLibrary(profileId, (lib) => ({ ...lib, watchlist: add ? [titleId, ...lib.watchlist.filter((x) => x !== titleId)] : lib.watchlist.filter((x) => x !== titleId) }));
+      apply(!had);
+      api<{ inList: boolean }>(`/api/profiles/${profileId}/watchlist`, { method: "POST", body: JSON.stringify({ titleId }) })
+        .then((r) => {
+          apply(r.inList);
+          void loadRecommendations(profileId);
+        })
+        .catch(() => apply(had));
     },
     [profileId],
   );
   return { list, toggle, has: (id: string) => list.includes(id) };
 }
 
-/* ---------- Ratings ---------- */
-
-export type Rating = "up" | "down" | "love";
 const EMPTY_RATINGS: Record<string, Rating> = {};
 
 export function useRatings(profileId: string | undefined) {
-  const ratings = useStored<Record<string, Rating>>(profileId ? `ratings:${profileId}` : null, EMPTY_RATINGS);
+  const ratings = useStore((s) => (profileId ? (s.libraries[profileId]?.ratings ?? EMPTY_RATINGS) : EMPTY_RATINGS));
   const rate = useCallback(
     (titleId: string, rating: Rating) => {
       if (!profileId) return;
-      const current = { ...read<Record<string, Rating>>(`ratings:${profileId}`, {}) };
-      if (current[titleId] === rating) delete current[titleId];
-      else current[titleId] = rating;
-      write(`ratings:${profileId}`, current);
+      const before = state.libraries[profileId]?.ratings[titleId];
+      const next = before === rating ? null : rating;
+      const apply = (r: Rating | null | undefined) =>
+        patchLibrary(profileId, (lib) => {
+          const ratings = { ...lib.ratings };
+          if (r) ratings[titleId] = r;
+          else delete ratings[titleId];
+          return { ...lib, ratings };
+        });
+      apply(next);
+      api(`/api/profiles/${profileId}/ratings`, { method: "POST", body: JSON.stringify({ titleId, rating: next }) })
+        .then(() => loadRecommendations(profileId))
+        .catch(() => apply(before));
     },
     [profileId],
   );
   return { ratings, rate };
 }
 
-/* ---------- Watch progress ---------- */
-
 const EMPTY_PROGRESS: Record<string, WatchProgress> = {};
 
 export function useProgress(profileId: string | undefined): Record<string, WatchProgress> {
-  return useStored(profileId ? `progress:${profileId}` : null, EMPTY_PROGRESS);
+  return useStore((s) => (profileId ? (s.libraries[profileId]?.progress ?? EMPTY_PROGRESS) : EMPTY_PROGRESS));
 }
 
 export function getProgress(profileId: string, titleId: string): WatchProgress | undefined {
-  return read<Record<string, WatchProgress>>(`progress:${profileId}`, {})[titleId];
+  return state.libraries[profileId]?.progress[titleId];
 }
 
-export function saveProgress(profileId: string, titleId: string, p: Omit<WatchProgress, "at">): void {
-  const all = { ...read<Record<string, WatchProgress>>(`progress:${profileId}`, {}) };
-  // Within the last 30 seconds counts as finished: drop it from Continue Watching.
-  if (p.d > 0 && p.d - p.t < 30) delete all[titleId];
-  else if (p.t > 5) all[titleId] = { ...p, at: Date.now() };
-  write(`progress:${profileId}`, all);
+/**
+ * Save the playback position locally and on the server. `beacon` uses
+ * sendBeacon so the last position survives the tab closing.
+ */
+export function saveProgress(profileId: string, titleId: string, p: Omit<WatchProgress, "at">, { beacon = false } = {}): void {
+  patchLibrary(profileId, (lib) => {
+    const progress = { ...lib.progress };
+    if (p.d > 0 && p.d - p.t < 30) delete progress[titleId];
+    else if (p.t > 5) progress[titleId] = { ...p, at: Date.now() };
+    return { ...lib, progress };
+  });
+  const url = `/api/profiles/${profileId}/progress`;
+  const body = JSON.stringify({ titleId, t: p.t, d: p.d, episode: p.episode });
+  if (beacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
+    navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }));
+    return;
+  }
+  fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
 }
 
-/** Give a brand-new profile a couple of half-watched titles so the row isn't empty. */
-function seedDemoProgress(profileId: string): void {
-  if (read<boolean>(`seeded:${profileId}`, false)) return;
-  const kids = getProfiles().find((p) => p.id === profileId)?.kids;
-  const now = Date.now();
-  const seed: Record<string, WatchProgress> = kids
-    ? { "big-buck-bunny": { t: 240, d: 635, at: now - 3600e3 } }
-    : {
-        "tears-of-steel": { t: 310, d: 734, at: now - 3600e3 },
-        "lantern-keepers": { t: 140, d: 734, at: now - 7200e3, episode: 2 },
-        "big-buck-bunny": { t: 420, d: 635, at: now - 86400e3 },
-      };
-  write(`progress:${profileId}`, { ...seed, ...read(`progress:${profileId}`, {}) });
-  write(`seeded:${profileId}`, true);
+/* ---------- Recommendations ---------- */
+
+const EMPTY_RECS: Recs = { items: [] };
+
+async function loadRecommendations(profileId: string): Promise<void> {
+  try {
+    const recs = await api<Recs>(`/api/profiles/${profileId}/recommendations`);
+    set((s) => ({ recs: { ...s.recs, [profileId]: recs } }));
+  } catch {}
+}
+
+export function useRecommendations(profileId: string | undefined): Recs {
+  return useStore((s) => (profileId ? (s.recs[profileId] ?? EMPTY_RECS) : EMPTY_RECS));
+}
+
+/** Personal match score for a title, if there's enough signal to compute one. */
+export function useMatch(profileId: string | undefined, titleId: string): number | undefined {
+  return useStore((s) => (profileId ? s.recs[profileId]?.items.find((r) => r.titleId === titleId)?.match : undefined));
+}
+
+/** Refresh recommendations after watching (called when the player closes). */
+export function refreshLibrary(profileId: string): void {
+  void loadLibrary(profileId, true);
 }

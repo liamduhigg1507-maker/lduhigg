@@ -6,11 +6,12 @@ import { cx, lengthLabel } from "@/lib/format";
 import type { Title, WatchProgress } from "@/lib/types";
 import { Artwork } from "../Artwork";
 import { AutoPreview } from "../AutoPreview";
-import { HdBadge, MatchScore, MaturityBadge, Top10Badge } from "../Badges";
+import { MatchScore, MaturityBadge, Top10Badge } from "../Badges";
 import { ChevronDownIcon, VolumeIcon } from "../icons";
 import { useBrowse } from "./BrowseProvider";
 import { CircleButton, MyListButton, PlayCircle, RateButton } from "./TitleActions";
-import { top10Rank } from "@/lib/catalog";
+import { useMatch } from "@/lib/store";
+import { useCatalog } from "../CatalogProvider";
 
 interface Props {
   title: Title;
@@ -98,7 +99,9 @@ function HoverPreview({
   onClose: () => void;
   progress?: WatchProgress;
 }) {
-  const { openTitle } = useBrowse();
+  const { openTitle, profile } = useBrowse();
+  const { top10Rank } = useCatalog();
+  const match = useMatch(profile?.id, title.id);
   const [shown, setShown] = useState(false);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -188,15 +191,15 @@ function HoverPreview({
         </div>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
-          <MatchScore value={title.match} />
+          {match !== undefined && <MatchScore value={match} />}
           <MaturityBadge rating={title.maturity} />
           <span className="text-white/80">{lengthLabel(title)}</span>
-          <HdBadge />
+          {title.availability === "external" && <span className="text-white/60">Trailer · Where to watch</span>}
         </div>
 
         {rank && (
           <p className="flex items-center gap-1.5 text-[13px] font-semibold">
-            <Top10Badge className="text-lg" /> #{rank} in {title.type === "series" ? "Series" : "Films"} Today
+            <Top10Badge className="text-lg" /> #{rank} Most Viewed
           </p>
         )}
 

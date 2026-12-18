@@ -35,6 +35,24 @@ export function CircleButton({
 }
 
 export function PlayCircle({ title, className, onClick }: { title: Title; className?: string; onClick?: () => void }) {
+  const { openTitle } = useBrowse();
+  // Titles Reelhouse can't stream open their details (trailer + where to watch) instead.
+  if (title.availability === "external") {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          onClick?.();
+          openTitle(title);
+        }}
+        aria-label={`${title.name}: trailer and where to watch`}
+        title="Trailer and where to watch"
+        className={cx("grid shrink-0 place-items-center rounded-full bg-white text-black transition hover:bg-white/80", className)}
+      >
+        <PlayIcon className="h-1/2 w-1/2 translate-x-[6%]" />
+      </button>
+    );
+  }
   return (
     <Link
       href={watchHref(title)}

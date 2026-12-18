@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { useActiveProfile, useHydrated } from "@/lib/store";
+import { useActiveProfile, useAuth } from "@/lib/store";
 import type { Profile, Title } from "@/lib/types";
 import { TitleModal } from "./TitleModal";
 
@@ -27,15 +27,15 @@ const KIDS_RATINGS = new Set(["G", "PG"]);
 
 export function BrowseProvider({ children }: { children: ReactNode }) {
   const profile = useActiveProfile();
-  const hydrated = useHydrated();
+  const { status } = useAuth();
   const router = useRouter();
   const [modalTitle, setModalTitle] = useState<Title | null>(null);
   const [query, setQuery] = useState("");
 
-  // No profile chosen yet: go back to "Who's watching?".
+  // Signed out, or no profile chosen yet: go back to sign in / "Who's watching?".
   useEffect(() => {
-    if (hydrated && !profile) router.replace("/");
-  }, [hydrated, profile, router]);
+    if (status === "signed-out" || (status === "ready" && !profile)) router.replace("/");
+  }, [status, profile, router]);
 
   const canSee = useCallback((t: Title) => !profile?.kids || KIDS_RATINGS.has(t.maturity), [profile?.kids]);
   const openTitle = useCallback((t: Title) => setModalTitle(t), []);

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { catalog } from "@/lib/catalog";
 import { cx } from "@/lib/format";
-import { setActiveProfile, useProfiles } from "@/lib/store";
+import { setActiveProfile, signOut, useProfiles } from "@/lib/store";
+import { useCatalog } from "../CatalogProvider";
 import { Avatar } from "../Avatar";
 import { BellIcon, ChevronDownIcon, CloseIcon, PencilIcon, SearchIcon } from "../icons";
 import { Logo } from "../Logo";
@@ -175,16 +175,16 @@ function Notifications() {
   const { openTitle, canSee } = useBrowse();
   const [open, setOpen] = useState(false);
   const ref = useDismiss(open, () => setOpen(false));
-  const items = catalog.titles.filter((t) => t.isNew && canSee(t)).slice(0, 4);
+  const { catalog } = useCatalog();
+  // Most recently added titles.
+  const items = [...catalog.titles]
+    .filter(canSee)
+    .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
+    .slice(0, 4);
   return (
     <div ref={ref} className="relative hidden sm:block">
-      <button type="button" aria-label={`Notifications (${items.length} new)`} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative">
+      <button type="button" aria-label="Recently added" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative">
         <BellIcon className="h-6 w-6" />
-        {items.length > 0 && (
-          <span className="absolute -right-1.5 -top-1 rounded-full bg-[var(--color-ember)] px-1 text-[10px] font-bold leading-4 text-[#141414]">
-            {items.length}
-          </span>
-        )}
       </button>
       {open && (
         <ul className="absolute right-0 top-10 w-80 border-t-2 border-white bg-black/95 text-sm shadow-2xl">
@@ -198,7 +198,7 @@ function Notifications() {
                 }}
                 className="w-full px-4 py-3 text-left hover:bg-white/10"
               >
-                <p className="font-semibold">New Arrival</p>
+                <p className="font-semibold">Recently Added</p>
                 <p className="text-white/70">{t.name}</p>
               </button>
             </li>
@@ -268,6 +268,17 @@ function ProfileMenu() {
               className="w-full border-t border-white/15 px-4 py-3 text-center hover:underline"
             >
               Switch profile
+            </button>
+            <button
+              role="menuitem"
+              type="button"
+              onClick={async () => {
+                await signOut();
+                router.push("/");
+              }}
+              className="w-full border-t border-white/15 px-4 py-3 text-center hover:underline"
+            >
+              Sign out of Reelhouse
             </button>
           </div>
         </div>

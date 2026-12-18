@@ -19,14 +19,6 @@ export function MatchScore({ value, className }: { value: number; className?: st
   return <span className={cx("font-semibold text-[var(--color-match)]", className)}>{value}% Match</span>;
 }
 
-export function HdBadge() {
-  return (
-    <span className="rounded-[3px] border border-white/40 px-1 text-[0.65em] font-semibold leading-[1.5] text-white/80">
-      HD
-    </span>
-  );
-}
-
 export function Top10Badge({ className }: { className?: string }) {
   return (
     <span

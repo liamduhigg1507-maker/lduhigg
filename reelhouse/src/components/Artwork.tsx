@@ -13,13 +13,13 @@ interface Props {
 }
 
 /**
- * Title artwork. Uses the title's still when it has one; made-up demo titles
- * get generated art from their palette, so no third-party posters are needed.
+ * Title artwork: the poster or backdrop when there is one, otherwise generated
+ * art (seeded from the id) with the title's name.
  */
 export function Artwork({ title, variant = "card", sizes, priority, className, showName = variant !== "backdrop" }: Props) {
   const src = variant === "poster" && title.poster ? title.poster : title.image;
-  const [a, b, c] = title.palette;
   const seed = hash(title.id);
+  const [a, b, c] = PALETTES[seed % PALETTES.length];
   // Callers may position the artwork absolutely; otherwise it's the positioning context.
   const positioned = /(^|\s)(absolute|fixed)(\s|$)/.test(className ?? "") ? "" : "relative";
 
@@ -49,14 +49,6 @@ export function Artwork({ title, variant = "card", sizes, priority, className, s
         </div>
       )}
 
-      {title.original && showName && (
-        <span
-          aria-hidden
-          className="absolute left-2 top-2 grid h-5 w-5 place-items-center rounded-[5px] bg-[var(--color-ember)] text-[11px] font-black text-[#141414] shadow"
-        >
-          R
-        </span>
-      )}
 
       {showName && (
         <div
@@ -112,6 +104,13 @@ function GeneratedPattern({ seed, color }: { seed: number; color: string }) {
     </svg>
   );
 }
+
+const PALETTES: [string, string, string][] = [
+  ["#1b1f2a", "#3b4a6b", "#ff6a3d"],
+  ["#1f1a17", "#5a3d2b", "#f2b84b"],
+  ["#121c1c", "#1f4d4f", "#8fd3c7"],
+  ["#1d1424", "#4b2a5c", "#e889c4"],
+];
 
 function hash(s: string): number {
   let h = 7;

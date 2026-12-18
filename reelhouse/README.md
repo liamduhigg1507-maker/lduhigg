@@ -1,8 +1,9 @@
 # Reelhouse
 
-A responsive, Netflix-style streaming web app built with Next.js (App Router),
-Tailwind CSS and TypeScript. It plays openly licensed sample films. It uses no
-proprietary assets, DRM streams or streaming-service trademarks.
+A Netflix-style streaming platform built with Next.js (App Router), Tailwind CSS,
+TypeScript and SQLite. Every title that plays is a real film or show that may be
+streamed legally: public domain in the United States, or Creative Commons. It uses
+no streaming-service assets, no DRM bypassing and no unauthorised sources.
 
 ## Run it
 
@@ -11,63 +12,90 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Production build:
+Open http://localhost:3000, create an account, pick a profile. Production:
+`npm run build && npm start`.
 
-```bash
-npm run build && npm start
-```
-
-Checks: `npx tsc --noEmit` (zero errors) and `npm run lint` (clean).
+Checks: `npm run typecheck`, `npm run lint`, `npm run check:sources` (checks every
+video and subtitle file is reachable right now).
 
 ## What's in it
 
-| Route | What it does |
-| --- | --- |
-| `/` | "Who's watching?" profile picker. Add, edit and delete profiles; Kids profiles only see G and PG titles. |
-| `/browse` | Home: hero banner with a muted auto-preview, Play and More Info, then carousels: Continue Watching, Trending, Top 10, My List, Only on Reelhouse and genre rows. |
-| `/browse/series`, `/films`, `/new` | Same layout, filtered. |
-| `/browse/my-list` | Grid of titles you've added. |
-| `/watch/[id]` | Full-screen HTML5 player for MP4 and HLS. Add `?e=2` for an episode. |
+- **Accounts and profiles.** Email and password (scrypt-hashed), httpOnly session
+  cookie, up to 5 profiles. Kids profiles only see G and PG titles. Each profile
+  has preferences: autoplay previews, subtitle language.
+- **Catalogue.** 28 titles: 25 films (Charade, His Girl Friday, Night of the
+  Living Dead, The General, Nosferatu, Sintel, documentaries and more) and 3
+  series (Fleischer Superman, Caminandes, The Beverly Hillbillies). Real metadata:
+  directors and IDs from Wikidata, runtimes from the files, posters from Wikimedia
+  Commons, backdrops are frames from the films. Top 10 uses real Internet Archive
+  view counts.
+- **Browse.** Hero with muted preview, Continue Watching, Top Picks, Because You
+  Watched, Trending on Reelhouse, Top 10, Recently Added, My List, genre rows,
+  hover cards, details modal, full-text search (titles, people, genres, synopses).
+- **Details.** Synopsis, cast, director, rating, episodes, More Like This, and
+  where the video comes from: provider, licence and reason, source page, and a
+  live availability check.
+- **Player.** MP4, HLS (hls.js) and DASH (dash.js). Quality, audio track and
+  subtitle menus, speed, ±10 s, volume, full screen, scrubbing, resume, next
+  episode, automatic fallback to a backup source, error and loading states.
+  Keys: Space/K, ←/→, ↑/↓, F, M, C, Esc.
+- **Personal data in the database:** watchlist, ratings, progress, history.
+  Recommendations are worked out from each profile's own viewing and ratings.
+- **Current popular films (optional).** With a TMDB key, a row of what's popular
+  now appears. These can't be streamed here, so they show the official trailer and
+  where to watch them legally in your region (JustWatch data via TMDB). Built but
+  not tested against the live TMDB API.
 
-- **Navbar:** transparent over the hero, solid `#141414` once you scroll. Has search (titles, cast, genres, moods), a notifications menu and a profile switcher.
-- **Hover cards:** on mouse devices, hovering a card for about half a second opens a bigger preview card. It shows a muted clip, Play, Add to My List, Like, More Info, match score, maturity badge, length and moods. On touch screens, tapping opens the details modal.
-- **Details modal:** preview header, metadata, cast and genres, an episode list for series, More Like This, and the licence for the video.
-- **Player:** hls.js for HLS (native HLS only where Media Source isn't available, e.g. older iPhones), quality levels, subtitles, speed, ±10 s, volume, full screen, scrubbing with time preview, auto-hiding controls and resume from where you left off. Keys: Space/K play, ←/→ seek, ↑/↓ volume, F full screen, M mute, C subtitles, Esc back.
-- **Saved per browser** (localStorage, per profile): profiles, My List, likes and watch progress. There is no account system.
-- Muted previews are skipped for users with reduced motion or data saver turned on.
-
-## Data
-
-- `src/data/catalog.json`: mock metadata for 22 titles, the sample streams, and the Trending and Top 10 lists. It is checked at load time in `src/lib/catalog.ts`.
-- Four titles are real open films or footage (Tears of Steel, Big Buck Bunny, Sintel, and the CC0 "Bloom" clip). The rest are made-up demo titles. They use generated artwork and play one of the sample streams.
-- `public/stills/`: frames taken from those open films.
-
-### Optional TMDB row
-
-Copy `.env.example` to `.env.local` and set `TMDB_API_KEY` (or `TMDB_ACCESS_TOKEN`).
-A "Popular on TMDB This Week" row then appears with real posters and descriptions. TMDB has no video, so those titles play a sample stream. The footer adds TMDB's required credit. Without a key the row is simply left out. This path was built but not tested against the live API.
-
-## Video sources and licences
-
-| Stream | Source | Licence |
-| --- | --- | --- |
-| Tears of Steel (HLS, with subtitles) | Blender Foundation, via Mux test streams | CC BY 3.0 |
-| Big Buck Bunny (HLS) | Blender Foundation, via Mux test streams | CC BY 3.0 |
-| Sintel, Big Buck Bunny (10-second MP4 clips) | Blender Foundation, via test-videos.co.uk | CC BY 3.0 |
-| Flower (5-second MP4) | MDN Web Docs examples | CC0 |
-
-Those hosts are third-party test servers. For anything public, copy the files to
-your own storage or CDN and update `streams` in `catalog.json`.
-
-## Project layout
+## How it fits together
 
 ```
-src/app/            routes (profile picker, browse, category, watch, not-found)
-src/components/     Artwork, Avatar, AutoPreview, badges, icons, logo, profile picker
-src/components/browse/  navbar, hero, rows, hover card, modal, search, My List
-src/components/player/  VideoPlayer
-src/lib/            catalogue, TMDB client, HLS/MP4 attach, localStorage store, formatting
+content/catalog.json          the content manifest: titles, metadata, sources, licences
+src/server/db.ts              SQLite (better-sqlite3): titles + FTS5 search, users,
+                              sessions, profiles, watchlist, ratings, progress, history,
+                              availability checks
+src/server/catalog/           load + validate manifests, sync them into the DB, read the catalogue
+src/server/providers/         provider registry
+  internet-archive.ts           playback: archive.org files
+  direct.ts                     playback: HLS/DASH/MP4 URLs from rights holders (rejects DRM)
+  tmdb.ts                       metadata only: popular titles, trailers, where to watch
+src/server/auth.ts, library.ts, recommend.ts, availability.ts
+src/app/api/                  REST API (auth, profiles, library, catalog, search,
+                              titles, availability, subtitles, providers, trending, admin)
+src/lib/attach-stream.ts      one Engine over MP4 / hls.js / dash.js
+src/lib/store.ts              client state, backed by the API
+src/components/               UI (browse, modal, player, profiles, auth)
+scripts/                      catalog:sync, check:sources
 ```
 
-This app uses Next.js 16 with `cacheComponents`. Route `params` are read inside
-`<Suspense>`, and the TMDB fetch uses `"use cache"`.
+The database is created on first run in `data/` (git-ignored) and the manifests
+are imported automatically. Credentials never reach the browser.
+
+### Adding a title
+
+Add an entry to `content/catalog.json` (or a new `*.json` file in `content/`).
+Each source names a provider:
+
+```json
+{ "provider": "internet-archive", "identifier": "<item>", "file": "<file.mp4>", "durationSec": 5400 }
+{ "provider": "direct", "kind": "hls", "url": "https://…/master.m3u8", "host": "…", "durationSec": 600 }
+```
+
+Only add titles you have the right to stream, with a `licence` that says why.
+The manifest is validated on load (unknown providers, missing licences and bad
+URLs are refused). Then run `npm run check:sources`. A new provider is one adapter
+in `src/server/providers/` registered in `index.ts`.
+
+### Environment variables
+
+See `.env.example`. All are optional: `TMDB_API_KEY` or `TMDB_ACCESS_TOKEN`,
+`TMDB_REGION` (default AU), `ADMIN_TOKEN`, `DATABASE_PATH`, `CONTENT_DIR`.
+
+## Rights notes
+
+- Public-domain status is checked for the **United States**. Some titles may still
+  be in copyright elsewhere. Check your local law before running this publicly.
+- Ratings are Reelhouse advisories, not official classifications.
+- DRM-protected streams are not supported and are refused by the `direct` provider.
+- Video is streamed straight from the Internet Archive and the rights holders'
+  test servers (Akamai, Mux). For a public service, host copies yourself.
+- Some subtitles are auto-generated and labelled as such.

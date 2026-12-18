@@ -1,13 +1,12 @@
 "use client";
 
-import type Hls from "hls.js";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { attachStream } from "@/lib/attach-stream";
-import { getStream } from "@/lib/catalog";
+import { attachStream, type Engine, type MediaTrack } from "@/lib/attach-stream";
+import { sourcesFor } from "@/lib/catalog";
 import { cx, formatClock } from "@/lib/format";
-import { getProgress, saveProgress, useActiveProfile } from "@/lib/store";
+import { loadLibrary, refreshLibrary, saveProgress, useActiveProfile } from "@/lib/store";
 import type { Title } from "@/lib/types";
 import {
   ArrowLeftIcon,
@@ -36,6 +35,7 @@ interface Level {
 interface TextTrack {
   index: number;
   label: string;
+  lang?: string;
 }
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
@@ -44,23 +44,31 @@ const HIDE_AFTER_MS = 3000;
 export function VideoPlayer({ title, episode }: Props) {
   const router = useRouter();
   const profile = useActiveProfile();
-  const stream = getStream(title.streamId);
-  const ep = title.episodes?.find((e) => e.number === episode);
+  const epNumber = title.type === "series" ? (episode ?? 1) : undefined;
+  const ep = title.episodes?.find((e) => e.number === epNumber);
   const nextEp = ep && title.episodes?.find((e) => e.number === ep.number + 1);
+  const sources = sourcesFor(title, epNumber);
+  // Sources are tried in order; a fatal error moves on to the next one.
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const stream = sources[sourceIndex];
 
   const shell = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const hlsRef = useRef<Hls | null>(null);
+  const engine = useRef<Engine | null>(null);
+  /** Position to carry over when switching to a backup source. */
+  const carryOver = useRef<number | null>(null);
+  const subtitlePrefApplied = useRef(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(stream.durationSec);
+  const [duration, setDuration] = useState(stream?.durationSec ?? 0);
   const [buffered, setBuffered] = useState(0);
   const [volume, setVolume] = useState(1);
   const [muted, setMuted] = useState(false);
   const [waiting, setWaiting] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(stream ? null : "No authorised playback source is available for this title.");
+  const [notice, setNotice] = useState<string | null>(null);
   const [ended, setEnded] = useState(false);
   const [controls, setControls] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
@@ -70,12 +78,18 @@ export function VideoPlayer({ title, episode }: Props) {
   const [activeHeight, setActiveHeight] = useState<number | null>(null);
   const [subs, setSubs] = useState<TextTrack[]>([]);
   const [sub, setSub] = useState(-1);
+  const [audioTracks, setAudioTracks] = useState<TextTrack[]>([]);
+  const [audio, setAudio] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [scrub, setScrub] = useState<number | null>(null);
   const [hover, setHover] = useState<{ x: number; t: number } | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   const profileId = profile?.id;
+  const subtitleLangRef = useRef(profile?.prefs.subtitleLang ?? null);
+  useEffect(() => {
+    subtitleLangRef.current = profile?.prefs.subtitleLang ?? null;
+  });
   const heading = ep ? `${title.name}` : title.name;
   const subheading = ep ? `E${ep.number} "${ep.name}"` : null;
 
@@ -83,76 +97,114 @@ export function VideoPlayer({ title, episode }: Props) {
 
   useEffect(() => {
     const v = video.current;
-    if (!v) return;
+    if (!v || !stream) return;
+    let cancelled = false;
     setError(null);
     setEnded(false);
     setWaiting(true);
-    const saved = profileId ? getProgress(profileId, title.id) : undefined;
-    const sameEpisode = !saved?.episode || saved.episode === (episode ?? saved.episode);
-    const resumeAt = saved && sameEpisode && saved.t > 5 && saved.t < saved.d - 20 ? saved.t : 0;
 
-    const detach = attachStream(v, stream, {
-      startPosition: resumeAt,
-      onFatalError: setError,
-      onHls: (hls, H) => {
-        hlsRef.current = hls;
-        hls.on(H.Events.MANIFEST_PARSED, (_e, data) => {
-          setLevels(
-            data.levels
-              .map((l, index) => ({ index, height: l.height }))
-              .filter((l) => l.height > 0)
-              .sort((a, b) => b.height - a.height),
-          );
-        });
-        hls.on(H.Events.LEVEL_SWITCHED, (_e, data) => setActiveHeight(hls.levels[data.level]?.height ?? null));
-        hls.on(H.Events.SUBTITLE_TRACKS_UPDATED, (_e, data) =>
-          setSubs(trackLabels(data.subtitleTracks.map((t) => ({ lang: t.lang, name: t.name })))),
-        );
-      },
-    });
+    (async () => {
+      // Resume from the saved position: wait for the library on a direct page load.
+      let resumeAt = 0;
+      if (carryOver.current !== null) {
+        resumeAt = carryOver.current;
+        carryOver.current = null;
+      } else if (profileId) {
+        const saved = (await loadLibrary(profileId)).progress[title.id];
+        if (cancelled) return;
+        // "Play" on a series with no episode picked continues the episode in progress.
+        if (title.type === "series" && episode === undefined && saved?.episode && saved.episode !== 1) {
+          router.replace(`/watch/${title.id}?e=${saved.episode}`);
+          return;
+        }
+        if (saved && saved.episode === epNumber && saved.t > 5 && saved.t < saved.d - 20) resumeAt = saved.t;
+      }
 
-    // Native HLS (Safari) and MP4: read text tracks from the element.
-    const onTracks = () => {
-      if (hlsRef.current) return;
-      const all = Array.from(v.textTracks);
-      const labels = trackLabels(all.map((t) => ({ lang: t.language, name: t.label })));
-      setSubs(labels.filter((_, i) => all[i].kind === "subtitles" || all[i].kind === "captions"));
-    };
-    v.textTracks.addEventListener?.("addtrack", onTracks);
-
-    // Autoplay once the source is ready. If the browser blocks it (e.g. a
-    // direct page load with sound), the big play button shows instead.
-    v.autoplay = true;
+      // Autoplay once the source is ready. If the browser blocks it (e.g. a
+      // direct page load with sound), the big play button shows instead.
+      v.autoplay = true;
+      engine.current = attachStream(v, stream, {
+        startPosition: resumeAt,
+        onLevels: setLevels,
+        onLevelSwitched: setActiveHeight,
+        onAudioTracks: (tracks, current) => {
+          setAudioTracks(trackLabels(tracks));
+          setAudio(current);
+        },
+        onTextTracks: (tracks: MediaTrack[]) => {
+          const labelled = trackLabels(tracks);
+          setSubs(labelled);
+          // Turn on the profile's preferred subtitles the first time tracks show up.
+          const lang = subtitleLangRef.current?.toLowerCase();
+          if (subtitlePrefApplied.current || !lang) return;
+          const match = labelled.find((t) => t.lang?.toLowerCase().startsWith(lang));
+          if (!match) return;
+          subtitlePrefApplied.current = true;
+          queueMicrotask(() => {
+            engine.current?.setTextTrack(match.index);
+            setSub(match.index);
+          });
+        },
+        onFatalError: (message) => {
+          if (cancelled) return;
+          if (sourceIndex + 1 < sources.length) {
+            // Try the next authorised source from where we were.
+            carryOver.current = v.currentTime > 1 ? v.currentTime : resumeAt;
+            setNotice(`${stream.providerName} didn't respond, so we switched to a backup source.`);
+            setSourceIndex((i) => i + 1);
+          } else {
+            setError(message);
+          }
+        },
+      });
+    })();
 
     return () => {
-      v.textTracks.removeEventListener?.("addtrack", onTracks);
-      hlsRef.current = null;
+      cancelled = true;
       setLevels([]);
       setSubs([]);
-      detach();
+      setAudioTracks([]);
+      setSub(-1);
+      engine.current?.destroy();
+      engine.current = null;
     };
     // `attempt` re-runs this to retry after an error.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stream, title.id, episode, profileId, attempt]);
+
+  // Hide the "switched source" notice after a few seconds.
+  useEffect(() => {
+    if (!notice) return;
+    const id = setTimeout(() => setNotice(null), 6000);
+    return () => clearTimeout(id);
+  }, [notice]);
 
   /* ---------- Progress saving ---------- */
 
-  const persist = useCallback(() => {
-    const v = video.current;
-    if (!v || !profileId || !Number.isFinite(v.duration)) return;
-    saveProgress(profileId, title.id, { t: v.currentTime, d: v.duration, episode });
-  }, [profileId, title.id, episode]);
+  const persist = useCallback(
+    (beacon = false) => {
+      const v = video.current;
+      if (!v || !profileId || !Number.isFinite(v.duration) || v.duration === 0 || v.currentTime === 0) return;
+      saveProgress(profileId, title.id, { t: v.currentTime, d: v.duration, episode: epNumber }, { beacon });
+    },
+    [profileId, title.id, epNumber],
+  );
 
   useEffect(() => {
     const id = setInterval(() => {
       if (video.current && !video.current.paused) persist();
-    }, 5000);
-    window.addEventListener("pagehide", persist);
+    }, 10_000);
+    const onHide = () => persist(true);
+    window.addEventListener("pagehide", onHide);
     return () => {
       clearInterval(id);
-      window.removeEventListener("pagehide", persist);
+      window.removeEventListener("pagehide", onHide);
       persist();
     };
   }, [persist]);
+
+  // Leaving the player: refresh Continue Watching and recommendations.
+  useEffect(() => () => void (profileId && setTimeout(() => refreshLibrary(profileId), 500)), [profileId]);
 
   /* ---------- Controls visibility ---------- */
 
@@ -215,22 +267,20 @@ export function VideoPlayer({ title, episode }: Props) {
   }, []);
 
   const chooseSub = useCallback((index: number) => {
+    subtitlePrefApplied.current = true;
     setSub(index);
-    const hls = hlsRef.current;
-    if (hls) {
-      hls.subtitleTrack = index;
-      hls.subtitleDisplay = index >= 0;
-    } else if (video.current) {
-      Array.from(video.current.textTracks).forEach((t, i) => {
-        t.mode = i === index ? "showing" : "disabled";
-      });
-    }
+    engine.current?.setTextTrack(index);
+    setMenu(null);
+  }, []);
+
+  const chooseAudio = useCallback((index: number) => {
+    setAudio(index);
+    engine.current?.setAudioTrack(index);
     setMenu(null);
   }, []);
 
   const chooseLevel = useCallback((index: number) => {
-    const hls = hlsRef.current;
-    if (hls) hls.currentLevel = index; // -1 = automatic
+    engine.current?.setLevel(index); // -1 = automatic
     setLevel(index);
     setMenu(null);
   }, []);
@@ -366,7 +416,7 @@ export function VideoPlayer({ title, episode }: Props) {
         onPlaying={() => setWaiting(false)}
         onCanPlay={() => setWaiting(false)}
         onLoadedData={() => setWaiting(false)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || stream.durationSec)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || stream?.durationSec || 0)}
         onDurationChange={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onProgress={(e) => {
@@ -381,7 +431,6 @@ export function VideoPlayer({ title, episode }: Props) {
           setEnded(true);
           persist();
         }}
-        onError={() => !hlsRef.current && setError("This video couldn't be loaded.")}
       />
 
       {/* Buffering spinner */}
@@ -409,8 +458,19 @@ export function VideoPlayer({ title, episode }: Props) {
           <div>
             <p className="text-xl font-semibold">Something went wrong</p>
             <p className="mt-2 text-white/70">{error}</p>
+            {stream && (
+              <p className="mt-2 text-sm text-white/50">
+                Source: {stream.providerName}
+                {sources.length > 1 ? ` (tried ${sources.length} sources)` : ""}
+              </p>
+            )}
             <div className="mt-6 flex justify-center gap-3">
-              <button type="button" onClick={() => setAttempt((a) => a + 1)} className="rounded bg-white px-5 py-2 font-semibold text-black hover:bg-white/80">
+              <button
+                type="button"
+                onClick={() => {
+                  setSourceIndex(0);
+                  setAttempt((a) => a + 1);
+                }} className="rounded bg-white px-5 py-2 font-semibold text-black hover:bg-white/80">
                 Try again
               </button>
               <button type="button" onClick={goBack} className="rounded border border-white/50 px-5 py-2 hover:border-white">
@@ -441,6 +501,12 @@ export function VideoPlayer({ title, episode }: Props) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {notice && (
+        <div role="status" className="absolute left-1/2 top-20 z-40 -translate-x-1/2 rounded bg-black/85 px-4 py-2 text-sm shadow-lg">
+          {notice}
         </div>
       )}
 
@@ -531,11 +597,22 @@ export function VideoPlayer({ title, episode }: Props) {
           )}
 
           <div className="relative">
-            <ControlButton label="Subtitles" onClick={() => setMenu(menu === "subs" ? null : "subs")} active={sub >= 0}>
+            <ControlButton label={audioTracks.length > 1 ? "Audio and subtitles" : "Subtitles (c)"} onClick={() => setMenu(menu === "subs" ? null : "subs")} active={sub >= 0}>
               <SubtitlesIcon className="h-7 w-7 sm:h-8 sm:w-8" />
             </ControlButton>
             {menu === "subs" && (
-              <Menu title="Subtitles">
+              <Menu title={audioTracks.length > 1 ? "Audio & Subtitles" : "Subtitles"}>
+                {audioTracks.length > 1 && (
+                  <>
+                    <li className="px-4 pb-1 pt-2 text-xs uppercase tracking-wider text-white/50">Audio</li>
+                    {audioTracks.map((a) => (
+                      <MenuItem key={`a${a.index}`} selected={audio === a.index} onClick={() => chooseAudio(a.index)}>
+                        {a.label}
+                      </MenuItem>
+                    ))}
+                    <li className="border-t border-white/10 px-4 pb-1 pt-2 text-xs uppercase tracking-wider text-white/50">Subtitles</li>
+                  </>
+                )}
                 <MenuItem selected={sub === -1} onClick={() => chooseSub(-1)}>
                   Off
                 </MenuItem>
@@ -571,6 +648,11 @@ export function VideoPlayer({ title, episode }: Props) {
                   ))}
                 </li>
                 <li className="border-t border-white/10 px-4 pb-1 pt-2 text-xs uppercase tracking-wider text-white/50">Quality</li>
+                {stream && (
+                  <li className="border-t border-white/10 px-4 py-2 text-xs text-white/50">
+                    Streaming from {stream.providerName} ({stream.kind.toUpperCase()})
+                  </li>
+                )}
                 {levels.length ? (
                   <>
                     <MenuItem selected={level === -1} onClick={() => chooseLevel(-1)}>
@@ -583,7 +665,7 @@ export function VideoPlayer({ title, episode }: Props) {
                     ))}
                   </>
                 ) : (
-                  <li className="px-4 py-2 text-sm text-white/50">{stream.kind === "mp4" ? "Single-quality MP4" : "Chosen by your browser"}</li>
+                  <li className="px-4 py-2 text-sm text-white/50">{stream?.kind === "mp4" ? "Single quality (archive MP4)" : "Chosen by your browser"}</li>
                 )}
               </Menu>
             )}
@@ -599,7 +681,7 @@ export function VideoPlayer({ title, episode }: Props) {
 }
 
 /** "en" + "from webvtt" -> "English"; a second English track becomes "English (ttml)". */
-function trackLabels(tracks: { lang?: string; name?: string }[]): TextTrack[] {
+function trackLabels(tracks: MediaTrack[]): TextTrack[] {
   let names: Intl.DisplayNames | null = null;
   try {
     names = new Intl.DisplayNames(["en-AU"], { type: "language" });
@@ -607,9 +689,14 @@ function trackLabels(tracks: { lang?: string; name?: string }[]): TextTrack[] {
     names = null;
   }
   const seen = new Map<string, number>();
-  return tracks.map((t, index) => {
+  return tracks.map((t) => {
+    const index = t.index;
     let base = t.name || `Track ${index + 1}`;
-    if (t.lang) {
+    // Unlabelled test-stream tracks are named after their format ("from webvtt", "ttml").
+    const format = !t.lang && /\b(webvtt|ttml)\b/i.exec(base)?.[1];
+    if (format) base = `Subtitles (${format.toUpperCase() === "WEBVTT" ? "WebVTT" : "TTML"})`;
+    // Keep descriptive labels like "English (auto-generated)"; otherwise name the language.
+    if (t.lang && !/\(.+\)/.test(base)) {
       try {
         base = names?.of(t.lang) ?? base;
       } catch {
@@ -618,7 +705,7 @@ function trackLabels(tracks: { lang?: string; name?: string }[]): TextTrack[] {
     }
     const count = (seen.get(base) ?? 0) + 1;
     seen.set(base, count);
-    return { index, label: count > 1 && t.name ? `${base} (${t.name})` : base };
+    return { index, lang: t.lang, label: count > 1 && t.name ? `${base} (${t.name})` : base };
   });
 }
 

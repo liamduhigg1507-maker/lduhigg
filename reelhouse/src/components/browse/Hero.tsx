@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { top10Rank } from "@/lib/catalog";
 import { cx } from "@/lib/format";
 import type { Title } from "@/lib/types";
 import { Artwork } from "../Artwork";
+import { useCatalog } from "../CatalogProvider";
 import { AutoPreview } from "../AutoPreview";
 import { Top10Badge } from "../Badges";
 import { InfoIcon, PlayIcon, ReplayIcon, VolumeIcon } from "../icons";
@@ -18,7 +18,8 @@ export function Hero({ title }: { title: Title }) {
   const [playing, setPlaying] = useState(false);
   const [played, setPlayed] = useState(false);
   const [round, setRound] = useState(0);
-  const rank = top10Rank(title.id);
+  const rank = useCatalog().top10Rank(title.id);
+  const external = title.availability === "external";
 
   return (
     <section aria-label={`Featured: ${title.name}`} className="relative h-[78vh] min-h-[460px] w-full sm:h-[56.25vw] sm:max-h-[90vh]">
@@ -36,14 +37,9 @@ export function Hero({ title }: { title: Title }) {
       </div>
 
       <div className="absolute bottom-[22%] left-[4%] right-[4%] flex flex-col items-start sm:right-auto sm:max-w-[42%] sm:bottom-[32%]">
-        {title.original && (
-          <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.3em] text-white/80 sm:text-sm">
-            <span className="grid h-5 w-5 place-items-center rounded-[5px] bg-[var(--color-ember)] text-[11px] font-black tracking-normal text-[#141414]">
-              R
-            </span>
-            {title.type === "series" ? "SERIES" : "FILM"}
-          </p>
-        )}
+        <p className="mb-2 text-xs font-bold tracking-[0.3em] text-white/80 sm:text-sm">
+          {title.type === "series" ? "SERIES" : "FILM"} · {title.year}
+        </p>
         <h1
           className={cx(
             "font-display font-black uppercase leading-[0.9] tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)] transition-all duration-700",
@@ -55,7 +51,7 @@ export function Hero({ title }: { title: Title }) {
         </h1>
         {rank && (
           <p className="mt-4 flex items-center gap-2 text-[clamp(0.95rem,1.5vw,1.4rem)] font-semibold drop-shadow">
-            <Top10Badge className="text-[1.6em]" /> #{rank} in {title.type === "series" ? "Series" : "Films"} Today
+            <Top10Badge className="text-[1.6em]" /> #{rank} Most Viewed
           </p>
         )}
         <p
@@ -67,12 +63,22 @@ export function Hero({ title }: { title: Title }) {
           {title.synopsis}
         </p>
         <div className="mt-5 flex gap-3">
-          <Link
-            href={watchHref(title)}
-            className="flex items-center gap-2 rounded bg-white px-5 py-2 text-base font-bold text-black transition hover:bg-white/75 sm:px-7 sm:py-2.5 sm:text-lg"
-          >
-            <PlayIcon className="h-6 w-6 sm:h-7 sm:w-7" /> Play
-          </Link>
+          {external ? (
+            <button
+              type="button"
+              onClick={() => openTitle(title)}
+              className="flex items-center gap-2 rounded bg-white px-5 py-2 text-base font-bold text-black transition hover:bg-white/75 sm:px-7 sm:py-2.5 sm:text-lg"
+            >
+              <PlayIcon className="h-6 w-6 sm:h-7 sm:w-7" /> Trailer
+            </button>
+          ) : (
+            <Link
+              href={watchHref(title)}
+              className="flex items-center gap-2 rounded bg-white px-5 py-2 text-base font-bold text-black transition hover:bg-white/75 sm:px-7 sm:py-2.5 sm:text-lg"
+            >
+              <PlayIcon className="h-6 w-6 sm:h-7 sm:w-7" /> Play
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => openTitle(title)}
