@@ -4,6 +4,12 @@ Read this first. It's the running memory for Liam's website business, so a new
 session doesn't have to start from zero. Update the "Status" and "Decisions"
 sections whenever something changes.
 
+## Standing rule
+
+- Liam dropped the *website-design business* for good. Don't pitch websites to
+  clients or plan a web-design business. (Exception, 2026-12-16: the one-page
+  `index.html` is now L Duhigg's own page for the AI agency, and Liam asked for it.)
+
 ## Who and what
 
 - **Owner:** Liam Duhigg, sole trader, based in Sydney's south (NSW, Australia).
@@ -121,7 +127,7 @@ sections whenever something changes.
 - Connectors that worked on 2026-11-07: GitHub, Stripe, Gmail, Google Calendar,
   Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
   network error before the network change; check again in a new session.
-- No laptop folders shared via Remote Control yet.
+- Laptop folder shared via Remote Control on 2026-12-18 ("quoting agent" on Liam's MacBook Air); attaching it removed the voice-call button in that chat, so detach when done.
 
 ## The repo
 
@@ -162,3 +168,16 @@ sections whenever something changes.
   Design (UXKIN), audit-suite. Check with ListPlugins whether they're installed.
 - Suggested starting price range (not yet confirmed by Liam): about $800–1,500
   per build, $30–60/month hosting and updates.
+
+## Tools set up
+
+- **treg** (treg.to, a pay-per-call catalog of 4,400+ data and AI tools) set up
+  on 2026-12-16 for team `liamduhigg-s-team`, $1.00 free credit (about $0.999
+  left). Cloud containers are wiped between sessions, so reinstall each time with
+  `curl -fsSL https://treg.to/install.sh | sh -s -- --token <token>`. Ask Liam
+  for the team token; never commit it.
+- Liam mainly wants treg for **content**: reverse-engineering viral TikTok/Reels
+  (pull top videos in a niche, extract hooks and scripts, make new versions).
+  Useful treg skills: `make-ugc`, `doomscroll` (reinstall with
+  `treg skill bootstrap --skills make-ugc,doomscroll`). Video generation costs
+  real money: agree a total with Liam before generating.
