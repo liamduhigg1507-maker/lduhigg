@@ -128,7 +128,7 @@ sections whenever something changes.
 - Connectors that worked on 2026-11-07: GitHub, Stripe, Gmail, Google Calendar,
   Google Drive, Shopify. Canva, HubSpot, Notion, Wix, Square, etc. failed with a
   network error before the network change; check again in a new session.
-- Laptop folder shared via Remote Control on 2026-12-18 ("quoting agent" on Liam's MacBook Air); attaching it removed the voice-call button in that chat, so detach when done.
+- Laptop folder shared via Remote Control on 2026-12-18 ("quoting agent" on Liam's MacBook Air); attaching it removed the voice-call button in that chat, so detach when done. **Detached by Liam 2026-12-18 after clasp work finished.**
 
 ## The repo
 
