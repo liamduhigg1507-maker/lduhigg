@@ -12,8 +12,8 @@
 
 // ---- Edit these for each client ----
 const CONFIG = {
-  tradieName: 'Dave',
-  businessName: 'Kestrel Plumbing',
+  tradieName: 'Your tradie',      // only used if the Quote settings tab is empty
+  businessName: 'Your business', // only used if the Quote settings tab is empty
   sheetName: 'Quotes',
   runHour: 9,                 // daily run, in the spreadsheet's time zone
   steps: [
@@ -97,7 +97,7 @@ function runFollowUps_() {
       if (age < step.day) break;
       const msg = fill(step.text, r);
       const channels = [];
-      if (email) { GmailApp.sendEmail(email, fill(step.subject, r), msg, { name: CONFIG.tradieName + ' at ' + CONFIG.businessName }); channels.push('email'); }
+      if (email) { GmailApp.sendEmail(email, fill(step.subject, r), msg, { name: names_().tradie + ' at ' + names_().business }); channels.push('email'); }
       if (CONFIG.useSms && r[COL.phone]) { if (sendSms(String(r[COL.phone]), msg)) channels.push('SMS'); }
       if (channels.length) {
         sheet.getRange(rowNum, COL.fu1 + s + 1).setValue(fmt(today) + ' (' + channels.join(' + ') + ')');
@@ -132,11 +132,27 @@ function sendSms(phone, body) {
   return res.getResponseCode() === 200;
 }
 
+// Business and tradie name: read from the "Quote settings" tab when filled in, so a new client
+// only edits that tab. Falls back to CONFIG above (used by the follow-up-only kit, which has no such tab).
+function names_() {
+  const out = { tradie: CONFIG.tradieName, business: CONFIG.businessName };
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName('Quote settings');
+    if (sh) sh.getDataRange().getValues().forEach(function (r) {
+      const key = String(r[0]).trim(), val = String(r[1] || '').trim();
+      if (!val) return;
+      if (key === 'Business name') out.business = val;
+      if (key === 'Tradie name') out.tradie = val;
+    });
+  } catch (e) { /* keep CONFIG values */ }
+  return out;
+}
+
 function fill(t, r) {
   const first = String(r[COL.customer] || '').trim().split(/\s+/)[0] || 'there';
   return t.replace(/\{first\}/g, first)
-          .replace(/\{name\}/g, CONFIG.tradieName)
-          .replace(/\{business\}/g, CONFIG.businessName)
+          .replace(/\{name\}/g, names_().tradie)
+          .replace(/\{business\}/g, names_().business)
           .replace(/\{job\}/g, String(r[COL.job] || 'job').trim().toLowerCase());
 }
 
