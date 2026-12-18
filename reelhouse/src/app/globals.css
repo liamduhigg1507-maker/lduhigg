@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-geist-sans), ui-sans-serif, sans-serif;
+}
+
+:root {
+  /* Brand accent: warm ember orange (deliberately not any streaming service's red). */
+  --color-ember: #ff6a3d;
+  --color-match: #46d369;
+}
+
+html {
+  background: #141414;
+  color-scheme: dark;
+}
+
+.font-display {
+  font-stretch: 112%;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+
+/* Captions inside the player. */
+video::cue {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: clamp(16px, 2.4vw, 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
