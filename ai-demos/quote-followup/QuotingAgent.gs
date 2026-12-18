@@ -45,7 +45,8 @@ function addQuotingMenu() {
     .addItem('Draft quote from selected request', 'draftFromSelectedRequest')
     .addItem('Send approved quotes now', 'sendApprovedQuotes')
     .addSeparator()
-    .addItem('Set up (run once)', 'setupQuotingAgent')
+    .addItem('Set up everything (one click)', 'setUpEverything')
+    .addItem('Set up form only', 'setupQuotingAgent')
     .addToUi();
 }
 
@@ -134,6 +135,65 @@ function setupQuotingAgent() {
   Logger.log(msg);
   MailApp.sendEmail(setting_('Owner email (gets the drafts)') || Session.getActiveUser().getEmail(),
     'Quoting agent links', msg);
+}
+
+
+// ---------- one-click client setup ----------
+// Menu: Quoting agent > Set up everything. Does steps 4, 5 and 6 of the client checklist:
+// asks for the AI key (once), builds the form and triggers, and deploys the web app for the
+// "Approve and send" button. If the web app step can't be done, the quote flow still works:
+// the email just says "change Status to Approved" instead of showing the button.
+//
+// The web app step calls the Apps Script API as the person running it, so it needs:
+//  - appsscript.json oauthScopes that include .../auth/script.deployments and .../auth/script.projects
+//    (once oauthScopes is set it must list EVERY scope the project uses), and
+//  - "Google Apps Script API" switched ON at script.google.com/home/usersettings.
+// NOT tested live yet. Test on a second Google account before sending to a client.
+function setUpEverything() {
+  const ui = SpreadsheetApp.getUi();
+  const props = PropertiesService.getScriptProperties();
+  const keyName = QA.provider === 'claude' ? 'ANTHROPIC_API_KEY' : 'GEMINI_API_KEY';
+
+  if (!props.getProperty(keyName)) {
+    const r = ui.prompt('Paste your ' + keyName + ' (kept private in this sheet\'s script settings):');
+    if (r.getSelectedButton() !== ui.Button.OK || !r.getResponseText().trim()) {
+      ui.alert('Stopped: no key added. Run Set up everything again when you have it.');
+      return;
+    }
+    props.setProperty(keyName, r.getResponseText().trim());
+  }
+
+  setupQuotingAgent();
+
+  const web = ensureWebApp_();
+  ui.alert(web.ok
+    ? 'All set. The form link was emailed to you. The Approve and send button is on.'
+    : 'Form is set up and the form link was emailed to you.\n\nThe Approve and send button is NOT on yet: ' + web.reason +
+      '\n\nQuotes still work: change Status to Approved in the Quotes tab to send one.');
+}
+
+function ensureWebApp_() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('WEBAPP_URL')) return { ok: true, url: props.getProperty('WEBAPP_URL') };
+  try {
+    const base = 'https://script.googleapis.com/v1/projects/' + ScriptApp.getScriptId();
+    const call = function (path, body) {
+      const res = UrlFetchApp.fetch(base + path, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        payload: JSON.stringify(body)
+      });
+      if (res.getResponseCode() >= 300) throw new Error(res.getContentText().slice(0, 300));
+      return JSON.parse(res.getContentText());
+    };
+    const version = call('/versions', { description: 'Quoting agent setup' });
+    const dep = call('/deployments', { versionNumber: version.versionNumber, manifestFileName: 'appsscript', description: 'Approve and send button' });
+    const url = 'https://script.google.com/macros/s/' + dep.deploymentId + '/exec';
+    props.setProperty('WEBAPP_URL', url);
+    return { ok: true, url: url };
+  } catch (err) {
+    return { ok: false, reason: String(err && err.message ? err.message : err).slice(0, 300) };
+  }
 }
 
 // ---------- triggers ----------
