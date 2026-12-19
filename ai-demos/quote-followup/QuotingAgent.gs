@@ -476,7 +476,6 @@ function buildQuoteDoc_(req, ai, q) {
   const doc = DocumentApp.create('Quote ' + quoteNo + ' - ' + req.name + ' - ' + ai.title);
   const b = doc.getBody();
   b.setMarginTop(40).setMarginBottom(40).setMarginLeft(48).setMarginRight(48);
-  b.getChild(0).asParagraph().setText('');   // remove the empty starter paragraph look
 
   // Header: logo + business name on the left, contact details on the right.
   const hdr = b.appendTable([['', '']]);
@@ -510,7 +509,6 @@ function buildQuoteDoc_(req, ai, q) {
     para.setAlignment(RIGHT);
     para.editAsText().setFontSize(10).setForegroundColor('#4a4a4a');
   });
-  if (!details.length) rightFirst.setText('');
 
   // Title bar with quote number and dates.
   const bar = b.appendTable([['QUOTE ' + quoteNo, 'Date: ' + d(today) + '    Valid until: ' + d(valid)]]);
@@ -559,7 +557,7 @@ function buildQuoteDoc_(req, ai, q) {
 
   // Payment.
   b.appendParagraph('Payment').setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  b.appendParagraph(String(setting_('Payment terms') || ''));
+  if (String(setting_('Payment terms') || '').trim()) b.appendParagraph(String(setting_('Payment terms')));
   if (String(setting_('Bank details') || '').trim()) b.appendParagraph(String(setting_('Bank details')));
 
   // Accepting the quote.
