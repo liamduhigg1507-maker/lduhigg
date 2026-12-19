@@ -433,43 +433,141 @@ function priceUp_(ai, prices) {
     deposit: round2_(total * depositPct / 100), depositPct };
 }
 
+// Extra settings the quote document can show. Blank ones are simply left off.
+const QA_EXTRA_SETTINGS = [
+  ['Address', ''],
+  ['Email on quotes', ''],
+  ['Website', ''],
+  ['Logo link (Google Drive)', ''],
+  ['Brand colour (hex, e.g. #0d5c63)', '#0d5c63'],
+  ['Bank details', '']
+];
+
+// Adds any missing extra rows to the Quote settings tab, so older copies pick them up too.
+function ensureSettingRows_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(QA.settingsSheet);
+  if (!sh) return;
+  const have = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(r => String(r[0]).trim());
+  QA_EXTRA_SETTINGS.forEach(function (row) {
+    if (have.indexOf(row[0]) === -1) sh.appendRow(row);
+  });
+}
+
+function nextQuoteNumber_() {
+  const props = PropertiesService.getScriptProperties();
+  const n = Number(props.getProperty('quoteCounter') || 0) + 1;
+  props.setProperty('quoteCounter', String(n));
+  return 'Q-' + ('0000' + n).slice(-4);
+}
+
 function buildQuoteDoc_(req, ai, q) {
+  ensureSettingRows_();
   const biz = setting_('Business name');
   const today = new Date();
   const validDays = Number(setting_('Quote valid for (days)')) || 30;
   const valid = new Date(today.getTime() + validDays * 86400000);
   const tz = Session.getScriptTimeZone();
-  const d = dt => Utilities.formatDate(dt, tz, 'd MMM yyyy');
+  const d = dt => Utilities.formatDate(dt, tz, 'd MMMM yyyy');
+  const colourSetting = String(setting_('Brand colour (hex, e.g. #0d5c63)') || '').trim();
+  const brand = /^#[0-9a-fA-F]{6}$/.test(colourSetting) ? colourSetting : '#0d5c63';
+  const RIGHT = DocumentApp.HorizontalAlignment.RIGHT;
+  const quoteNo = nextQuoteNumber_();
 
-  const doc = DocumentApp.create('Quote - ' + req.name + ' - ' + ai.title);
+  const doc = DocumentApp.create('Quote ' + quoteNo + ' - ' + req.name + ' - ' + ai.title);
   const b = doc.getBody();
-  b.appendParagraph(biz).setHeading(DocumentApp.ParagraphHeading.TITLE);
-  const contact = [setting_('Phone'), setting_('ABN') && 'ABN ' + setting_('ABN'),
-    setting_('Licence number') && 'Lic. ' + setting_('Licence number')].filter(String).join('  |  ');
-  if (contact) b.appendParagraph(contact);
-  b.appendParagraph('QUOTE').setHeading(DocumentApp.ParagraphHeading.HEADING1);
-  b.appendParagraph('For: ' + req.name + (req.address ? ', ' + req.address : ''));
-  b.appendParagraph('Date: ' + d(today) + '    Valid until: ' + d(valid));
-  b.appendParagraph(ai.title).setHeading(DocumentApp.ParagraphHeading.HEADING2);
+  b.setMarginTop(40).setMarginBottom(40).setMarginLeft(48).setMarginRight(48);
+  b.getChild(0).asParagraph().setText('');   // remove the empty starter paragraph look
+
+  // Header: logo + business name on the left, contact details on the right.
+  const hdr = b.appendTable([['', '']]);
+  hdr.setBorderWidth(0);
+  const left = hdr.getCell(0, 0), right = hdr.getCell(0, 1);
+  const leftFirst = left.getChild(0).asParagraph();
+  try {
+    const logo = String(setting_('Logo link (Google Drive)') || '');
+    const m = logo.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{20,})/) || logo.match(/^([a-zA-Z0-9_-]{25,})$/);
+    if (m) {
+      const img = leftFirst.appendInlineImage(DriveApp.getFileById(m[1]).getBlob());
+      const h = 56, ratio = img.getWidth() / img.getHeight();
+      img.setHeight(h).setWidth(Math.round(h * ratio));
+    }
+  } catch (e) { /* no logo, or no access to the file: carry on without it */ }
+  const name = left.appendParagraph(biz);
+  name.setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  name.editAsText().setForegroundColor(brand).setBold(true);
+
+  const details = [
+    setting_('Address'),
+    [setting_('Phone'), setting_('Email on quotes')].filter(String).join('  |  '),
+    setting_('Website'),
+    [setting_('ABN') && 'ABN ' + setting_('ABN'), setting_('Licence number') && 'Licence ' + setting_('Licence number')].filter(String).join('  |  ')
+  ].filter(x => String(x).trim());
+  const rightFirst = right.getChild(0).asParagraph();
+  details.forEach(function (line, i) {
+    let para;
+    if (i === 0) { rightFirst.setText(String(line)); para = rightFirst; }
+    else para = right.appendParagraph(String(line));
+    para.setAlignment(RIGHT);
+    para.editAsText().setFontSize(10).setForegroundColor('#4a4a4a');
+  });
+  if (!details.length) rightFirst.setText('');
+
+  // Title bar with quote number and dates.
+  const bar = b.appendTable([['QUOTE ' + quoteNo, 'Date: ' + d(today) + '    Valid until: ' + d(valid)]]);
+  bar.setBorderWidth(0);
+  const bl = bar.getCell(0, 0), br = bar.getCell(0, 1);
+  [bl, br].forEach(c => { c.setBackgroundColor(brand); c.editAsText().setForegroundColor('#ffffff').setFontSize(11); });
+  bl.editAsText().setBold(true).setFontSize(14);
+  br.getChild(0).asParagraph().setAlignment(RIGHT);
+
+  // Customer and job details.
+  b.appendParagraph('Prepared for').editAsText().setBold(true).setForegroundColor(brand);
+  b.appendParagraph(req.name);
+  if (req.email) b.appendParagraph(req.email);
+  if (req.phone) b.appendParagraph(String(req.phone));
+  if (req.address) b.appendParagraph('Job address: ' + req.address);
+
+  b.appendParagraph(ai.title).setHeading(DocumentApp.ParagraphHeading.HEADING2).editAsText().setForegroundColor(brand);
+  b.appendParagraph('Scope of work').editAsText().setBold(true);
   b.appendParagraph(ai.scope);
 
+  // Line items.
   const rows = [['Item', 'Qty', 'Price', 'Amount']];
   q.lines.forEach(l => rows.push([l.item + (l.note ? ' (' + l.note + ')' : ''), String(l.qty) + ' ' + l.unit, '$' + money_(l.price), '$' + money_(l.amount)]));
   q.extras.forEach(x => rows.push([x.description, '1', '$' + money_(x.estimate), '$' + money_(x.estimate)]));
+  const itemRows = rows.length;
   rows.push(['', '', 'Subtotal', '$' + money_(q.subtotal)]);
   rows.push(['', '', 'GST', '$' + money_(q.gst)]);
   rows.push(['', '', 'Total inc GST', '$' + money_(q.total)]);
   const table = b.appendTable(rows);
-  table.getRow(0).editAsText().setBold(true);
-  table.getRow(rows.length - 1).editAsText().setBold(true);
+  for (let c = 0; c < 4; c++) {
+    const cell = table.getCell(0, c);
+    cell.setBackgroundColor(brand);
+    cell.editAsText().setForegroundColor('#ffffff').setBold(true);
+  }
+  for (let r = 0; r < rows.length; r++) {
+    for (let c = 1; c < 4; c++) table.getCell(r, c).getChild(0).asParagraph().setAlignment(RIGHT);
+    if (r >= itemRows) table.getRow(r).editAsText().setBold(true);
+  }
+  table.getRow(rows.length - 1).editAsText().setFontSize(12).setForegroundColor(brand);
 
-  if (q.deposit > 0) b.appendParagraph('Deposit to book: $' + money_(q.deposit) + ' (' + q.depositPct + '%)');
+  if (q.deposit > 0) b.appendParagraph('Deposit to book: $' + money_(q.deposit) + ' (' + q.depositPct + '%)').editAsText().setBold(true);
   if (ai.assumptions.length) {
     b.appendParagraph('This quote assumes').setHeading(DocumentApp.ParagraphHeading.HEADING3);
     ai.assumptions.forEach(a => b.appendListItem(a));
   }
-  b.appendParagraph(setting_('Payment terms'));
-  b.appendParagraph('To go ahead, just reply to the email this came with. Thanks, ' + setting_('Tradie name') + '.');
+
+  // Payment.
+  b.appendParagraph('Payment').setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  b.appendParagraph(String(setting_('Payment terms') || ''));
+  if (String(setting_('Bank details') || '').trim()) b.appendParagraph(String(setting_('Bank details')));
+
+  // Accepting the quote.
+  b.appendParagraph('To accept this quote').setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  b.appendParagraph('Reply to the email this came with, or sign below and send it back.');
+  b.appendParagraph('Name: ______________________    Signature: ______________________    Date: ____________');
+
+  b.appendParagraph('Thanks, ' + setting_('Tradie name') + ', ' + biz).editAsText().setItalic(true);
   doc.saveAndClose();
 
   const file = DriveApp.getFileById(doc.getId());
