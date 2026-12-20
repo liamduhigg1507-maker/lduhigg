@@ -56,6 +56,17 @@ function turnOffDaily() {
 }
 
 function runFollowUps() {
+  // Hosted sheet (QuotingAgent.gs): one pass per client. Normal sheet: one pass.
+  const codes = (typeof hostedCodes_ === 'function') ? hostedCodes_() : [];
+  if (codes.length) {
+    try {
+      codes.forEach(function (code) {
+        useClient_(code);
+        try { runFollowUps_(); } catch (err) { alertOwner_('Quote follow-ups for ' + code, err); }
+      });
+    } finally { useClient_(null); }
+    return;
+  }
   try {
     return runFollowUps_();
   } catch (err) {
@@ -65,8 +76,9 @@ function runFollowUps() {
 }
 
 function runFollowUps_() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(CONFIG.sheetName);
-  if (!sheet) throw new Error('No sheet called "' + CONFIG.sheetName + '".');
+  const tabName = (typeof tab_ === 'function') ? tab_(CONFIG.sheetName) : CONFIG.sheetName;
+  const sheet = SpreadsheetApp.getActive().getSheetByName(tabName);
+  if (!sheet) throw new Error('No sheet called "' + tabName + '".');
   const last = sheet.getLastRow();
   if (last < 2) return;
   const range = sheet.getRange(2, 1, last - 1, 11);
@@ -97,7 +109,7 @@ function runFollowUps_() {
       if (age < step.day) break;
       const msg = fill(step.text, r);
       const channels = [];
-      if (email) { GmailApp.sendEmail(email, fill(step.subject, r), msg, { name: names_().tradie + ' at ' + names_().business }); channels.push('email'); }
+      if (email) { GmailApp.sendEmail(email, fill(step.subject, r), msg, (typeof replyAddress_ === 'function' && replyAddress_()) ? { name: names_().tradie + ' at ' + names_().business, replyTo: replyAddress_() } : { name: names_().tradie + ' at ' + names_().business }); channels.push('email'); }
       if (CONFIG.useSms && r[COL.phone]) { if (sendSms(String(r[COL.phone]), msg)) channels.push('SMS'); }
       if (channels.length) {
         sheet.getRange(rowNum, COL.fu1 + s + 1).setValue(fmt(today) + ' (' + channels.join(' + ') + ')');
@@ -137,7 +149,7 @@ function sendSms(phone, body) {
 function names_() {
   const out = { tradie: CONFIG.tradieName, business: CONFIG.businessName };
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName('Quote settings');
+    const sh = SpreadsheetApp.getActive().getSheetByName((typeof tab_ === 'function') ? tab_('Quote settings') : 'Quote settings');
     if (sh) sh.getDataRange().getValues().forEach(function (r) {
       const key = String(r[0]).trim(), val = String(r[1] || '').trim();
       if (!val) return;

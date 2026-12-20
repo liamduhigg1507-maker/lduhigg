@@ -38,6 +38,33 @@ const QA = {
   folderName: 'Quotes (PDF + Docs)'
 };
 
+// ---------- hosted mode (many clients in one sheet) ----------
+// Normal sheet: CLIENT is null and every tab has its plain name ("Price list").
+// Hosted "HQ" sheet: each client has tabs named "CODE: Price list", "CODE: Quote settings",
+// "CODE: Quotes", "CODE: Quote requests". Every entry point calls useClient_(code) first.
+let CLIENT = null;
+function useClient_(code) { CLIENT = code ? { code: String(code) } : null; }
+function tab_(base) { return CLIENT ? CLIENT.code + ': ' + base : base; }
+function clientFromTabName_(name) {
+  const m = String(name || '').match(/^([A-Z0-9]{2,12}): (.+)$/);
+  return m ? { code: m[1], base: m[2] } : null;
+}
+function hostedCodes_() {
+  const seen = {};
+  SpreadsheetApp.getActive().getSheets().forEach(function (sh) {
+    const c = clientFromTabName_(sh.getName());
+    if (c && c.base === QA.quotesSheet) seen[c.code] = true;
+  });
+  return Object.keys(seen);
+}
+// Customers reply to a plus-address of the script owner's inbox (liam+CODE@gmail.com). forwardReplies_ passes
+// each reply to the tradie. In a normal sheet there is no reply-to: replies go to the sender's own inbox.
+function replyAddress_() {
+  if (!CLIENT) return '';
+  const me = Session.getEffectiveUser().getEmail(), at = me.indexOf('@');
+  return me.slice(0, at) + '+' + CLIENT.code.toLowerCase() + me.slice(at);
+}
+
 // ---------- setup ----------
 
 function addQuotingMenu() {
@@ -53,7 +80,7 @@ function addQuotingMenu() {
 function setupQuotingAgent() {
   const ss = SpreadsheetApp.getActive();
 
-  let price = ss.getSheetByName(QA.priceSheet);
+  let price = ss.getSheetByName(tab_(QA.priceSheet));
   if (!price) {
     price = ss.insertSheet(QA.priceSheet);
     price.getRange(1, 1, 1, 4).setValues([['Item', 'Unit', 'Price ex GST', 'Notes for the AI']]).setFontWeight('bold');
@@ -75,7 +102,7 @@ function setupQuotingAgent() {
     price.autoResizeColumns(1, 4);
   }
 
-  let set = ss.getSheetByName(QA.settingsSheet);
+  let set = ss.getSheetByName(tab_(QA.settingsSheet));
   if (!set) {
     set = ss.insertSheet(QA.settingsSheet);
     set.getRange(1, 1, 1, 2).setValues([['Setting', 'Value']]).setFontWeight('bold');
@@ -96,7 +123,7 @@ function setupQuotingAgent() {
     set.setColumnWidth(1, 240); set.setColumnWidth(2, 520);
   }
 
-  let quotes = ss.getSheetByName(QA.quotesSheet);
+  let quotes = ss.getSheetByName(tab_(QA.quotesSheet));
   if (!quotes) {
     quotes = ss.insertSheet(QA.quotesSheet);
     quotes.getRange(1, 1, 1, 11).setValues([['Customer', 'Phone', 'Email', 'Job', 'Amount', 'Quote sent',
@@ -200,8 +227,17 @@ function ensureWebApp_() {
 // ---------- triggers ----------
 
 function onQuoteRequest(e) {
-  if (!e || !e.range || e.range.getSheet().getName() !== QA.requestSheet) return;
-  draftQuote_(requestFromRow_(e.range.getSheet(), e.range.getRow()));
+  if (!e || !e.range) return;
+  const sheet = e.range.getSheet(), name = sheet.getName();
+  const c = clientFromTabName_(name);
+  if (c) {
+    if (c.base !== QA.requestSheet) return;
+    useClient_(c.code);
+  } else {
+    if (name !== QA.requestSheet) return;
+    useClient_(null);
+  }
+  draftQuote_(requestFromRow_(sheet, e.range.getRow()));
 }
 
 function draftFromSelectedRequest() {
@@ -216,12 +252,14 @@ function draftFromSelectedRequest() {
 function onQuoteEdit(e) {
   if (!e || !e.range) return;
   const sheet = e.range.getSheet();
-  if (sheet.getName() !== QA.quotesSheet || e.range.getColumn() !== 7 || e.range.getRow() < 2) return;
+  const c = clientFromTabName_(sheet.getName());
+  useClient_(c ? c.code : null);
+  if (sheet.getName() !== tab_(QA.quotesSheet) || e.range.getColumn() !== 7 || e.range.getRow() < 2) return;
   if (String(e.value || '').trim().toLowerCase() === 'approved') sendQuote_(sheet, e.range.getRow());
 }
 
 function sendApprovedQuotes() {
-  const sheet = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+  const sheet = SpreadsheetApp.getActive().getSheetByName(tab_(QA.quotesSheet));
   const last = sheet.getLastRow();
   if (last < 2) return;
   const statuses = sheet.getRange(2, 7, last - 1, 1).getValues();
@@ -254,7 +292,7 @@ function draftQuote_(req) {
     const q = priceUp_(ai, prices);
     const doc = buildQuoteDoc_(req, ai, q);
 
-    const quotes = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+    const quotes = SpreadsheetApp.getActive().getSheetByName(tab_(QA.quotesSheet));
     quotes.appendRow([req.name, req.phone, req.email, ai.title, round2_(q.total), '', 'Draft', '', '', '',
       'Quote doc: ' + doc.getUrl() + (q.extras.length ? ' | CHECK EXTRAS' : '')]);
 
@@ -476,6 +514,8 @@ function buildQuoteDoc_(req, ai, q) {
   const file = DriveApp.getFileById(doc.getId());
   folder_().addFile(file);
   DriveApp.getRootFolder().removeFile(file);
+  // Hosted mode: the tradie may have no Google account, so anyone with the (unguessable) link can open and edit it.
+  if (CLIENT) file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.EDIT);
   return doc;
 }
 
@@ -508,7 +548,7 @@ function sendQuoteInner_(sheet, row) {
     'Hi ' + first + ',\n\nThanks for having us out. Your quote for the ' + job.toLowerCase() +
     ' is attached.\n\nIf you are happy to go ahead, just reply to this email and we will lock in a time.\n\nCheers,\n' +
     tradie + '\n' + biz + (setting_('Phone') ? '\n' + setting_('Phone') : ''),
-    { attachments: [pdf], name: tradie + ' - ' + biz });
+    Object.assign({ attachments: [pdf], name: tradie + ' - ' + biz }, replyAddress_() ? { replyTo: replyAddress_() } : {}));
 
   sheet.getRange(row, 6).setValue(new Date());
   sheet.getRange(row, 7).setValue('Open');   // Code.gs now chases it on day 2, 7 and 14
@@ -532,6 +572,7 @@ function approveLink_(docId) {
   if (!base) return '';  // not deployed yet: the email falls back to "change Status to Approved"
   const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
   PropertiesService.getScriptProperties().setProperty('approve_' + token, docId);
+  if (CLIENT) PropertiesService.getScriptProperties().setProperty('approveClient_' + token, CLIENT.code);
   return base + '?t=' + token;
 }
 
@@ -559,9 +600,11 @@ function approvePage_(title, body, token) {
 }
 
 function quoteForToken_(token) {
-  const docId = token ? PropertiesService.getScriptProperties().getProperty('approve_' + token) : null;
+  const props = PropertiesService.getScriptProperties();
+  const docId = token ? props.getProperty('approve_' + token) : null;
   if (!docId) return { error: 'This link has already been used, or it is not valid.' };
-  const sheet = SpreadsheetApp.getActive().getSheetByName(QA.quotesSheet);
+  useClient_(props.getProperty('approveClient_' + token));
+  const sheet = SpreadsheetApp.getActive().getSheetByName(tab_(QA.quotesSheet));
   const row = findQuoteRowByDoc_(sheet, docId);
   if (!row) return { error: 'Could not find this quote in the Quotes tab.' };
   const r = sheet.getRange(row, 1, 1, 11).getValues()[0];
@@ -589,6 +632,7 @@ function approveQuote(token) {
     if (q.status !== 'draft' && q.status !== 'approved') return 'Already sent to ' + q.name + '.';
     sendQuote_(q.sheet, q.row);   // throws if it can't send, so the link still works for a retry
     PropertiesService.getScriptProperties().deleteProperty('approve_' + token);
+    PropertiesService.getScriptProperties().deleteProperty('approveClient_' + token);
     return '<b>Sent.</b> The quote is on its way to ' + q.name + '. Follow-ups start automatically.';
   } finally {
     lock.releaseLock();
@@ -598,7 +642,7 @@ function approveQuote(token) {
 // ---------- helpers ----------
 
 function priceList_() {
-  const sh = SpreadsheetApp.getActive().getSheetByName(QA.priceSheet);
+  const sh = SpreadsheetApp.getActive().getSheetByName(tab_(QA.priceSheet));
   if (!sh || sh.getLastRow() < 2) return [];
   return sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues()
     .filter(r => String(r[0]).trim() && r[2] !== '' && !isNaN(Number(r[2])))
@@ -606,7 +650,7 @@ function priceList_() {
 }
 
 function setting_(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(QA.settingsSheet);
+  const sh = SpreadsheetApp.getActive().getSheetByName(tab_(QA.settingsSheet));
   if (!sh) return '';
   const rows = sh.getRange(1, 1, sh.getLastRow(), 2).getValues();
   const hit = rows.find(r => String(r[0]).trim() === name);
@@ -620,8 +664,9 @@ function provider_() {
 }
 
 function folder_() {
-  const it = DriveApp.getFoldersByName(QA.folderName);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(QA.folderName);
+  const nm = CLIENT ? QA.folderName + ' - ' + CLIENT.code : QA.folderName;
+  const it = DriveApp.getFoldersByName(nm);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(nm);
 }
 
 function round2_(n) { return Math.round(n * 100) / 100; }
@@ -644,4 +689,49 @@ function alertOwner_(where, err) {
       '- If it mentions the API key or credit, check console.anthropic.com.\n' +
       '- Otherwise screenshot this email and send it to Claude.');
   } catch (e) { /* never let the alert itself crash */ }
+}
+
+
+// ---------- hosted mode: pass customer replies to the tradie ----------
+// Runs every 10 minutes (installed by setUpHq). For each open quote, looks for a reply from the customer
+// in the owner's inbox. When one arrives it emails the tradie the message (Reply goes straight to the
+// customer) and sets the quote to Replied, so the follow-ups stop.
+function forwardReplies() {
+  try {
+    hostedCodes_().forEach(function (code) {
+      useClient_(code);
+      try { forwardRepliesForClient_(); } catch (err) { alertOwner_('Replies for ' + code, err); }
+    });
+  } finally { useClient_(null); }
+}
+
+function forwardRepliesForClient_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(tab_(QA.quotesSheet));
+  if (!sheet || sheet.getLastRow() < 2) return;
+  const props = PropertiesService.getScriptProperties();
+  const tradieEmail = String(setting_('Owner email (gets the drafts)') || '').trim();
+  const tz = Session.getScriptTimeZone();
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 11).getValues();
+  rows.forEach(function (r, i) {
+    const status = String(r[6]).trim().toLowerCase(), email = String(r[2]).trim();
+    if (status !== 'open' || !email || !(r[5] instanceof Date)) return;
+    const threads = GmailApp.search('from:' + email + ' after:' + Utilities.formatDate(r[5], tz, 'yyyy/MM/dd'), 0, 3);
+    for (let t = 0; t < threads.length; t++) {
+      const msgs = threads[t].getMessages();
+      const msg = msgs[msgs.length - 1];
+      if (String(msg.getFrom()).toLowerCase().indexOf(email.toLowerCase()) === -1) continue;
+      const key = 'fwd_' + msg.getId();
+      if (props.getProperty(key)) continue;
+      if (tradieEmail) {
+        MailApp.sendEmail(tradieEmail, 'Reply from ' + r[0] + ' about the ' + r[3],
+          r[0] + ' replied to your quote:\n\n' + msg.getPlainBody().slice(0, 3000) +
+          '\n\nPhone: ' + (r[1] || 'not given') + '\nEmail: ' + email + '\n\nHit Reply to answer them directly.',
+          { replyTo: email, name: 'Quoting agent' });
+      }
+      props.setProperty(key, '1');
+      sheet.getRange(i + 2, 7).setValue('Replied');
+      sheet.getRange(i + 2, 11).setValue(String(r[10] || '') + ' | Customer replied ' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd') + ', passed to the tradie.');
+      return;
+    }
+  });
 }
