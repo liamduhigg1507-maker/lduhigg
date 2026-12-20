@@ -25,7 +25,7 @@
 const ONB = {
   intakeTitle: 'New client: quoting agent intake',
   clientsTab: 'Clients',
-  defaultProvider: 'claude', // paying clients use the Claude key, not free Gemini
+  defaultProvider: 'gemini', // free Gemini (Liam, 2026-12-20). Key: GEMINI_API_KEY in Script Properties
   defaultTerms: 'Payment due on completion.',
   defaultRules: 'If the job is unclear, quote the most likely scope and list questions to check.'
 };
