@@ -79,7 +79,7 @@ function setupQuotingAgent() {
   if (!set) {
     set = ss.insertSheet(QA.settingsSheet);
     set.getRange(1, 1, 1, 2).setValues([['Setting', 'Value']]).setFontWeight('bold');
-    set.getRange(2, 1, 11, 2).setValues([
+    set.getRange(2, 1, 12, 2).setValues([
       ['Business name', CONFIG.businessName],
       ['Tradie name', CONFIG.tradieName],
       ['ABN', ''],
@@ -90,6 +90,7 @@ function setupQuotingAgent() {
       ['Quote valid for (days)', 30],
       ['Deposit %', 0],
       ['Payment terms', 'Payment due on completion.'],
+      ['AI provider', QA.provider],
       ['Rules for the AI', 'Always add a call-out fee. Round labour up to the nearest half hour. If the job is unclear, quote the most likely scope and list questions to check.']
     ]);
     set.setColumnWidth(1, 240); set.setColumnWidth(2, 520);
@@ -152,7 +153,7 @@ function setupQuotingAgent() {
 function setUpEverything() {
   const ui = SpreadsheetApp.getUi();
   const props = PropertiesService.getScriptProperties();
-  const keyName = QA.provider === 'claude' ? 'ANTHROPIC_API_KEY' : 'GEMINI_API_KEY';
+  const keyName = provider_() === 'claude' ? 'ANTHROPIC_API_KEY' : 'GEMINI_API_KEY';
 
   if (!props.getProperty(keyName)) {
     const r = ui.prompt('Paste your ' + keyName + ' (kept private in this sheet\'s script settings):');
@@ -334,7 +335,7 @@ function askClaudeForQuote_(req, prices) {
     (req.address ? '\nAddress/suburb: ' + req.address : '') +
     (req.urgency ? '\nUrgency: ' + req.urgency : '');
 
-  const text = QA.provider === 'gemini' ? callGemini_(system, user, schema) : callClaude_(system, user, schema);
+  const text = provider_() === 'gemini' ? callGemini_(system, user, schema) : callClaude_(system, user, schema);
   let out;
   try { out = JSON.parse(text); } catch (e) { throw new Error('Could not read the AI answer.'); }
   if (!out || typeof out !== 'object') throw new Error('Could not read the AI answer.');
@@ -610,6 +611,12 @@ function setting_(name) {
   const rows = sh.getRange(1, 1, sh.getLastRow(), 2).getValues();
   const hit = rows.find(r => String(r[0]).trim() === name);
   return hit ? hit[1] : '';
+}
+
+// 'AI provider' on the Quote settings tab (gemini or claude) wins; blank or missing falls back to QA.provider.
+function provider_() {
+  const v = String(setting_('AI provider') || '').trim().toLowerCase();
+  return (v === 'claude' || v === 'gemini') ? v : QA.provider;
 }
 
 function folder_() {
