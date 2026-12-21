@@ -31,7 +31,7 @@ export default function Login() {
       <svg width="40" height="40" viewBox="0 0 24 24" style={{ marginBottom: 20 }}><path d="M12 3 22 20H2z" fill="currentColor" /></svg>
       <h1 style={{ marginBottom: 8 }}>Log in to Halvyr</h1><p className="mute">Sign in with a provider, or we email you a link.</p>
       <div style={{ marginTop: 20, display: 'grid', gap: 10 }}>
-        {providers.map((p) => <button key={p} type="button" className="btn block" onClick={() => social(p)}>Continue with {labels[p] || p}</button>)}
+        {providers.map((p) => <button key={p} type="button" className="btn ghost block" style={{ marginTop: 0 }} onClick={() => social(p)}>Continue with {labels[p] || p}</button>)}
       </div>
       <p className="mute" style={{ marginTop: 16 }}>or</p>
       <form onSubmit={go} style={{ textAlign: 'left' }}><input type="email" required placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" style={{ marginTop: 8 }} />

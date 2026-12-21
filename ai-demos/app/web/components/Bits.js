@@ -19,7 +19,7 @@ export function Confetti({ on }) {
   const [bits, setBits] = useState([]);
   useEffect(() => {
     if (!on) return;
-    const colours = ['#ff7a1a', '#22c55e', '#3b82f6', '#f5b301', '#a855f7', '#ffffff'];
+    const colours = ['#DE6941', '#2F8A5F', '#173C35', '#F2B84B', '#7A4FB0', '#EFE9DC'];
     setBits(Array.from({ length: 90 }, (_, i) => ({ left: Math.random() * 100, delay: Math.random() * 0.6, dur: 1.8 + Math.random() * 1.6, c: colours[i % colours.length] })));
     const t = setTimeout(() => setBits([]), 4200); return () => clearTimeout(t);
   }, [on]);
