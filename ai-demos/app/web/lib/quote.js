@@ -101,10 +101,13 @@ export async function callAi(provider, system, user, schema) {
   const prompt = system + '\n\nReply with ONLY a JSON object (no markdown) matching this JSON schema:\n' + JSON.stringify(schema) + '\n\n' + user;
   const errors = [];
   for (const model of ['gemini-3.8-flash', 'gemini-3.5-flash-lite']) {
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-      method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8000 } })
-    });
+    let res;
+    try {
+      res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+        method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' }, signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8000 } })
+      });
+    } catch (e) { errors.push(model + ': too slow, tried the next model'); continue; }
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
       const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
