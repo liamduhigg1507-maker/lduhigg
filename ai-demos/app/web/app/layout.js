@@ -1,12 +1,12 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Quoting agent',
+  title: 'Halvyr',
   description: 'Quotes in minutes, from your phone.',
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, title: 'Quotes', statusBarStyle: 'default' }
+  appleWebApp: { capable: true, title: 'Halvyr', statusBarStyle: 'black' }
 };
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0d5c63' };
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#000000' };
 
 export default function RootLayout({ children }) {
   return (<html lang="en-AU"><body>{children}</body></html>);

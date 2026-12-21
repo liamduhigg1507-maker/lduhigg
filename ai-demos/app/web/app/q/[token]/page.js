@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export default async function PublicQuote({ params }) {
   const { token } = await params;
   const { data: q } = await db().from('quotes').select('*').eq('public_token', token).maybeSingle();
-  if (!q || q.status === 'draft') return <main><p>This quote is not available.</p></main>;
+  if (!q || q.status === 'draft') return <div className="center-screen"><p>This quote is not available.</p></div>;
   const { data: c } = await db().from('clients').select('*').eq('id', q.client_id).maybeSingle();
-  return <main dangerouslySetInnerHTML={{ __html: quoteHtml(c, q) }} />;
+  return <div style={{ background: '#fff', minHeight: '100vh', padding: 24 }}><div style={{ maxWidth: 680, margin: '0 auto' }} dangerouslySetInnerHTML={{ __html: quoteHtml(c, q) }} /></div>;
 }

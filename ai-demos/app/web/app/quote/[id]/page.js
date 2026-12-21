@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, use } from 'react';
-import Link from 'next/link';
+import Shell from '../../../components/Shell.js';
 import { api } from '../../../lib/browser.js';
 
 const money = (n) => Number(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -18,23 +18,31 @@ export default function Quote({ params }) {
     } catch (x) { setErr(x.message); } setBusy(false);
   }
   async function mark(status) { await api('/api/quotes/' + id, { method: 'PATCH', body: JSON.stringify({ status }) }); load(); }
-  if (!d) return <main>{err ? <div className="err">{err}</div> : 'Loading...'}</main>;
-  const q = d.quote;
-  return (<main>
-    <div className="nav"><Link href="/">Back to quotes</Link></div>
-    <h1>{q.customer_name} <span className={'pill ' + q.status}>{q.status}</span></h1>
-    <p><b>{q.title}</b><br />{q.scope}</p>
-    <table><tbody>
-      {q.lines.map((l, i) => (<tr key={i}><td>{l.item}{l.note && <><br /><small>{l.note}</small></>}</td><td>{l.qty} {l.unit}</td><td align="right">${money(l.amount)}</td></tr>))}
-      {q.extras.map((x, i) => (<tr key={'e' + i} className="photo"><td>{x.description}<br /><small>Not on your price list: AI estimate, please check</small></td><td></td><td align="right">${money(x.estimate)}</td></tr>))}
-    </tbody></table>
-    <p align="right">Subtotal ${money(q.subtotal)} &middot; GST ${money(q.gst)}<br /><b style={{ fontSize: 20 }}>Total ${money(q.total)} inc GST</b>{q.deposit_pct > 0 && <><br /><small>Deposit {q.deposit_pct}%: ${money(q.deposit)}</small></>}</p>
-    {q.questions.length > 0 && <><h2>Worth checking with the customer</h2><ul>{q.questions.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
-    <p className="mute">AI confidence: {q.confidence}</p>
-    {q.status === 'draft' && (<>
-      <label>Customer email (the quote goes here)</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <button disabled={busy || !email} onClick={approve}>{busy ? 'Sending...' : 'Approve and send'}</button></>)}
-    {q.status !== 'draft' && (<><h2>Update status</h2><div className="row"><button className="alt" onClick={() => mark('replied')}>Replied</button><button className="alt" onClick={() => mark('won')}>Won</button><button className="alt" onClick={() => mark('lost')}>Lost</button></div></>)}
-    {ok && <div className="ok">{ok}</div>}{err && <div className="err">{err}</div>}
-  </main>);
+  const q = d && d.quote;
+  return (
+    <Shell module="quoting" title={q ? q.customer_name : 'Quote'} actions={q && <span className={'status ' + q.status}><span className="dot" />{q.status}</span>}>
+      {!d && (err ? <div className="err">{err}</div> : <div className="mute">Loading...</div>)}
+      {q && (<div className="narrow">
+        <div className="card">
+          <div style={{ fontWeight: 600, fontSize: 16 }}>{q.title}</div><p className="mute" style={{ marginTop: 6 }}>{q.scope}</p>
+          <table><tbody>
+            {q.lines.map((l, i) => (<tr key={i}><td>{l.item}{l.note && <><br /><small>{l.note}</small></>}</td><td className="mute num">{l.qty} {l.unit}</td><td align="right" className="num">${money(l.amount)}</td></tr>))}
+            {q.extras.map((x, i) => (<tr key={'e' + i} className="photo"><td>{x.description}<br /><small>Not on your price list. AI estimate, check it.</small></td><td></td><td align="right" className="num">${money(x.estimate)}</td></tr>))}
+          </tbody></table>
+          <div style={{ textAlign: 'right', marginTop: 16 }}>
+            <div className="mute num">Subtotal ${money(q.subtotal)} · GST ${money(q.gst)}</div>
+            <div className="total num">${money(q.total)}</div><small>inc GST{q.deposit_pct > 0 && <> · Deposit {q.deposit_pct}%: <span className="num">${money(q.deposit)}</span></>}</small>
+          </div>
+        </div>
+        {q.questions.length > 0 && <><h2>Worth checking with the customer</h2><ul className="mute">{q.questions.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+        <p className="mute">AI confidence: {q.confidence}</p>
+        {q.status === 'draft' && (<div className="card">
+          <label style={{ marginTop: 0 }}>Customer email (the quote goes here)</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button className="btn block" disabled={busy || !email} onClick={approve}>{busy ? 'Sending...' : 'Approve and send'}</button></div>)}
+        {q.status !== 'draft' && (<><h2>Update status</h2><div className="row" style={{ justifyContent: 'flex-start' }}>
+          {['replied', 'won', 'lost'].map((s) => <button key={s} className="btn ghost" onClick={() => mark(s)} style={{ textTransform: 'capitalize' }}>{s}</button>)}</div></>)}
+        {ok && <div className="ok">{ok}</div>}{err && <div className="err">{err}</div>}
+      </div>)}
+    </Shell>
+  );
 }
