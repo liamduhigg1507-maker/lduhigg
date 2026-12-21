@@ -12,7 +12,7 @@ export default function Shell({ module: modId, title, actions, children }) {
   const path = usePathname();
   const mod = modId ? moduleById(modId) : null;
   useEffect(() => { api('/api/me').then(setMe).catch(() => {}); }, []);
-  const tabs = mod ? mod.tabs : [{ label: 'Overview', href: '/' }].concat(me && me.admin ? [{ label: 'Admin', href: '/admin' }] : []);
+  const tabs = mod ? mod.tabs : [{ label: 'Overview', href: '/' }].concat(me && me.admin ? [{ label: 'Admin', href: '/admin' }, { label: 'Noah script', href: '/admin/script' }] : []);
   async function out() { await supabase().auth.signOut(); window.location.href = '/login'; }
   return (
     <div>
