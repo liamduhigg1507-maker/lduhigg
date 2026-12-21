@@ -96,7 +96,7 @@ export async function callAi(provider, system, user, schema) {
     if (!res.ok) throw new Error('Claude failed: ' + ((data.error && data.error.message) || res.status));
     return (data.content || []).map((c) => c.text || '').join('').trim();
   }
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY || process.env.Gemini_API_Key;
   if (!key) throw new Error('GEMINI_API_KEY is not set.');
   const prompt = system + '\n\nReply with ONLY a JSON object (no markdown) matching this JSON schema:\n' + JSON.stringify(schema) + '\n\n' + user;
   const errors = [];
@@ -121,7 +121,7 @@ export async function callAi(provider, system, user, schema) {
 
 // Reads a photo or PDF of a price list with Gemini vision. base64 = file bytes.
 export async function readPricePhoto(base64, mime) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY || process.env.Gemini_API_Key;
   if (!key) throw new Error('GEMINI_API_KEY is not set.');
   const prompt = 'This is a photo or PDF of a tradesperson\'s price list. Read every item and price. Reply with ONLY a JSON object (no markdown): ' +
     '{"items":[{"item":"name","unit":"each|hour|m2|m|day|job","price":number,"notes":"short or empty"}],"unreadable":["anything you could not read with confidence"]}. ' +
