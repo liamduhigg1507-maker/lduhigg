@@ -18,3 +18,8 @@ assert.equal(ph.items.length, 1); assert.equal(ph.unreadable.length, 2);
 const html = quoteHtml({ business: 'Banjo <b>', abn: '1' }, { customer_name: 'Ken', title: 'Tap', scope: 's', lines: q.lines, extras: [], subtotal: q.subtotal, gst: q.gst, total: q.total, deposit: q.deposit, deposit_pct: 20 });
 assert.ok(html.includes('&lt;b&gt;') && html.includes('269.50'));
 console.log('quote logic: all tests passed');
+{
+  const t = priceUp({ lines: [{ item: 'Labour', qty: 2, note: '' }], extras: [{ description: 'Part', estimate: 10 }] }, [{ item: 'Labour', unit: 'hour', price: 110 }], { prices_include_gst: false, deposit_pct: 0 });
+  assert.equal(t.total, 253); assert.equal(t.gst, 23);
+  console.log('edit totals ok');
+}
