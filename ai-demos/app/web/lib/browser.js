@@ -11,7 +11,7 @@ export function supabase() {
 export async function api(path, opts = {}) {
   const { data } = await supabase().auth.getSession();
   const token = data && data.session && data.session.access_token;
-  if (!token) { window.location.href = '/login'; throw new Error('Not signed in'); }
+  if (!token) { window.location.href = '/login' + window.location.hash; throw new Error('Not signed in'); }
   const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: 'Bearer ' + token, 'content-type': 'application/json' } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || 'Something went wrong (' + res.status + ')');
