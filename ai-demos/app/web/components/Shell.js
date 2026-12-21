@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { api, supabase } from '../lib/browser.js';
 import { moduleById } from '../lib/modules.js';
 
-// Vercel-style frame: top bar (logo / business / section, avatar), then a tab row, then the page.
+// App frame: top bar (logo / business / section, avatar), then a tab row, then the page.
 export default function Shell({ module: modId, title, actions, children }) {
   const [me, setMe] = useState(null);
   const [menu, setMenu] = useState(false);
@@ -18,7 +18,7 @@ export default function Shell({ module: modId, title, actions, children }) {
     <div>
       <header className="top">
         <div className="top-row">
-          <Link href="/" className="logo" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="currentColor" /></svg></Link>
+          <Link href="/" className="logo" aria-label="Home">H</Link>
           <span className="slash">/</span>
           <Link href="/" className="crumb">{me && me.business ? me.business : 'Halvyr'}</Link>
           {mod && <><span className="slash">/</span><Link href={mod.href} className="crumb">{mod.name}</Link></>}

@@ -2,19 +2,20 @@
 import { useEffect, useState, use } from 'react';
 import Shell from '../../../components/Shell.js';
 import { api } from '../../../lib/browser.js';
+import { Steps, Confetti } from '../../../components/Bits.js';
 
 const money = (n) => Number(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function Quote({ params }) {
   const { id } = use(params);
-  const [d, setD] = useState(null); const [err, setErr] = useState(''); const [ok, setOk] = useState(''); const [busy, setBusy] = useState(false); const [email, setEmail] = useState(''); const [ed, setEd] = useState(null); const [prices, setPrices] = useState([]);
+  const [d, setD] = useState(null); const [err, setErr] = useState(''); const [ok, setOk] = useState(''); const [busy, setBusy] = useState(false); const [email, setEmail] = useState(''); const [ed, setEd] = useState(null); const [prices, setPrices] = useState([]); const [party, setParty] = useState(0);
   const load = () => api('/api/quotes/' + id).then((r) => { setD(r); setEmail(r.quote.customer_email || ''); }).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
   async function approve() {
     setBusy(true); setErr(''); setOk('');
     try {
       if (email !== d.quote.customer_email) await api('/api/quotes/' + id, { method: 'PATCH', body: JSON.stringify({ customer_email: email }) });
-      await api('/api/quotes/' + id + '/approve', { method: 'POST' }); setOk('Sent to the customer.'); await load();
+      await api('/api/quotes/' + id + '/approve', { method: 'POST' }); setOk('Sent! 🎉 I\'ll chase them on day 2, 7 and 14.'); await load();
     } catch (x) { setErr(x.message); } setBusy(false);
   }
   async function startEdit() {
@@ -28,12 +29,16 @@ export default function Quote({ params }) {
   }
   const upL = (i, k, v) => setEd({ ...ed, lines: ed.lines.map((l, j) => (j === i ? { ...l, [k]: v } : l)) });
   const upX = (i, k, v) => setEd({ ...ed, extras: ed.extras.map((l, j) => (j === i ? { ...l, [k]: v } : l)) });
-  async function mark(status) { await api('/api/quotes/' + id, { method: 'PATCH', body: JSON.stringify({ status }) }); load(); }
+  async function mark(status) { await api('/api/quotes/' + id, { method: 'PATCH', body: JSON.stringify({ status }) }); if (status === 'won') setParty(Date.now()); load(); }
   const q = d && d.quote;
   return (
-    <Shell module="quoting" title={q ? q.customer_name : 'Quote'} actions={q && <span className={'status ' + q.status}><span className="dot" />{q.status}</span>}>
+    <Shell module="quoting" title={q ? q.customer_name : 'Quote'} actions={q && <span className={'status ' + q.status}>{q.status === 'open' ? 'sent' : q.status}</span>}>
       {!d && (err ? <div className="err">{err}</div> : <div className="mute">Loading...</div>)}
+      <Confetti on={party} />
       {q && (<div className="narrow">
+        <div className="card" style={{ marginBottom: 16, padding: '14px 18px' }}><Steps q={q} />
+          <small>{q.status === 'draft' ? 'Check it, then approve and send.' : q.status === 'open' ? 'Sent. I chase the customer on day 2, 7 and 14 until you mark it.' : q.status === 'replied' ? 'They replied. Follow-ups stopped.' : q.status === 'won' ? 'Won. Follow-ups stopped.' : 'Lost. Follow-ups stopped.'}</small></div>
+        {q.status === 'won' && <div className="card celebrate" style={{ marginBottom: 16 }}><div className="emoji">🏆</div><h2>Job won!</h2><div className="mute">${money(q.total)} in the bag. Nice work.</div></div>}
         {ed && (<div className="card">
           <label style={{ marginTop: 0 }}>Title</label><input value={ed.title} onChange={(e) => setEd({ ...ed, title: e.target.value })} />
           <label>Description for the customer</label><textarea value={ed.scope} onChange={(e) => setEd({ ...ed, scope: e.target.value })} />
@@ -68,9 +73,9 @@ export default function Quote({ params }) {
         {q.status === 'draft' && !ed && (<div className="card">
           <button className="btn ghost block" onClick={startEdit} style={{ marginBottom: 12 }}>Edit quote</button>
           <label style={{ marginTop: 0 }}>Customer email (the quote goes here)</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <button className="btn block" disabled={busy || !email} onClick={approve}>{busy ? 'Sending...' : 'Approve and send'}</button></div>)}
+          <button className="btn green block" disabled={busy || !email} onClick={approve}>{busy ? 'Sending...' : 'Approve and send'}</button></div>)}
         {q.status !== 'draft' && (<><h2>Update status</h2><div className="row" style={{ justifyContent: 'flex-start' }}>
-          {['replied', 'won', 'lost'].map((s) => <button key={s} className="btn ghost" onClick={() => mark(s)} style={{ textTransform: 'capitalize' }}>{s}</button>)}</div></>)}
+          {[['replied', 'ghost', '💬 Replied'], ['won', 'green', '🏆 Won'], ['lost', 'ghost', 'Lost']].map(([s, c, t]) => <button key={s} className={'btn ' + c} onClick={() => mark(s)}>{t}</button>)}</div></>)}
         {ok && <div className="ok">{ok}</div>}{err && <div className="err">{err}</div>}
       </div>)}
     </Shell>

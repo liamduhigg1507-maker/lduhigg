@@ -35,3 +35,15 @@ console.log('quote logic: all tests passed');
   assert.ok(m.text.includes('Hi Sam,') && m.subject.includes('Test Plumbing'));
   console.log('followup logic ok');
 }
+{
+  const { quoteSteps, stats, weekStreak } = await import('../lib/ui.js');
+  assert.deepEqual(quoteSteps({ status: 'draft' }).map((s) => s.state), ['done', 'next', 'todo', 'todo', 'todo']);
+  assert.deepEqual(quoteSteps({ status: 'open', sent_at: 'x', followups_sent: 1 }).map((s) => s.state), ['done', 'done', 'done', 'next', 'todo']);
+  assert.deepEqual(quoteSteps({ status: 'won', sent_at: 'x', followups_sent: 0 }).map((s) => s.state), ['done', 'done', 'todo', 'todo', 'todo']);
+  const now = new Date('2026-12-21T10:00:00'); // a Monday
+  const qs = [{ created_at: '2026-12-21T09:00:00', status: 'won', total: 100 }, { created_at: '2026-12-15T09:00:00', status: 'lost', total: 50 }, { created_at: '2026-12-08T09:00:00', status: 'open', total: 10 }, { created_at: '2026-11-20T09:00:00', status: 'draft', total: 1 }];
+  assert.equal(weekStreak(qs, now), 3);
+  const s = stats(qs, now); assert.equal(s.thisWeek, 1); assert.equal(s.winRate, 50); assert.equal(s.wonValue, 100); assert.equal(s.waiting, 1);
+  assert.equal(weekStreak([], now), 0);
+  console.log('ui helpers ok');
+}

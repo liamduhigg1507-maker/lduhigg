@@ -7,7 +7,7 @@ import { sendEmail } from '../../../lib/email.js';
 export async function GET(req) {
   const user = await userFrom(req); if (!user) return json({ error: 'Not signed in' }, 401);
   const client = await clientFor(user.email); if (!client) return json({ error: 'No account for this email. Ask L Duhigg.' }, 403);
-  const { data } = await db().from('quotes').select('id,created_at,customer_name,title,total,status').eq('client_id', client.id).order('created_at', { ascending: false }).limit(100);
+  const { data } = await db().from('quotes').select('id,created_at,customer_name,title,total,status,sent_at,followups_sent').eq('client_id', client.id).order('created_at', { ascending: false }).limit(100);
   return json({ business: client.business, quotes: data || [] });
 }
 
