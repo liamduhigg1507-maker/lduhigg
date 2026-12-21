@@ -23,3 +23,15 @@ console.log('quote logic: all tests passed');
   assert.equal(t.total, 253); assert.equal(t.gst, 23);
   console.log('edit totals ok');
 }
+{
+  const { dueFollowup, followupMessage } = await import('../lib/followups.js');
+  const base = { status: 'open', customer_email: 'a@b.c', followups_sent: 0, sent_at: '2026-12-01T00:00:00Z' };
+  const at = (d) => new Date(new Date(base.sent_at).getTime() + d * 86400000);
+  assert.equal(dueFollowup(base, at(1)), 0); assert.equal(dueFollowup(base, at(2)), 1);
+  assert.equal(dueFollowup({ ...base, followups_sent: 1 }, at(6)), 0); assert.equal(dueFollowup({ ...base, followups_sent: 1 }, at(7)), 2);
+  assert.equal(dueFollowup({ ...base, followups_sent: 2 }, at(14)), 3); assert.equal(dueFollowup({ ...base, followups_sent: 3 }, at(30)), 0);
+  assert.equal(dueFollowup({ ...base, status: 'won' }, at(10)), 0); assert.equal(dueFollowup({ ...base, status: 'replied' }, at(10)), 0);
+  const m = followupMessage(1, { tradie_name: 'Dave', business: 'Test Plumbing', phone: '0400' }, { customer_name: 'Sam Test', title: 'Tap job', total: 319 }, 'https://x/q/1');
+  assert.ok(m.text.includes('Hi Sam,') && m.subject.includes('Test Plumbing'));
+  console.log('followup logic ok');
+}
