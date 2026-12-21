@@ -1,3 +1,4 @@
+export const maxDuration = 60;
 import { db, userFrom, clientFor, json } from '../../../lib/server.js';
 import { buildPrompt, quoteSchema, callAi, cleanAi, priceUp, money, esc } from '../../../lib/quote.js';
 import { sendEmail } from '../../../lib/email.js';

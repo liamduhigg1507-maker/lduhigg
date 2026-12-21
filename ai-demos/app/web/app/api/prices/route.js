@@ -1,3 +1,4 @@
+export const maxDuration = 60;
 import { db, userFrom, clientFor, json } from '../../../lib/server.js';
 import { parsePriceList, readPricePhoto } from '../../../lib/quote.js';
 
