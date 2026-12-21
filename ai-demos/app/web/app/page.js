@@ -32,10 +32,15 @@ function nudge(s) {
 
 // Dashboard: the tradie's numbers up top, then every section of the app as a card.
 export default function Dashboard() {
-  const [me, setMe] = useState(null); const [s, setS] = useState(null); const [qs, setQs] = useState([]);
+  const [me, setMe] = useState(null); const [s, setS] = useState(null); const [qs, setQs] = useState([]); const [wanted, setWanted] = useState({});
   useEffect(() => {
     api('/api/me').then((m) => { setMe(m); if (m.business) api('/api/quotes').then((r) => { setS(stats(r.quotes)); setQs(r.quotes); }).catch(() => {}); }).catch(() => {});
   }, []);
+  useEffect(() => { try { setWanted(JSON.parse(localStorage.getItem('halvyr-wanted') || '{}')); } catch (e) {} }, []);
+  async function want(id) {
+    const next = { ...wanted, [id]: true }; setWanted(next);
+    try { localStorage.setItem('halvyr-wanted', JSON.stringify(next)); await api('/api/interest', { method: 'POST', body: JSON.stringify({ module: id }) }); } catch (e) {}
+  }
   const first = me && me.name ? String(me.name).split(' ')[0] : '';
   return (
     <Shell title={first ? 'G\'day, ' + first : 'Overview'} actions={me && me.business && <Link href="/quotes/new" className="btn">+ New quote</Link>}>
@@ -67,7 +72,8 @@ export default function Dashboard() {
                 <h3>{m.name}</h3><div className="mute">{m.desc}</div></>);
               return m.status === 'live'
                 ? <Link key={m.id} href={m.href} className="card mod">{body}</Link>
-                : <div key={m.id} className="card mod soon">{body}</div>;
+                : <div key={m.id} className="card mod soon">{body}
+                    <button type="button" className={'btn ghost' + (wanted[m.id] ? ' done' : '')} style={{ marginTop: 14, minHeight: 40 }} disabled={!!wanted[m.id]} onClick={() => want(m.id)}>{wanted[m.id] ? '✓ We\'ll tell you' : 'Tell me when it\'s ready'}</button></div>;
             })}
           </div>
         </div>

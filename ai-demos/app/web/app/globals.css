@@ -46,7 +46,7 @@ input[type=file] { height:auto; padding:12px; }
 .card { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:22px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
 .mod { display:block; transition:transform .12s, border-color .12s; box-shadow:0 4px 0 var(--line); } .mod:hover { border-color:var(--or); transform:translateY(-2px); }
-.mod.soon { opacity:.5; cursor:default; } .mod.soon:hover { border-color:var(--line); transform:none; }
+.mod.soon { cursor:default; } .mod.soon > .row, .mod.soon h3, .mod.soon .mute { opacity:.6; } .mod.soon:hover { border-color:var(--line); transform:none; }
 .mod-icon { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:24px; margin-bottom:14px; background:var(--bg); border:2px solid var(--line2); }
 .mod h3 { margin:0 0 4px; font-size:18px; font-weight:900; }
 .list { display:grid; gap:12px; }
