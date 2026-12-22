@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>Bluegum Chess</title>
+<meta name="claude:search" content="Bluegum Chess, a chess game to play in the browser. Play five Australian bird characters from beginner to strong, or a friend on the same device, with or without a clock. Has hints, takebacks, game review, saved games, and FEN and PGN import. Terracotta and sand board over an outback dusk scene.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#12343b;--deep:#0c252b;--card:#f6ebdf;--ink:#2a1c22;--soft:#6b565a;--line:#dfcdbd;--sand:#f0dcc6;--clay:#c2613f;--pink:#ff93a5;--moon:#f6c9a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:#fbefe3;font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;max-width:1120px;margin:auto;padding:10px 16px}
+h1{font-size:24px;font-weight:700;line-height:1.05;margin:0 auto 0 0}
+h2{font-size:22px;line-height:1.1;margin:0 0 12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600;border:1px solid var(--line)}
+.btn.main{background:var(--pink);border-color:var(--pink)}
+.btn:disabled{opacity:.45;cursor:default}
+header .btn{border-color:transparent}
+main{max-width:1120px;margin:auto;padding:0 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#play{width:100%;max-width:min(620px,calc(100dvh - 200px));min-width:min(100%,300px);margin:auto}
+.who{display:flex;align-items:center;gap:10px;height:56px}
+.who svg{width:42px;height:42px;flex:none}
+.who b{display:block;line-height:1.15}.who small{font-size:14px;color:#e5cfc0;display:block;height:20px;overflow:hidden}
+.clock{margin-left:auto;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:10px;background:var(--deep);color:#d8c4b8}
+.clock.on{background:var(--moon);color:var(--ink)}.clock.low{background:var(--pink);color:var(--ink)}
+#board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 0 6px var(--deep)}
+#board button{position:relative;padding:0;aspect-ratio:1;background:var(--sand);color:var(--clay);display:block}
+#board .d{background:var(--clay);color:var(--sand)}
+#board button:focus-visible{outline-offset:-4px;z-index:2}
+#board .last::before,#board .sel::before,#board .hint::before{content:"";position:absolute;inset:0;background:#f7c744;opacity:.5}
+#board .sel::before{background:#35b5b0;opacity:.7}#board .hint::before{background:var(--pink);opacity:.85}
+#board .chk{box-shadow:inset 0 0 0 5px #d3163f}
+#board .go::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#12343b;opacity:.5}
+#board .hit::after{inset:5%;background:none;border:5px solid #12343b}
+#board i{position:absolute;font:600 11px Outfit,sans-serif;pointer-events:none}
+#board i.r{top:3px;left:4px}#board i.f{bottom:2px;right:4px}
+.pc{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;z-index:1}
+#drag{position:fixed;z-index:20;pointer-events:none;left:0;top:0}
+#bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+#bar .btn{padding:6px 4px;font-size:15px}
+#side{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+#state{font-size:20px;font-weight:600;line-height:1.2}
+#moves{display:grid;grid-template-columns:34px 1fr 1fr;gap:2px;max-height:260px;overflow-y:auto;align-content:start;font-variant-numeric:tabular-nums;position:relative}
+#moves span{color:var(--soft);padding:7px 0}
+#moves button{text-align:left;padding:6px 8px;border-radius:8px;min-height:36px}
+#moves button.at{background:var(--ink);color:#fff}
+#moves em{font:600 13px Outfit;float:right;margin-top:3px;padding:0 6px;border-radius:6px;background:#fff;color:var(--ink)}
+#moves em.bad{background:var(--clay);color:#fff}#moves em.off{background:#f7c744}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+#nav .btn{padding:4px;font-size:20px}
+#graph{width:100%;height:84px;display:block;background:#4a363d;border-radius:10px;cursor:pointer}
+.note{font-size:15px;color:var(--soft);margin:0}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#0c252bcc}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;padding:0 0 6px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{position:relative;flex:1 1 auto}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;text-align:center}
+.opt input:checked+span{border-color:var(--ink);background:var(--moon);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid #35b5b0}
+#birds label{flex:1 1 100%}#birds span{justify-content:flex-start;gap:12px;text-align:left;font-weight:400}
+#birds svg{width:46px;height:46px;flex:none}#birds b{font-weight:600}#birds small{display:block;font-size:14px;color:var(--soft)}
+#picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#picks button{background:var(--clay);border-radius:12px;aspect-ratio:1;position:relative}
+textarea{width:100%;min-height:120px;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+#err{color:#a4122f;font-weight:600;margin:8px 0}
+#saved button{display:block;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);min-height:52px}
+#saved small{display:block;color:var(--soft);font-size:14px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--clay)}
+[hidden]{display:none!important}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 340px}#side{margin-top:56px}#moves{max-height:300px}}
+@media(max-width:420px){h1{font-size:20px}header .btn{padding:8px 11px}}
+</style></head><body>
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="1200" height="800" fill="#12343b"/><circle cx="960" cy="330" r="150" fill="#f6c9a8" opacity=".9"/><circle cx="915" cy="300" r="22" fill="#e9b390"/><circle cx="1000" cy="370" r="34" fill="#e9b390"/>
+<g fill="#fbefe3"><circle cx="150" cy="120" r="3"/><circle cx="230" cy="210" r="3"/><circle cx="185" cy="290" r="4"/><circle cx="110" cy="215" r="3"/><circle cx="205" cy="240" r="2"/></g>
+<path d="M0 560Q90 470 260 480Q420 380 640 470Q820 440 960 500Q1100 470 1200 520V800H0Z" fill="#8a4a45"/>
+<path d="M0 640Q200 560 420 610T860 600T1200 610V800H0Z" fill="#54343d"/><path d="M0 720Q300 650 600 700T1200 690V800H0Z" fill="#0c252b"/>
+<path d="M62 800Q92 640 70 520Q60 440 20 400L30 394Q70 430 84 480Q100 420 150 380L156 388Q110 440 100 520Q112 660 108 800Z" fill="#e8d3c3"/>
+<g fill="#2f6d6a"><ellipse cx="20" cy="380" rx="90" ry="46"/><ellipse cx="150" cy="362" rx="86" ry="42"/><ellipse cx="80" cy="318" rx="80" ry="44"/></g></svg>
+<header><h1>Bluegum Chess</h1><button class="btn" id="bSaved">Games</button><button class="btn main" id="bNew">New game</button></header>
+<main>
+<section id="play" aria-label="Chess board">
+<div class="who" id="top"></div><div id="board" role="group" aria-label="Board. Use arrow keys to move, Enter to pick up and put down."></div><div class="who" id="bot"></div>
+<div id="bar"><button class="btn" id="bBack">Take back</button><button class="btn" id="bHint">Hint</button><button class="btn" id="bDraw">Draw</button><button class="btn" id="bQuit">Resign</button></div>
+</section>
+<section id="side" aria-label="Game">
+<div id="state" role="status"></div>
+<div class="row" id="after" hidden><button class="btn main" id="bAgain">Rematch</button><button class="btn" id="bReview">Review game</button></div>
+<div id="review" hidden><svg id="graph" role="img" aria-label="Who was ahead after each move. White is the light area."></svg><p class="note" id="score"></p></div>
+<div id="moves" aria-label="Moves"></div>
+<div class="row" id="nav"><button class="btn" id="n0" aria-label="First move">«</button><button class="btn" id="n1" aria-label="Previous move">‹</button><button class="btn" id="n2" aria-label="Next move">›</button><button class="btn" id="n3" aria-label="Latest move">»</button></div>
+<div class="row"><button class="btn" id="bFlip">Flip board</button><button class="btn" id="bShare">Copy or load</button></div>
+<button class="btn" id="bFork" hidden>Play on from this position</button>
+<div class="row"><label class="sw"><input type="checkbox" id="oDots">Show legal moves</label><label class="sw"><input type="checkbox" id="oSound">Sound</label></div>
+</section></main>
+<dialog id="dNew" aria-labelledby="t1"><h2 id="t1">New game</h2><form id="fNew">
+<fieldset><legend>Who are you playing?</legend><div class="opt" id="birds"></div></fieldset>
+<fieldset id="colours"><legend>Your side</legend><div class="opt"><label><input type="radio" name="side" value="w" checked><span>White</span></label><label><input type="radio" name="side" value="r"><span>Surprise me</span></label><label><input type="radio" name="side" value="b"><span>Black</span></label></div></fieldset>
+<fieldset><legend>Clock, in minutes each</legend><div class="opt" id="times"></div></fieldset>
+<div class="row"><button type="button" class="btn" data-x>Cancel</button><button class="btn main">Play</button></div></form></dialog>
+<dialog id="dPick" aria-label="Promote your pawn"><h2>Promote to</h2><div id="picks"></div></dialog>
+<dialog id="dAsk" aria-labelledby="ask"><h2 id="ask"></h2><div class="row"><button class="btn" data-x>Keep playing</button><button class="btn main" id="yes"></button></div></dialog>
+<dialog id="dShare" aria-labelledby="t2"><h2 id="t2">Copy or load a game</h2><p class="note">This is the current game. Paste another PGN or FEN over it to load that.</p><textarea id="txt" aria-label="PGN or FEN" spellcheck="false"></textarea><p id="err" role="alert"></p><div class="row"><button class="btn" id="cPgn">Copy game</button><button class="btn" id="cFen">Copy position</button></div><div class="row" style="margin-top:8px"><button class="btn" data-x>Close</button><button class="btn main" id="load">Load</button></div></dialog>
+<dialog id="dSaved" aria-labelledby="t3"><h2 id="t3">Finished games</h2><p class="note" id="tally"></p><div id="saved"></div><button class="btn" data-x style="margin-top:14px;width:100%">Close</button></dialog>
+<script src="engine.js"></script><script src="levels.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), { Game, Position, uci, from, to, promo, square } = Chess;
+const NAMES = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
+const TIMES = [['0', 'No clock'], ['180+2', '3 + 2 sec'], ['300+0', '5'], ['600+0', '10'], ['900+10', '15 + 10 sec']];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('bluegum.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('bluegum.' + k, JSON.stringify(v)); } catch {} } };
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* Art: every piece shares a plinth; the shape above it says what it is. */
+const BASE = '<path d="M13 54V49Q13 46 17 46H43Q47 46 47 49V54Z"/>';
+const SHAPE = ['',
+  '<path d="M22 46Q26 38 25 32H35Q34 38 38 46Z"/><circle cx="30" cy="23" r="10"/>',
+  '<path d="M18 46Q18 36 27 30L17 32Q12 31 13 26L22 14L23 6L30 11Q46 14 45 32Q44 40 41 46Z"/><circle cx="25" cy="19" r="1.6" class="e"/><path d="M34 16Q40 22 39 34" class="l"/>',
+  '<path d="M21 46Q26 40 24 35Q15 27 30 9Q45 27 36 35Q34 40 39 46Z"/><circle cx="30" cy="7" r="4"/><path d="M31 28L37 20" class="l"/>',
+  '<path d="M19 46L21 25H39L41 46Z"/><path d="M15 25V10H22V15H26.500V10H33.500V15H38V10H45V25Z"/><path d="M22 33H38" class="l"/>',
+  '<path d="M19 46L10 19L21 29L23 12L30 26L37 12L39 29L50 19L41 46Z"/><circle cx="10" cy="17" r="3.500"/><circle cx="23" cy="10" r="3.500"/><circle cx="37" cy="10" r="3.500"/><circle cx="50" cy="17" r="3.500"/><path d="M20 40H40" class="l"/>',
+  '<path d="M19 46Q8 32 17 25Q25 21 30 28Q35 21 43 25Q52 32 41 46Z"/><path d="M30 2L33 9L40 12L33 15L30 23L27 15L20 12L27 9Z"/><path d="M20 40H40" class="l"/>'];
+const piece = p => { const w = p > 0, l = w ? '#2a1c22' : '#f6d9c0'; return `<svg class="pc" viewBox="0 0 60 60" aria-hidden="true" fill="${w ? '#fffaf2' : '#2a2030'}" stroke="${w ? '#2a1c22' : '#0f0a12'}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${SHAPE[Math.abs(p)].replace(/class="l"/g, `fill="none" stroke="${l}"`).replace(/class="e"/g, `fill="${l}" stroke="none"`)}${BASE}</svg>`; };
+const BIRD = {
+  wren: ['#bfe3ea', '<path d="M34 34L46 8L40 35Z" fill="#1d4f8f"/><circle cx="23" cy="29" r="13" fill="#2f86d6"/><path d="M11 27Q22 21 34 27L33 32Q22 27 12 32Z" fill="#14213d"/><path d="M11 30L4 32L12 34Z" fill="#14213d"/><circle cx="18" cy="27" r="2" fill="#fff"/>'],
+  galah: ['#d9dee2', '<path d="M12 48Q10 20 26 16Q42 20 38 48Z" fill="#f0708a"/><path d="M14 19Q24 3 37 18Q26 15 14 19Z" fill="#ffd3da"/><path d="M15 24Q7 26 12 34L18 30Z" fill="#efe3d3"/><circle cx="22" cy="23" r="2.500" fill="#2a1c22"/><path d="M34 26Q46 34 42 48H32Z" fill="#8d979f"/>'],
+  magpie: ['#f7c744', '<path d="M13 48Q9 20 25 14Q40 18 39 48Z" fill="#1c1a22"/><path d="M29 18Q40 24 38 40Q30 34 29 18Z" fill="#fff"/><path d="M14 22L2 26L14 29Z" fill="#c8d2d8"/><circle cx="20" cy="22" r="2.500" fill="#c2613f"/>'],
+  kooka: ['#8fd0c8', '<path d="M12 48Q12 18 27 14Q42 18 40 48Z" fill="#fff4e4"/><path d="M15 18Q27 6 39 20L38 25Q26 15 15 22Z" fill="#7a4a35"/><path d="M15 25L0 28L15 34Z" fill="#3a2c2c"/><path d="M18 24H33L36 29H20Z" fill="#7a4a35"/><circle cx="22" cy="25" r="2" fill="#fff"/><path d="M34 30Q46 36 42 48H32Z" fill="#4f93b8"/>'],
+  eagle: ['#e58a62', '<path d="M8 48Q8 22 25 13Q42 18 44 48Z" fill="#3b2620"/><path d="M26 14Q40 22 42 44Q30 34 26 14Z" fill="#a0603a"/><path d="M15 22Q3 23 7 34Q11 29 18 30Z" fill="#f1d9a7"/><path d="M15 20L25 23" stroke="#1a100e" stroke-width="3"/><circle cx="21" cy="25" r="2.500" fill="#f7c744"/>'],
+  you: ['#ff93a5', '<circle cx="25" cy="20" r="9" fill="#2a1c22"/><path d="M8 48Q8 31 25 31T42 48Z" fill="#2a1c22"/>'],
+  two: ['#f6c9a8', '<circle cx="17" cy="21" r="8" fill="#2a1c22"/><path d="M2 48Q3 31 17 31T32 48Z" fill="#2a1c22"/><circle cx="34" cy="18" r="8" fill="#c2613f"/><path d="M27 32Q46 24 48 48H35Q35 38 27 32Z" fill="#c2613f"/>'] };
+let uid = 0;
+const bird = k => `<svg viewBox="0 0 50 50" aria-hidden="true"><clipPath id="c${++uid}"><circle cx="25" cy="25" r="25"/></clipPath><g clip-path="url(#c${uid})"><rect width="50" height="50" fill="${BIRD[k][0]}"/>${BIRD[k][1]}</g></svg>`;
+
+/* State. S is everything needed to rebuild the game. */
+let S, G, view, sel = 0, picked = -1, hint = 0, job = 0, busy = false, cells = [], tickAt = 0, reviewing = false;
+const prefs = Object.assign({ dots: true, sound: true, foe: 'galah', side: 'w', time: '0' }, store.get('prefs', {}));
+const level = () => LEVELS.find(l => l.id === S.foe);
+const live = () => !S.end, atEnd = () => view === G.moves.length;
+const human = c => S.foe === 'two' || S.me === c;
+const save = () => { S.moves = G.moves.map(uci); store.set('now', S); };
+
+/* Engine runs in a worker so the board never freezes. */
+let worker, waiting = new Map();
+const startWorker = () => { try { worker = new Worker('engine.js'); worker.onmessage = e => { const f = waiting.get(e.data.id); waiting.delete(e.data.id); f && f(e.data); }; worker.onerror = () => { worker = null; const w = [...waiting.values()]; waiting.clear(); w.forEach(f => f(null)); }; } catch { worker = null; } };
+const ask = async (moves, opts) => {
+  const q = { id: ++job, start: G.start, moves, opts };
+  if (worker) { const r = await new Promise(f => { waiting.set(q.id, f); worker.postMessage(q); }); if (r) return r; }
+  await new Promise(f => setTimeout(f, 30));
+  return Object.assign({ id: q.id }, Chess.think(q.start, moves, q.opts));
+};
+let epoch = 0; // goes up whenever pending engine answers become stale
+
+let audio;
+const beep = (f, len = .07) => { if (!prefs.sound) return; try { audio ||= new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len); } catch {} };
+
+/* ---------- Drawing ---------- */
+function buildBoard() {
+  let h = '';
+  for (let i = 0; i < 64; i++) { const r = S.flip ? i >> 3 : 7 - (i >> 3), f = S.flip ? 7 - (i & 7) : i & 7, s = r * 16 + f; h += `<button data-s="${s}" class="${r + f & 1 ? '' : 'd'}" tabindex="-1"></button>`; }
+  $('board').innerHTML = h; cells = []; [...$('board').children].forEach(c => cells[c.dataset.s] = c);
+}
+function draw(anim) {
+  const pos = new Position(G.fens[view]), m = view ? G.moves[view - 1] : 0, king = pos.check() ? pos.kings[pos.side > 0 ? 0 : 1] : -1;
+  const goals = picked >= 0 ? G.pos.legal().filter(x => from(x) === picked).map(to) : [];
+  [...$('board').children].forEach((c, i) => {
+    const s = +c.dataset.s, p = pos.b[s], n = Chess.name(s);
+    c.className = ((s >> 4) + (s & 7) & 1 ? '' : 'd') + (m && (s === from(m) || s === to(m)) ? ' last' : '') + (s === picked ? ' sel' : '') + (hint && (s === from(hint) || s === to(hint)) ? ' hint' : '') + (s === king ? ' chk' : '') + (prefs.dots && goals.includes(s) ? p ? ' go hit' : ' go' : '');
+    c.innerHTML = (i & 7 ? '' : `<i class="r">${n[1]}</i>`) + (i > 55 ? `<i class="f">${n[0]}</i>` : '') + (p ? piece(p) : '');
+    c.setAttribute('aria-label', n + (p ? ', ' + (p > 0 ? 'white ' : 'black ') + NAMES[Math.abs(p)] : ', empty') + (goals.includes(s) ? ', can move here' : ''));
+    c.tabIndex = s === sel ? 0 : -1;
+  });
+  if (anim && m && !calm.matches) {
+    const a = cells[from(m)].getBoundingClientRect(), b = cells[to(m)].getBoundingClientRect(), e = cells[to(m)].querySelector('.pc');
+    if (e) { cells[to(m)].style.zIndex = 3; e.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 150, easing: 'ease-out' }).onfinish = () => cells[to(m)] && (cells[to(m)].style.zIndex = ''); }
+  }
+  people(pos); panel();
+}
+const VAL = [0, 1, 3, 3, 5, 9, 0];
+function people(pos) {
+  let lead = 0; for (let s = 0; s < 120; s++) if (!(s & 136)) lead += Math.sign(pos.b[s]) * VAL[Math.abs(pos.b[s])];
+  const row = c => {
+    const w = c === 'w', bot = !human(c), l = level(), up = w ? lead : -lead;
+    const label = S.foe === 'two' ? (w ? 'White' : 'Black') : bot ? l.name : 'You';
+    const sub = bot && busy && live() ? 'Thinking…' : [bot ? l.bird : S.foe === 'two' ? '' : w ? 'White' : 'Black', up > 0 ? up + (up > 1 ? ' points up' : ' point up') : ''].filter(Boolean).join(', ');
+    return bird(bot ? S.foe : 'you') + `<div><b>${label}</b><small>${sub}</small></div>` + (S.time !== '0' ? `<div class="clock" data-c="${c}"></div>` : '');
+  };
+  $('top').innerHTML = row(S.flip ? 'w' : 'b'); $('bot').innerHTML = row(S.flip ? 'b' : 'w'); clocks();
+}
+const fmt = ms => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return ms < 10000 ? (Math.floor(ms / 100) / 10).toFixed(1) : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function clocks() { document.querySelectorAll('.clock').forEach(e => { const c = e.dataset.c, ms = S.left[c]; e.textContent = fmt(ms); e.className = 'clock' + (live() && turn() === c ? ' on' : '') + (ms < 20000 ? ' low' : ''); }); }
+const turn = () => G.pos.side > 0 ? 'w' : 'b';
+const who = c => S.foe === 'two' ? (c === 'w' ? 'White' : 'Black') : human(c) ? 'You' : level().name;
+function panel() {
+  const e = S.end;
+  if (e) {
+    const w = e.result === '1-0' ? 'w' : e.result === '0-1' ? 'b' : '';
+    $('state').textContent = e.result === '*' ? 'Loaded game. Step through it, or play on from any move.' : (w ? who(w) + (who(w) === 'You' ? ' win' : ' wins') : 'Draw') + (!e.why ? '' : /^(on|by|agreed)/.test(e.why) ? ' ' + e.why : ': ' + e.why) + '.';
+  } else $('state').textContent = !atEnd() ? 'Looking back. Press » to return.' : (G.pos.check() ? 'Check. ' : '') + (who(turn()) === 'You' ? 'Your move.' : who(turn()) + ' to move.');
+  const f = G.start.split(' '); let n = +f[5], w = f[1] === 'w', h = '';
+  G.sans.forEach((s, i) => { if (w || !i) h += `<span>${n}.</span>` + (w ? '' : '<span>…</span>'); const g = S.grades && S.grades[i]; h += `<button data-i="${i + 1}" class="${view === i + 1 ? 'at' : ''}">${s}${g ? `<em class="${g === 'Blunder' || g === 'Mistake' ? 'bad' : g === 'Loose' ? 'off' : ''}">${g}</em>` : ''}</button>`; if (!w) n++; w = !w; });
+  $('moves').innerHTML = h || '<p class="note" style="grid-column:1/-1">Moves will show here.</p>';
+  const at = $('moves').querySelector('.at'); if (at) $('moves').scrollTop = at.offsetTop - 110;
+  $('after').hidden = !e; $('bAgain').hidden = !!S.loaded; $('bar').hidden = !!e; $('bReview').hidden = !!S.grades || !G.moves.length; $('bReview').disabled = reviewing;
+  $('review').hidden = !S.grades; $('bFork').hidden = !e || !new Position(G.fens[view]).legal().length;
+  $('bBack').disabled = !G.moves.length || S.time !== '0' || (S.foe !== 'two' && G.moves.length < (S.me === 'w' ? 1 : 2));
+  $('bHint').disabled = !human(turn()) || busy || !atEnd(); $('bDraw').disabled = !G.moves.length || !human(turn()) || busy;
+  $('n0').disabled = $('n1').disabled = !view; $('n2').disabled = $('n3').disabled = atEnd();
+  if (S.grades) graph();
+}
+function graph() {
+  const v = S.odds, n = v.length - 1 || 1;
+  $('graph').setAttribute('viewBox', `0 0 ${n} 1`); $('graph').setAttribute('preserveAspectRatio', 'none');
+  $('graph').innerHTML = `<path d="M0 1${v.map((y, i) => `L${i} ${1 - y}`).join('')}L${n} 1Z" fill="#f0dcc6"/><path d="M0 .5H${n}M${view} 0V1" stroke="#ff93a5" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  const s = c => S.marks[c] === null ? 'no moves' : S.marks[c] + ' out of 100';
+  $('score').textContent = `Move quality. White: ${s('w')}. Black: ${s('b')}. Tap the chart to jump to a move.`;
+}
+
+/* ---------- Playing ---------- */
+function begin(o, fen, me) {
+  epoch++; busy = false; reviewing = false; hint = 0; picked = -1;
+  const [b] = o.time.split('+').map(Number);
+  S = { foe: o.foe, time: o.time, ask: o.side, me: me || (o.side === 'r' ? (Math.random() < .5 ? 'w' : 'b') : o.side), left: { w: b * 1000, b: b * 1000 }, start: fen || Chess.START, moves: [], end: null, day: new Date().toLocaleDateString('en-AU') };
+  S.flip = S.foe !== 'two' && S.me === 'b';
+  G = new Game(S.start); S.start = G.start; view = 0; sel = square(S.flip ? 'e7' : 'e2'); tickAt = Date.now();
+  buildBoard(); draw(); save(); reply();
+}
+function play(m, anim = true) {
+  settle();
+  if (S.end) return;
+  const c = turn(), cap = G.pos.b[to(m)];
+  if (S.time !== '0' && G.moves.length > 0) S.left[c] += +S.time.split('+')[1] * 1000;
+  G.play(m); view = G.moves.length; picked = -1; hint = 0;
+  const e = G.over(); beep(e ? 330 : G.pos.check() ? 740 : cap ? 260 : 440);
+  if (e) finish(e.result, e.why, anim); else { draw(anim); save(); reply(); }
+}
+function finish(result, why, anim) {
+  epoch++; busy = false; S.end = { result, why }; picked = -1; hint = 0; view = G.moves.length; draw(anim); save();
+  const all = store.get('done', []); all.unshift({ foe: S.foe, me: S.me, day: S.day, end: S.end, pgn: pgn() }); store.set('done', all.slice(0, 60));
+}
+async function reply() {
+  if (!live() || human(turn())) return;
+  busy = true; draw(); const my = epoch, t = Date.now(), o = { ...level().opts };
+  if (S.time !== '0') o.ms = Math.min(o.ms, Math.max(40, S.left[turn()] / 30));
+  const r = await ask(G.moves.slice(), o);
+  const wait = Math.min(450, S.time === '0' ? 450 : S.left[turn()] / 60) - (Date.now() - t); if (wait > 0) await new Promise(f => setTimeout(f, wait));
+  if (my !== epoch) return;
+  busy = false; S.eval = r.score; if (r.move) play(r.move);
+}
+// Clock: charge the time since the last look to whoever is to move. The first move is free.
+function settle() {
+  const now = Date.now(), d = now - tickAt; tickAt = now;
+  if (!live() || S.time === '0' || !G.moves.length) return;
+  const c = turn(); S.left[c] -= d;
+  if (S.left[c] <= 0) { S.left[c] = 0; const dry = G.pos.bare(c === 'w' ? -1 : 1); finish(dry ? '1/2-1/2' : c === 'w' ? '0-1' : '1-0', dry ? 'time ran out, but the other side cannot mate' : 'on time'); }
+}
+setInterval(() => { if (!S) return; settle(); clocks(); }, 100);
+addEventListener('pagehide', () => S && live() && save());
+
+const canMove = () => live() && atEnd() && human(turn()) && !busy;
+async function tryMove(a, b) {
+  const list = G.pos.legal().filter(m => from(m) === a && to(m) === b);
+  if (!list.length) return false;
+  let m = list[0];
+  if (promo(m)) {
+    const c = G.pos.side, my = epoch, n = G.moves.length;
+    $('picks').innerHTML = [5, 4, 3, 2].map(p => `<button value="${p}" aria-label="${NAMES[p]}">${piece(p * c)}</button>`).join('');
+    const p = await new Promise(f => { const d = $('dPick'); d.returnValue = ''; $('picks').onclick = e => { const b = e.target.closest('button'); if (b) d.close(b.value); }; d.onclose = () => f(+d.returnValue); d.showModal(); });
+    if (!p || my !== epoch || n !== G.moves.length || !live()) { picked = -1; draw(); return true; }
+    m = list.find(x => promo(x) === p);
+  }
+  play(m, !dropped); return true;
+}
+let dropped = false;
+function tap(s) {
+  sel = s;
+  if (!canMove()) { if (live() && !atEnd()) { view = G.moves.length; draw(); } return; }
+  const own = G.pos.b[s] * G.pos.side > 0;
+  if (picked >= 0 && picked !== s && !own) { const a = picked; dropped = false; tryMove(a, s).then(ok => { if (!ok) { picked = -1; draw(); } }); return; }
+  picked = own && picked !== s ? s : -1; draw();
+}
+/* Touch and mouse: tap-tap or drag. */
+let D = null;
+const under = e => { const c = document.elementFromPoint(e.clientX, e.clientY)?.closest('#board button'); return c ? +c.dataset.s : -1; };
+$('board').addEventListener('pointerdown', e => {
+  if (D || e.button) return; const s = under(e); if (s < 0) return;
+  D = { s, x: e.clientX, y: e.clientY, id: e.pointerId, was: picked === s, ghost: null };
+  if (canMove() && G.pos.b[s] * G.pos.side > 0 && !D.was) { picked = sel = s; draw(); D.fresh = true; }
+});
+addEventListener('pointermove', e => {
+  if (!D || e.pointerId !== D.id) return;
+  if (!D.ghost && picked === D.s && Math.hypot(e.clientX - D.x, e.clientY - D.y) > 6) {
+    const c = cells[D.s], p = c.querySelector('.pc'); if (!p) return; const w = c.offsetWidth * 1.15;
+    D.ghost = document.createElement('div'); D.ghost.id = 'drag'; D.ghost.style.width = D.ghost.style.height = w + 'px'; D.ghost.append(p.cloneNode(true)); document.body.append(D.ghost); p.style.opacity = .25; D.w = w;
+  }
+  if (D.ghost) D.ghost.style.transform = `translate(${e.clientX - D.w / 2}px,${e.clientY - D.w / 2}px)`;
+});
+const drop = e => {
+  if (!D || e.pointerId !== D.id) return; const d = D; D = null; d.ghost?.remove();
+  if (e.type === 'pointercancel') { draw(); return; }
+  const s = under(e);
+  if (d.ghost) { if (s >= 0 && s !== d.s && canMove()) { dropped = true; tryMove(d.s, s).then(ok => { dropped = false; if (!ok) draw(); }); } else draw(); }
+  else if (!d.fresh && s === d.s) tap(s);
+};
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+$('board').addEventListener('click', e => { if (e.detail === 0) { const c = e.target.closest('button'); if (c) { tap(+c.dataset.s); cells[sel].focus(); } } });
+$('board').addEventListener('keydown', e => {
+  const k = { ArrowUp: 16, ArrowDown: -16, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (k) { e.preventDefault(); const t = sel + (S.flip ? -k : k); if (!(t & 136)) { cells[sel].tabIndex = -1; sel = t; cells[t].tabIndex = 0; cells[t].focus(); } }
+  if (e.key === 'Escape') { picked = -1; draw(); }
+});
+
+/* ---------- Buttons ---------- */
+const go = i => { view = Math.max(0, Math.min(G.moves.length, i)); picked = -1; hint = 0; draw(); };
+$('n0').onclick = () => go(0); $('n1').onclick = () => go(view - 1); $('n2').onclick = () => go(view + 1); $('n3').onclick = () => go(1e9);
+$('moves').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+$('graph').onclick = e => { const r = $('graph').getBoundingClientRect(); go(Math.round((e.clientX - r.left) / r.width * (S.odds.length - 1))); };
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]') || /^(TEXTAREA|INPUT)$/.test(e.target.tagName) || e.target.closest?.('#board')) return; if (e.key === 'ArrowLeft') go(view - 1); if (e.key === 'ArrowRight') go(view + 1); if (e.key === 'f') $('bFlip').click(); });
+$('bFlip').onclick = () => { S.flip = !S.flip; buildBoard(); draw(); save(); };
+$('bBack').onclick = () => { epoch++; busy = false; do G.undo(); while (G.moves.length && !human(turn())); hint = 0; go(G.moves.length); save(); reply(); };
+$('bHint').onclick = async () => { const my = epoch, n = G.moves.length; $('bHint').disabled = true; const r = await ask(G.moves.slice(), { ms: 500 }); if (my === epoch && n === G.moves.length && live()) { view = n; hint = r.move; draw(); } };
+const confirmDo = (q, yes, f) => { $('ask').textContent = q; $('yes').textContent = yes; $('yes').onclick = () => { $('dAsk').close(); if (live()) f(); }; $('dAsk').showModal(); };
+$('bQuit').onclick = () => { const c = S.foe === 'two' ? turn() : S.me; confirmDo(S.foe === 'two' ? who(c) + ' resigns?' : 'Resign this game?', 'Resign', () => finish(c === 'w' ? '0-1' : '1-0', 'by resignation')); };
+$('bDraw').onclick = async () => {
+  if (S.foe === 'two') return confirmDo('Do you both agree to a draw?', 'Agree', () => finish('1/2-1/2', 'agreed'));
+  const my = epoch, n = G.moves.length; $('bDraw').disabled = true; const r = await ask(G.moves.slice(), { ms: 400 });
+  if (my !== epoch || n !== G.moves.length || !live()) return;
+  if (n >= 20 && (S.me === 'w' ? r.score : -r.score) >= -30) finish('1/2-1/2', 'agreed'); else { $('state').textContent = level().name + ' says no to a draw.'; $('bDraw').disabled = false; }
+};
+$('bAgain').onclick = () => begin({ foe: S.foe, time: S.time, side: S.ask }, null, S.foe === 'two' ? 'w' : S.me === 'w' ? 'b' : 'w');
+$('bFork').onclick = () => { const f = G.fens[view], c = f.split(' ')[1]; begin({ foe: S.foe, time: '0', side: c }, f, c); };
+const pgn = () => G.pgn({ Event: 'Casual game', Site: 'Bluegum Chess', Date: S.day.split('/').reverse().join('.'), White: S.tags?.White || who('w'), Black: S.tags?.Black || who('b'), Result: S.end ? S.end.result : '*' });
+
+/* Review: score each position, then grade a move by how much winning chance it gave away. */
+const chance = cp => 1 / (1 + Math.exp(-cp / 260));
+$('bReview').onclick = async () => {
+  reviewing = true; panel(); const my = ++epoch, odds = [], n = G.moves.length;
+  for (let i = 0; i <= n; i++) {
+    $('state').textContent = `Reviewing move ${i} of ${n}…`;
+    const r = await ask(G.moves.slice(0, i), { ms: Math.min(150, 9000 / n) }); if (my !== epoch) return;
+    odds.push(i === n && S.end.why !== 'on time' && S.end.why !== 'by resignation' && S.end.result !== '*' ? { '1-0': 1, '0-1': 0 }[S.end.result] ?? .5 : chance(r.score));
+  }
+  const first = G.start.split(' ')[1], lost = { w: [], b: [] };
+  S.grades = G.moves.map((_, i) => { const c = (i % 2 === 0) === (first === 'w') ? 'w' : 'b', d = Math.max(0, (odds[i] - odds[i + 1]) * (c === 'w' ? 1 : -1)); lost[c].push(d); return d > .28 ? 'Blunder' : d > .15 ? 'Mistake' : d > .08 ? 'Loose' : ''; });
+  const mark = a => a.length ? Math.round(100 * Math.exp(-6 * a.reduce((x, y) => x + y, 0) / a.length)) : null;
+  S.odds = odds.map(x => +x.toFixed(3)); S.marks = { w: mark(lost.w), b: mark(lost.b) }; reviewing = false; draw(); save();
+};
+
+/* Dialogs */
+document.querySelectorAll('[data-x]').forEach(b => b.onclick = e => { e.preventDefault(); b.closest('dialog').close(); });
+$('birds').innerHTML = LEVELS.map(l => `<label><input type="radio" name="foe" value="${l.id}"><span>${bird(l.id)}<div><b>${l.name}, ${l.bird}</b><small>${l.note}</small></div></span></label>`).join('') + `<label><input type="radio" name="foe" value="two"><span>${bird('two')}<div><b>A friend</b><small>Two players on this device.</small></div></span></label>`;
+$('times').innerHTML = TIMES.map(([v, t]) => `<label><input type="radio" name="time" value="${v}"><span>${t}</span></label>`).join('');
+const form = $('fNew'), sync = () => $('colours').hidden = form.foe.value === 'two';
+form.onchange = sync;
+$('bNew').onclick = () => { form.foe.value = prefs.foe; form.side.value = prefs.side; form.time.value = prefs.time; sync(); $('dNew').showModal(); };
+form.onsubmit = e => { e.preventDefault(); Object.assign(prefs, { foe: form.foe.value, side: form.side.value, time: form.time.value }); store.set('prefs', prefs); $('dNew').close(); begin(prefs, null, prefs.foe === 'two' ? 'w' : null); };
+$('bShare').onclick = () => { $('txt').value = pgn(); $('err').textContent = ''; $('dShare').showModal(); };
+const copy = async (b, t) => { const was = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { $('txt').value = t; $('txt').select(); b.textContent = 'Select and copy'; } setTimeout(() => b.textContent = was, 1500); };
+$('cPgn').onclick = e => copy(e.target, pgn()); $('cFen').onclick = e => copy(e.target, G.fens[view]);
+function open(text) {
+  let r; const t = text.trim();
+  if (!t) throw new Error('Paste a game or position first.');
+  if (/^[pnbrqk1-8]+(\/[pnbrqk1-8]+){7}\s/i.test(t)) r = { game: new Game(t), tags: {}, result: '*' }; else r = Game.read(t);
+  if (!r.game.moves.length && !/\//.test(r.game.start === Chess.START ? '' : r.game.start)) throw new Error('No moves found in that text.');
+  epoch++; busy = reviewing = false; hint = 0; picked = -1; G = r.game; const o = G.over();
+  S = { foe: 'two', time: '0', ask: 'w', me: 'w', left: { w: 0, b: 0 }, start: G.start, end: { result: r.result !== '*' ? r.result : o ? o.result : '*', why: o ? o.why : '' }, day: new Date().toLocaleDateString('en-AU'), flip: false, loaded: true, tags: { White: r.tags.White, Black: r.tags.Black } };
+  view = G.moves.length; buildBoard(); draw(); save();
+}
+$('load').onclick = () => { try { open($('txt').value); $('dShare').close(); } catch (e) { $('err').textContent = e.message; } };
+$('bSaved').onclick = () => {
+  const all = store.get('done', []), solo = all.filter(g => g.foe !== 'two'), won = g => g.end.result === (g.me === 'w' ? '1-0' : '0-1'), dr = solo.filter(g => g.end.result === '1/2-1/2').length, w = solo.filter(won).length;
+  $('tally').textContent = all.length ? `Against the birds: ${w} won, ${dr} drawn, ${solo.length - w - dr} lost. Kept in this browser only.` : 'Nothing yet. Finish a game and it will be kept here, in this browser only.';
+  $('saved').innerHTML = all.map((g, i) => `<button data-i="${i}">${g.foe === 'two' ? 'Two players, ' + g.end.result.replace(/1\/2/g, '½') : (won(g) ? 'Beat ' : g.end.result[1] === '/' ? 'Drew with ' : 'Lost to ') + (LEVELS.find(l => l.id === g.foe)?.name || 'a bird')}<small></small></button>`).join('');
+  [...$('saved').children].forEach((b, i) => b.lastChild.textContent = all[i].day + ', ' + all[i].end.why);
+  $('dSaved').showModal();
+};
+$('saved').onclick = e => { const b = e.target.closest('button'); if (b) { open(store.get('done', [])[b.dataset.i].pgn); $('dSaved').close(); } };
+for (const [id, k] of [['oDots', 'dots'], ['oSound', 'sound']]) { $(id).checked = prefs[k]; $(id).onchange = () => { prefs[k] = $(id).checked; store.set('prefs', prefs); draw(); }; }
+
+/* Pick up where the player left off. Clocks do not run while the page is closed. */
+function boot(d) {
+  startWorker();
+  const old = d?.S || store.get('now', null);
+  try {
+    if (!old) throw 0;
+    S = old; G = new Game(S.start); for (const u of S.moves) { const m = G.find(u); if (!m) throw 0; G.play(m); }
+    view = G.moves.length; sel = square('e2'); tickAt = Date.now(); buildBoard(); draw(); reply();
+  } catch { begin({ foe: 'galah', time: '0', side: 'w' }); }
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => (S.moves = G.moves.map(uci), { S }));
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script></body></html>
