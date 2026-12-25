@@ -121,6 +121,14 @@ sections whenever something changes.
 - **Offer:** a one-off fixed-price build (usually half up front, half at launch) plus
   an optional monthly fee for hosting and updates. Free first chat, quote before work starts.
 
+- **2026-12-25 billion-dollar idea hunt (Liam asked):** pick is "Stillring" (working name), a side test
+  beside the quoting agent, not a replacement. Everything is in a private pitch page:
+  https://claude.ai/artifact/3WTVU7HHetJuuh9S8KUhN6 (12 sections, 30-day plan from 2027-01-04, copy
+  buttons for all code). Landing page: https://claude.ai/artifact/Ni72nVAyzWchB7q7hxcyV7. Code passes
+  15 mock tests; nothing live, no accounts touched. Next step: the one phone-count test on the page.
+  **This GitHub repo is PUBLIC, so the idea's details are kept out of here** until Liam decides whether
+  to make it private.
+
 ## How Liam works
 
 - Usually on his phone (iOS app), sometimes on a laptop. Messages are short. Ask
